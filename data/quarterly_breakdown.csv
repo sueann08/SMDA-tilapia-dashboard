@@ -1,0 +1,5 @@
+Quarter,Total_Items,TT_Items,FB_Items,SNA_Nodes,SNA_Edges,Density,Modularity_Q,Communities,LCC_Pct,Avg_Clustering_Coeff,Top_Degree_Hub,Top_Betweenness_Bridge,Distress_Pct,Top_Domain_Theme,Feed_Pct,Water_RAS_Pct,Seed_Trade_Pct,Culinary_Pct,Agency_Pct
+Q1,670,615,55,508,492,0.00382,0.848,28,28.9,0.0053,@chesayang_kitchen (117),@chesayang_kitchen (0.0821),3.73,Culinary/Demand (28.1%),1.8,8.2,9.9,28.1,1.5
+Q2,1569,1509,60,1097,1066,0.00177,0.929,59,15.3,0.0129,@arifaimanahmad (115),@arifaimanahmad (0.0229),2.74,Seed/Trade/Price (17.9%),2.6,11.3,17.9,16.3,4.7
+Q3,3710,3485,225,2518,2497,0.00079,0.88,131,64.3,0.0119,@ganu_reel.tv (622),@ganu_reel.tv (0.2981),6.09,Seed/Trade/Price (13.2%),1.8,9.8,13.2,10.4,3.3
+Q4,4750,4228,522,3242,3179,0.00061,0.958,165,61.2,0.0211,@mr_asian12 (238),@roqisaif (0.2015),3.68,Seed/Trade/Price (18.4%),1.5,8.6,18.4,15.1,2.0

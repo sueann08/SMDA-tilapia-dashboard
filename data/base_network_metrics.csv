@@ -1,0 +1,11 @@
+network,nodes,edges,interactions,density,avg_degree,components,largest_component_pct,communities,modularity_Q,bridges_multi_role,betweenness
+01_TT_Penternak,2565,2589,3497,0.00079,2.02,44,64.1,61,0.927,51,exact
+02_TT_Industri,2976,3034,3661,0.00069,2.04,49,58.0,69,0.946,32,exact
+03_TT_Agensi,1301,1318,1738,0.00156,2.03,14,78.9,74,0.673,31,exact
+04_FB_Penternak,52,41,49,0.03092,1.58,11,46.2,14,0.749,2,exact
+05_FB_Industri,49,38,55,0.03231,1.55,11,28.6,12,0.845,3,exact
+06_FB_Agensi,145,148,169,0.01418,2.04,6,53.8,14,0.722,1,exact
+07_MIX_Penternak_TT_FB,2617,2630,3546,0.00077,2.01,55,62.8,72,0.929,53,exact
+08_MIX_Industri_TT_FB,3025,3072,3716,0.00067,2.03,60,57.1,80,0.948,35,exact
+09_MIX_Agensi_TT_FB,1446,1466,1907,0.0014,2.03,20,71.0,79,0.721,32,exact
+10_ALL_TT_FB,7029,7168,9169,0.00029,2.04,121,71.8,158,0.952,61,exact

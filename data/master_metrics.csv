@@ -1,0 +1,11 @@
+network,nodes,edges,density,avg_degree,modularity_Q,louvain_Q_mean_10runs,louvain_Q_std_10runs,louvain_NMI_stability,max_eigenvector,max_k_core,key_influencers_count,top_cbc_account,max_cbc
+01_TT_Penternak,2565,2589,0.00079,2.02,0.927,0.9269,0.0,0.9995,0.68811,3,220,@mr_asian12,24.0238
+02_TT_Industri,2976,3034,0.00069,2.04,0.946,0.9463,0.0,1.0,0.7056,2,241,@chesayang_kitchen,17.2181
+03_TT_Agensi,1301,1318,0.00156,2.03,0.673,0.6732,0.0003,0.9958,0.70683,2,123,@ganu_reel.tv,287.1368
+04_FB_Penternak,52,41,0.03092,1.58,0.749,0.7489,0.0,1.0,0.70382,1,5,Anonymous participant 5,5.3654
+05_FB_Industri,49,38,0.03231,1.55,0.845,0.843,0.0036,0.9803,0.70181,1,2,Anonymous participant 2,2.8571
+06_FB_Agensi,145,148,0.01418,2.04,0.722,0.7219,0.0,1.0,0.69745,2,18,Pejabat Perikanan Negeri Kedah,21.5793
+07_MIX_Penternak_TT_FB,2617,2630,0.00077,2.01,0.929,0.9286,0.0001,0.9991,0.68811,3,222,@mr_asian12,23.5464
+08_MIX_Industri_TT_FB,3025,3072,0.00067,2.03,0.948,0.9476,0.0,1.0,0.70557,2,244,@chesayang_kitchen,16.9392
+09_MIX_Agensi_TT_FB,1446,1466,0.0014,2.03,0.721,0.7215,0.0003,0.9922,0.70683,2,139,@ganu_reel.tv,260.4481
+10_ALL_TT_FB,7029,7168,0.00029,2.04,0.952,0.952,0.0001,0.9971,0.70689,3,632,@ganu_reel.tv,74.2609
