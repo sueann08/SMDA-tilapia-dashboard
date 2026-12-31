@@ -8,6 +8,12 @@ Two-mode reusable web application for **STISK3123 (Social Network Analysis)**, S
 - **05 / Community Spotlight:** Direct verification profile for **Pejabat Perikanan Negeri Kedah** (`#1 FB Agensi hub`, `Deg 68`, `Btw 0.2820`) and SULAM triangulation for **Puan Zarina (`Zarina Wahab`)**.
 - **Mode B (Reusable Upload Engine):** Download CSV template or run 1-Click Live Demo (250 rows) to compute NetworkX SNA + CbC + Malay NLP + Gephi CSV exports.
 
+## What's New (v6 Usability Refinement)
+- **Easy Mode Workspace (`Mod Mudah: Penternak & Warga Emas` / `Easy Mode: Farmers & Seniors`):** Jargon-free 4-step guided view tailored by role (Fish Farmer, Supplier/Seller, Agency/DOF Officer) with high-contrast alert/opportunity cards, 4 verified reference account cards with real public profile links, copy-ready hashtag chips, and a 30-second horizontal topic summary chart.
+- **Global Large Text / Senior Accessibility Toggle (`Teks Besar / Mesra Warga Emas (A+)`):** Sidebar switch enlarging body copy, notes, cards, captions, tables, and tab labels to 17–18px with `#000000` ink and `1.65` line-height across all workspaces.
+- **Operational Distress Alert Bar (Tab 04):** High-contrast 3-card alert bar summarizing Facebook distress (`10.90%` vs. TikTok `3.82%`), Q3 seasonal distress peak (`6.09%`), and agency threads (`7.44%`) plus `0` public pellet raw-material (`bahan mentah`) directories—paired with a plain-language **"Apa Maksud Ini? / What This Means"** takeaway callout.
+- **Quick Account Search & Filtered CSV Export (Tab 03):** Instant real-time account search beside the practical role filter, empty-result and zero-CbC scatter plot guards, and a compact `DOWNLOAD FILTERED LIST (CSV)` button exporting the exact filtered contact list.
+
 ## Run Locally
 ```bash
 pip install -r requirements.txt
