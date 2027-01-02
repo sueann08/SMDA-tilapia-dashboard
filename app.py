@@ -490,28 +490,29 @@ st.html(
     }
 
     /* =====================================================================
-       SLIM 1-ROW TOP HEADER BAR
+       COMPACT TOP HEADER BAR WITH FULL OFFICIAL PROJECT TITLE (MAX 2 LINES)
        ===================================================================== */
     .hig-slim-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
+        gap: 12px;
         padding: 4px 0 12px 0;
         margin-bottom: 14px;
         border-bottom: 1px solid #E5E5EA;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
     }
     .hig-header-left {
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 10px;
         min-width: 0;
+        flex: 1 1 auto;
     }
     .hig-header-logos {
         display: flex;
         align-items: center;
-        gap: 9px;
+        gap: 7px;
         flex-shrink: 0;
     }
     .hig-header-logos img.logo-uum-hdr {
@@ -531,23 +532,24 @@ st.html(
     }
     .hig-title-block {
         min-width: 0;
+        flex: 1 1 auto;
+        max-width: 860px;
     }
     .hig-header-title {
-        font-size: clamp(17px, 1.55vw, 21px) !important;
+        font-size: clamp(18px, 1.2vw, 19.5px) !important;
         font-weight: 700 !important;
-        letter-spacing: -0.02em !important;
+        letter-spacing: -0.026em !important;
         color: #1D1D1F !important;
-        line-height: 1.2 !important;
+        line-height: 1.25 !important;
         margin: 0 !important;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        text-align: left !important;
+        white-space: normal !important;
     }
     .hig-meta-pills {
         display: flex;
         align-items: center;
         gap: 6px;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         flex-shrink: 0;
     }
     .hig-pill {
@@ -556,8 +558,8 @@ st.html(
         background-color: #F5F5F7;
         border: 1px solid #E5E5EA;
         border-radius: 999px;
-        padding: 4px 11px;
-        font-size: 12.2px;
+        padding: 4px 10px;
+        font-size: 11.5px;
         font-weight: 600;
         color: #1D1D1F;
         font-variant-numeric: tabular-nums;
@@ -614,20 +616,23 @@ st.html(
         text-align: left;
     }
 
-    /* Plain-Language Reader Explanation Strip */
+    /* Plain-Language Reader Explanation Strip (Full-Width Justified Prose) */
     .swiss-explain {
         font-size: 14.5px;
         line-height: 1.56;
         color: #3A3A3C;
         margin: 0 0 12px 0;
-        text-align: left;
-        max-width: 940px;
+        text-align: justify;
+        text-justify: inter-word;
+        -webkit-hyphens: auto;
+        hyphens: auto;
+        max-width: 960px;
     }
     .swiss-explain strong {
         color: #1D1D1F;
     }
 
-    /* Metric Glossary Grid (inside User Manual dialog) */
+    /* Metric Glossary Grid (inside User Manual dialog — narrow 3-col stays left-aligned) */
     .swiss-glossary {
         display: grid;
         grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -647,14 +652,16 @@ st.html(
         text-transform: uppercase;
         color: #004E89;
         margin-bottom: 5px;
+        text-align: left;
     }
     .swiss-gloss-def {
         font-size: 14px;
         line-height: 1.55;
         color: #3A3A3C;
+        text-align: left;
     }
 
-    /* 12-Column KPI Strip */
+    /* 12-Column KPI Strip (Left-Aligned) */
     .swiss-kpi-grid-12 {
         display: grid;
         grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -708,7 +715,7 @@ st.html(
         text-align: left;
     }
 
-    /* Editorial Callout Block */
+    /* Editorial Callout Block (Full-Width Justified) */
     .swiss-note {
         background: #F5F5F7;
         border: 1px solid #E5E5EA;
@@ -716,7 +723,10 @@ st.html(
         border-radius: 10px !important;
         padding: 12px 16px;
         margin: 10px 0 16px 0;
-        text-align: left;
+        text-align: justify;
+        text-justify: inter-word;
+        -webkit-hyphens: auto;
+        hyphens: auto;
         font-size: 14.8px;
         line-height: 1.56;
         color: #3A3A3C;
@@ -730,7 +740,10 @@ st.html(
         color: #6E6E73;
         line-height: 1.52;
         margin: 8px 0 14px 0;
-        text-align: left;
+        text-align: justify;
+        text-justify: inter-word;
+        -webkit-hyphens: auto;
+        hyphens: auto;
         font-variant-numeric: tabular-nums;
     }
     .swiss-caption strong {
@@ -792,6 +805,7 @@ st.html(
         text-transform: uppercase;
         color: #004E89;
         margin-bottom: 5px;
+        text-align: left;
     }
     .swiss-benefit-title {
         font-size: 16.5px;
@@ -799,12 +813,17 @@ st.html(
         color: #1D1D1F;
         margin-bottom: 6px;
         line-height: 1.32;
+        text-align: left;
     }
     .swiss-benefit-body {
         font-size: 14.5px;
         line-height: 1.58;
         color: #3A3A3C;
         margin: 0;
+        text-align: justify;
+        text-justify: inter-word;
+        -webkit-hyphens: auto;
+        hyphens: auto;
     }
     .swiss-benefit-meta {
         font-size: 12.8px;
@@ -813,6 +832,7 @@ st.html(
         padding-top: 8px;
         border-top: 1px solid #E5E5EA;
         line-height: 1.45;
+        text-align: left;
     }
 
     /* SULAM Optional Photo Showcase Card */
@@ -871,6 +891,7 @@ st.html(
         text-transform: uppercase;
         color: #004E89;
         margin-bottom: 5px;
+        text-align: left;
     }
     .manual-step-title {
         font-size: 16px;
@@ -878,12 +899,17 @@ st.html(
         color: #1D1D1F;
         margin-bottom: 6px;
         line-height: 1.32;
+        text-align: left;
     }
     .manual-step-body {
         font-size: 14.8px;
         line-height: 1.58;
         color: #3A3A3C;
         margin: 0;
+        text-align: justify;
+        text-justify: inter-word;
+        -webkit-hyphens: auto;
+        hyphens: auto;
     }
 
     /* Gephi Plate Frame */
@@ -1069,17 +1095,29 @@ st.html(
         color: #6E6E73 !important;
     }
 
-    /* Copyable Code Block (Easy Mode Step 04 Hashtags) */
+    /* Copyable Code Block — Multi-Line Hashtag Wrapping Without Clipping */
     div[data-testid="stCode"] pre,
     .stCodeBlock pre {
         background-color: #F5F5F7 !important;
         border: 1px solid #D2D2D7 !important;
         border-radius: 10px !important;
-        padding: 14px 16px !important;
+        padding: 14px 40px 14px 16px !important;
         color: #1D1D1F !important;
         font-size: 14.8px !important;
         font-weight: 600 !important;
         line-height: 1.6 !important;
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+        overflow-wrap: anywhere !important;
+        overflow-x: hidden !important;
+    }
+    div[data-testid="stCode"] code,
+    div[data-testid="stCode"] code span,
+    .stCodeBlock code,
+    .stCodeBlock code span {
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+        overflow-wrap: anywhere !important;
     }
 
     div[data-testid="stDataFrame"], table {
@@ -1144,6 +1182,7 @@ st.html(
         color: #1D1D1F;
         font-variant-numeric: tabular-nums;
         margin-bottom: 6px;
+        text-align: left !important;
     }
     .alert-card.high-alert .alert-card-stat {
         color: #B91C1C;
@@ -1157,12 +1196,15 @@ st.html(
         color: #1D1D1F;
         line-height: 1.3;
         margin: 0 0 6px 0;
+        text-align: left !important;
     }
-    .alert-card-body {
+    .alert-card-body,
+    .alert-desc {
         font-size: 14.5px;
         line-height: 1.56;
         color: #3A3A3C;
         margin: 0;
+        text-align: left !important;
     }
 
     /* Easy Mode Verified Reference Account Cards + Animated Arrow CTA */
@@ -1203,12 +1245,15 @@ st.html(
         color: #1D1D1F;
         line-height: 1.25;
         margin: 0 0 5px 0;
+        text-align: left !important;
     }
-    .ref-account-desc {
+    .ref-account-desc,
+    .contact-why {
         font-size: 14.6px;
         line-height: 1.56;
         color: #3A3A3C;
         margin: 0;
+        text-align: left !important;
     }
     .ref-account-btn {
         display: inline-flex;
@@ -1247,6 +1292,9 @@ st.html(
         .block-container {
             padding-left: 1.2rem !important;
             padding-right: 1.2rem !important;
+        }
+        .hig-slim-header {
+            flex-wrap: wrap;
         }
         .hig-header-title {
             white-space: normal;
@@ -1295,7 +1343,7 @@ LOGO_DIR = os.path.join(os.path.dirname(__file__), "assets", "logos")
 SULAM_PHOTO_DIR = os.path.join(os.path.dirname(__file__), "assets", "sulam")
 TEMPLATE_DIR = os.path.join(os.path.dirname(__file__), "templates")
 
-# Apple HIG Color Tokens (White Canvas, Soft Neutral Sidebar, #1D1D1F Primary Ink, Cobalt Accent)
+# Apple HIG Color Tokens
 WHITE = "#FFFFFF"
 BLACK = "#1D1D1F"
 INK_BODY = "#3A3A3C"
@@ -1323,31 +1371,31 @@ def load_logo_b64(filename: str) -> str:
 UUM_B64 = load_logo_b64("logo_uum.png")
 SULAM_B64 = load_logo_b64("logo_sulam.png")
 
-# Bilingual human-readable network labels for public display (internal file keys preserved underneath)
+# Bilingual human-readable network labels for public display
 NETWORK_PUBLIC_NAMES_EN = {
-    "10_ALL_TT_FB": "All Platforms Combined (TikTok + Facebook)",
-    "01_TT_Penternak": "TikTok — Farmers (Komuniti Penternak)",
-    "02_TT_Industri": "TikTok — Industry & Culinary (Komuniti Industri)",
-    "03_TT_Agensi": "TikTok — Agencies & Media (Komuniti Agensi)",
-    "04_FB_Penternak": "Facebook — Farmer Groups (Komuniti Penternak)",
-    "05_FB_Industri": "Facebook — Industry & Suppliers (Komuniti Industri)",
-    "06_FB_Agensi": "Facebook — Agency Pages (Komuniti Agensi)",
-    "07_MIX_Penternak_TT_FB": "Combined — Farmers (TikTok + Facebook)",
-    "08_MIX_Industri_TT_FB": "Combined — Industry (TikTok + Facebook)",
-    "09_MIX_Agensi_TT_FB": "Combined — Agencies (TikTok + Facebook)",
+    "10_ALL_TT_FB": "All Platforms Combined · TikTok + Facebook",
+    "01_TT_Penternak": "TikTok — Farmers",
+    "02_TT_Industri": "TikTok — Industry & Culinary",
+    "03_TT_Agensi": "TikTok — Agencies & Media",
+    "04_FB_Penternak": "Facebook — Farmer Groups",
+    "05_FB_Industri": "Facebook — Industry & Suppliers",
+    "06_FB_Agensi": "Facebook — Agency Pages",
+    "07_MIX_Penternak_TT_FB": "Combined — Farmers · TikTok + Facebook",
+    "08_MIX_Industri_TT_FB": "Combined — Industry · TikTok + Facebook",
+    "09_MIX_Agensi_TT_FB": "Combined — Agencies · TikTok + Facebook",
 }
 
 NETWORK_PUBLIC_NAMES_BM = {
-    "10_ALL_TT_FB": "Semua Platform Digabungkan (TikTok + Facebook)",
+    "10_ALL_TT_FB": "Semua Platform Digabungkan · TikTok + Facebook",
     "01_TT_Penternak": "TikTok — Komuniti Penternak",
     "02_TT_Industri": "TikTok — Komuniti Industri & Kulinari",
     "03_TT_Agensi": "TikTok — Komuniti Agensi & Media",
     "04_FB_Penternak": "Facebook — Kumpulan Komuniti Penternak",
     "05_FB_Industri": "Facebook — Komuniti Industri & Pembekal",
     "06_FB_Agensi": "Facebook — Laman Komuniti Agensi",
-    "07_MIX_Penternak_TT_FB": "Gabungan — Komuniti Penternak (TikTok + Facebook)",
-    "08_MIX_Industri_TT_FB": "Gabungan — Komuniti Industri (TikTok + Facebook)",
-    "09_MIX_Agensi_TT_FB": "Gabungan — Komuniti Agensi (TikTok + Facebook)",
+    "07_MIX_Penternak_TT_FB": "Gabungan — Komuniti Penternak · TikTok + Facebook",
+    "08_MIX_Industri_TT_FB": "Gabungan — Komuniti Industri · TikTok + Facebook",
+    "09_MIX_Agensi_TT_FB": "Gabungan — Komuniti Agensi · TikTok + Facebook",
 }
 
 
@@ -1569,10 +1617,10 @@ def render_user_manual():
     """Render a plain-language bilingual User Manual for older and first-time community users."""
     st.html(
         f'<div class="swiss-note"><strong>{t("SELAMAT DATANG KE PANDUAN PENGGUNA — ", "WELCOME TO THE USER MANUAL — ")}</strong>'
-        f'{t("Panduan ini menerangkan langkah demi langkah cara menggunakan Mod Mudah, Papan Pemuka Penuh (5 tab), dan Analisis Data CSV anda sendiri dalam bahasa harian yang mudah difahami.", "This guide walks step by step through Easy Mode, the 5-tab Full Dashboard, and the CSV Data Analyzer in plain, everyday language.")}</div>'
+        f'{t("Panduan ini menerangkan langkah demi langkah cara menggunakan Mod Mudah, Papan Pemuka Penuh 5 tab, dan Analisis Data CSV dalam bahasa harian yang mudah difahami.", "This guide walks step by step through Easy Mode, the 5-tab Full Dashboard, and the CSV Data Analyzer in plain, everyday language.")}</div>'
     )
 
-    # M1: How to Browse Community Insights (Easy Mode & Full Dashboard)
+    # M1: How to Browse Community Insights
     section_header(
         "M1",
         t(
@@ -1580,8 +1628,8 @@ def render_user_manual():
             "How to Browse Easy Mode & Full Dashboard",
         ),
         t(
-            "Mulakan di 'Mod Mudah (Penternak & Warga Emas)' untuk ringkasan 4 langkah pantas, atau pilih 'Papan Pemuka Penuh (SNA & NLP)' untuk meneroka 5 tab analitik lengkap.",
-            "Start in 'Easy Mode (Farmers & Seniors)' for a guided 4-step summary, or choose 'Full Dashboard (SNA & NLP)' to explore all 5 analytical tabs.",
+            "Mulakan di 'Mod Mudah' untuk ringkasan 4 langkah pantas mengikut peranan penternak, pembekal atau agensi, atau pilih 'Papan Pemuka Penuh' untuk meneroka 5 tab analitik lengkap.",
+            "Start in 'Easy Mode' for a guided 4-step summary tailored to farmers, suppliers, and agencies, or choose 'Full Dashboard' to explore all 5 analytical tabs.",
         ),
         compact_top=True,
     )
@@ -1590,38 +1638,38 @@ def render_user_manual():
         <div class="manual-step-grid">
             <div class="manual-step-card accent">
                 <div class="manual-step-num">{t("TAB 01 / RINGKASAN", "TAB 01 / OVERVIEW")}</div>
-                <div class="manual-step-title">{t("Baca Kad Ringkasan & Tren Suku Tahun (Q1–Q4)", "Read Summary Cards & Quarterly Trends (Q1–Q4)")}</div>
+                <div class="manual-step-title">{t("Baca Kad Ringkasan & Tren Suku Tahun Q1–Q4", "Read Summary Cards & Quarterly Trends Q1–Q4")}</div>
                 <p class="manual-step-body">{t("Mulakan dengan 4 kad nombor di bahagian atas untuk melihat jumlah perbincangan awam (10,699), akaun aktif (7,029), bilangan kumpulan (158), dan penghubung rentas peranan (61), diikuti tren Q1 hingga Q4.", "Start with the 4 top KPI cards showing total public posts (10,699), active accounts (7,029), distinct groups (158), and cross-role bridges (61), followed by Q1–Q4 trends.")}</p>
             </div>
             <div class="manual-step-card">
                 <div class="manual-step-num">{t("TAB 02 / PETA RANGKAIAN", "TAB 02 / NETWORK MAPS")}</div>
-                <div class="manual-step-title">{t("Teroka 20 Peta Rangkaian (ForceAtlas2)", "Explore All 20 Visual Network Maps")}</div>
-                <p class="manual-step-body">{t("Pilih kumpulan komuniti daripada senarai pilihan. Gunakan Mod Paparan untuk membandingkan peta Jangkauan (kiri) dan Penghubung (kanan), atau buka galeri penuh kesemua 20 peta.", "Pick a stakeholder view from the dropdown menu. Use View Mode to compare Direct Reach (left) and Bridges (right), or open the gallery expander for all 20 maps.")}</p>
+                <div class="manual-step-title">{t("Teroka 20 Peta Rangkaian ForceAtlas2", "Explore All 20 ForceAtlas2 Network Maps")}</div>
+                <p class="manual-step-body">{t("Pilih kumpulan komuniti daripada senarai pilihan. Gunakan Mod Paparan untuk membandingkan peta Jangkauan di sebelah kiri dan Penghubung di sebelah kanan, atau buka galeri penuh kesemua 20 peta.", "Pick a stakeholder view from the dropdown menu. Use View Mode to compare Direct Reach on the left and Bridges on the right, or open the gallery expander for all 20 maps.")}</p>
             </div>
             <div class="manual-step-card">
                 <div class="manual-step-num">{t("TAB 03 / PEMPENGARUH", "TAB 03 / INFLUENCERS")}</div>
                 <div class="manual-step-title">{t("Cari Akaun, Pempengaruh Utama & 61 Penghubung", "Search Accounts, Top Influencers & 61 Bridges")}</div>
-                <p class="manual-step-body">{t("Taip nama akaun (contoh: roqisaif, Kedah, chesayang) dalam kotak Cari Akaun untuk menapis carta serakan dan jadual serta-merta, klik 'Buka' untuk ke profil awam, atau muat turun senarai CSV.", "Type any handle (e.g., roqisaif, Kedah, chesayang) in Search Account to filter both the scatter plot and table immediately, click 'Open' to visit the public profile, or export the filtered CSV.")}</p>
+                <p class="manual-step-body">{t("Taip nama akaun seperti roqisaif, Kedah, atau chesayang dalam kotak Cari Akaun untuk menapis carta serakan dan jadual serta-merta, klik 'Buka' untuk ke profil awam, atau muat turun senarai CSV.", "Type any handle such as roqisaif, Kedah, or chesayang in Search Account to filter both the scatter plot and table immediately, click 'Open' to visit the public profile, or export the filtered CSV.")}</p>
             </div>
             <div class="manual-step-card accent">
                 <div class="manual-step-num">{t("TAB 04 & 05 / TOPIK & IMPAK SULAM", "TABS 04 & 05 / TOPICS & SULAM IMPACT")}</div>
                 <div class="manual-step-title">{t("Semak Amaran Tekanan, Makanan Ikan & Impak SULAM", "Review Distress Alerts, Feed Audit & SULAM Impact")}</div>
-                <p class="manual-step-body">{t("Di Tab 04, semak bar amaran tekanan (Facebook 10.90% lwn. TikTok 3.82%; puncak Q3 6.09%) dan carian makanan ikan. Di Tab 05, lihat manfaat komuniti, sorotan agensi Kedah, dan galeri SULAM.", "In Tab 04, check the distress alert bar (Facebook 10.90% vs. TikTok 3.82%; Q3 peak 6.09%) and feed search. In Tab 05, review community benefits, Kedah agency spotlight, and the SULAM showcase.")}</p>
+                <p class="manual-step-body">{t("Di Tab 04, semak bar amaran tekanan Facebook (10.90%) lwn. TikTok (3.82%) serta puncak Q3 (6.09%) dan carian makanan ikan. Di Tab 05, lihat manfaat komuniti, sorotan agensi Kedah, dan galeri SULAM.", "In Tab 04, check the distress alert bar comparing Facebook (10.90%) vs. TikTok (3.82%), the Q3 peak (6.09%), and feed search. In Tab 05, review community benefits, Kedah agency spotlight, and the SULAM showcase.")}</p>
             </div>
         </div>
         """
     )
 
-    # M2: How to Use the CSV Upload & Column Mapper
+    # M2: How to Use the CSV Data Analyzer
     section_header(
         "M2",
         t(
-            "Cara Menggunakan Analisis Data Anda (CSV)",
-            "How to Use Analyze Your Data (CSV)",
+            "Cara Menggunakan Analisis Data CSV",
+            "How to Use CSV Data Analyzer",
         ),
         t(
-            "Pilih 'Analisis Data Anda (CSV)' di bar sisi kiri untuk menganalisis rekod komen atau interaksi komuniti anda sendiri dengan serta-merta.",
-            "Select 'Analyze Your Data (CSV)' in the left sidebar to analyze your own community comments or interaction export right away.",
+            "Pilih 'Analisis Data CSV' di bar sisi kiri untuk menganalisis rekod komen atau interaksi komuniti anda sendiri dengan serta-merta.",
+            "Select 'CSV Data Analyzer' in the left sidebar to analyze your own community comments or interaction export right away.",
         ),
     )
     st.html(
@@ -1630,7 +1678,7 @@ def render_user_manual():
             <div class="manual-step-card accent">
                 <div class="manual-step-num">{t("LANGKAH 01 / SEDIAKAN FAIL", "STEP 01 / PREPARE FILE")}</div>
                 <div class="manual-step-title">{t("Muat Turun Templat atau Cuba Demo 1-Klik", "Download Template or Try the 1-Click Live Demo")}</div>
-                <p class="manual-step-body">{t("Tekan butang biru 'CUBA DEMO LANGSUNG 1-KLIK (250 BARIS)' untuk menguji serta-merta, atau muat turun Templat CSV Kosong sebagai rujukan.", "Click the cobalt 'TRY 1-CLICK LIVE DEMO (250 ROWS)' button to test immediately, or download the blank CSV template as a guide.")}</p>
+                <p class="manual-step-body">{t("Tekan butang biru 'CUBA DEMO LANGSUNG 1-KLIK' untuk menguji sampel 250 baris serta-merta, atau muat turun Templat CSV Kosong sebagai rujukan.", "Click the cobalt 'TRY 1-CLICK LIVE DEMO' button to test the 250-row sample immediately, or download the blank CSV template as a guide.")}</p>
             </div>
             <div class="manual-step-card">
                 <div class="manual-step-num">{t("LANGKAH 02 / MUAT NAIK", "STEP 02 / UPLOAD CSV")}</div>
@@ -1651,12 +1699,12 @@ def render_user_manual():
         """
     )
 
-    # M3: Simple Metric Glossary (Plain Language)
+    # M3: Simple Metric Glossary
     section_header(
         "M3",
         t(
-            "Glosari Metrik Mudah (Bahasa Harian)",
-            "Simple Metric Glossary (Plain Language)",
+            "Glosari Metrik Mudah",
+            "Simple Metric Glossary",
         ),
         t(
             "Rujuk penjelasan ringkas di bawah untuk memahami maksud setiap skor rangkaian dan topik tanpa istilah teknikal.",
@@ -1667,11 +1715,11 @@ def render_user_manual():
         f"""
         <div class="swiss-glossary">
             <div class="swiss-gloss-item">
-                <div class="swiss-gloss-term">{t("Jangkauan (Degree)", "Reach (Degree)")}</div>
+                <div class="swiss-gloss-term">{t("Jangkauan · Degree", "Reach · Degree")}</div>
                 <div class="swiss-gloss-def">{t("Mengira berapa ramai pengguna berbeza yang berinteraksi terus dengan sesuatu akaun. Nilai tinggi bermakna audiens langsung yang luas.", "Counts how many different people directly commented on or replied to an account. Higher means wider direct visibility.")}</div>
             </div>
             <div class="swiss-gloss-item">
-                <div class="swiss-gloss-term">{t("Peranan Penghubung (Betweenness)", "Bridge Role (Betweenness)")}</div>
+                <div class="swiss-gloss-term">{t("Peranan Penghubung · Betweenness", "Bridge Role · Betweenness")}</div>
                 <div class="swiss-gloss-def">{t("Mengukur kekerapan sesuatu akaun menjadi jambatan antara kumpulan berbeza seperti penternak, industri dan agensi.", "Shows how often an account acts as a bridge linking separate circles across farmers, industry, and agencies.")}</div>
             </div>
             <div class="swiss-gloss-item">
@@ -1679,16 +1727,16 @@ def render_user_manual():
                 <div class="swiss-gloss-def">{t("Menimbang sambungan akaun mengikut saiz kumpulan komuniti yang dicapainya—menonjolkan rakan komuniti yang benar-benar berimpak.", "Weights an account's links by the size of the community groups they reach—highlighting steady, high-impact partners.")}</div>
             </div>
             <div class="swiss-gloss-item">
-                <div class="swiss-gloss-term">{t("Kedalaman Teras (K-Core)", "Core Depth (K-Core)")}</div>
+                <div class="swiss-gloss-term">{t("Kedalaman Teras · K-Core", "Core Depth · K-Core")}</div>
                 <div class="swiss-gloss-def">{t("Menunjukkan sejauh mana akaun berada dalam kelompok teras aktif, membezakan pengamal tetap daripada catatan tular sekali lalu.", "Shows how deeply an account sits inside the tightest active inner circle, separating trusted regulars from one-off viral posts.")}</div>
             </div>
             <div class="swiss-gloss-item">
-                <div class="swiss-gloss-term">{t("Pemisahan Kumpulan (Modulariti Q)", "Group Separation (Modularity Q)")}</div>
+                <div class="swiss-gloss-term">{t("Pemisahan Kumpulan · Modulariti Q", "Group Separation · Modularity Q")}</div>
                 <div class="swiss-gloss-def">{t("Skala 0 hingga 1. Nilai melebihi 0.7 bermakna perbincangan terbahagi kepada banyak kelompok komuniti yang jarang bercampur.", "A 0-to-1 score. Values above 0.7 mean discussions happen in strongly separated islands that rarely mix.")}</div>
             </div>
             <div class="swiss-gloss-item">
-                <div class="swiss-gloss-term">{t("Tekanan Akuakultur (Distress)", "Aquaculture Distress")}</div>
-                <div class="swiss-gloss-def">{t("Mengesan luahan masalah mendesak seperti kematian ikan, penyakit, air keruh atau hanyir, dan kenaikan kos makanan pelet.", "Flags urgent farming challenges such as fish mortality, disease, murky water (hanyir), and rising pellet costs.")}</div>
+                <div class="swiss-gloss-term">{t("Tekanan Akuakultur · Distress", "Aquaculture Distress")}</div>
+                <div class="swiss-gloss-def">{t("Mengesan luahan masalah mendesak seperti kematian ikan, penyakit, air keruh atau hanyir, dan kenaikan kos makanan pelet.", "Flags urgent farming challenges such as fish mortality, disease, murky water or muddy hanyir taste, and rising pellet costs.")}</div>
             </div>
         </div>
         """
@@ -1707,8 +1755,8 @@ def render_user_manual():
         <div class="manual-step-grid">
             <div class="manual-step-card">
                 <div class="manual-step-num">{t("TIP 01 / KEBOLEHBACAAN", "TIP 01 / READABILITY")}</div>
-                <div class="manual-step-title">{t("Aktifkan Teks Besar (A+)", "Turn On Large Text (A+) Anytime")}</div>
-                <p class="manual-step-body">{t("Aktifkan suis <strong>Teks Besar / Mesra Warga Emas (A+)</strong> di bar sisi kiri untuk membesarkan tulisan kepada 17–18px dengan kontras tinggi (#1D1D1F) dan jarak baris selesa.", "Turn on the <strong>Large Text / Senior Friendly (A+)</strong> toggle in the left sidebar to enlarge text to 17–18px with high-contrast #1D1D1F ink and generous line height.")}</p>
+                <div class="manual-step-title">{t("Aktifkan Teks Besar Bila-bila Masa", "Turn On Large Text Anytime")}</div>
+                <p class="manual-step-body">{t("Aktifkan suis <strong>Teks Besar · Mesra Warga Emas</strong> di bar sisi kiri untuk membesarkan tulisan kepada 17–18px dengan kontras tinggi dan jarak baris selesa.", "Turn on the <strong>Large Text · Senior Friendly</strong> toggle in the left sidebar to enlarge text to 17–18px with high-contrast ink and generous line height.")}</p>
             </div>
             <div class="manual-step-card accent">
                 <div class="manual-step-num">{t("TIP 02 / DWI-BAHASA", "TIP 02 / BILINGUAL")}</div>
@@ -1727,10 +1775,10 @@ def open_user_manual_dialog():
 
 def render_easy_mode(data: dict, lang: str):
     """Guided 4-step Easy Mode workspace for farmers, suppliers, agency officers, and seniors."""
-    # Step 1: Role Selector (Compact above-the-fold layout)
+    # Step 1: Role Selector
     section_header(
         "01",
-        t("Pilih Peranan Anda (4 Langkah Mudah)", "Choose Your Role (4 Quick Steps)"),
+        t("Pilih Peranan Anda", "Choose Your Role"),
         t(
             "Pilih peranan anda di bawah untuk melihat amaran utama, akaun rujukan disahkan, tanda pagar berguna dan ringkasan topik dalam bahasa harian.",
             "Pick your role below to see tailored alerts, verified public accounts, copyable hashtags, and a 30-second topic summary in plain language.",
@@ -1789,10 +1837,10 @@ def render_easy_mode(data: dict, lang: str):
                 "action",
                 t("TINDAKAN", "ACTION"),
                 t("0 Sumber", "0 Sources"),
-                t("Tiada Panduan Bahan Mentah Pelet (Bahan Mentah)", "No Public Raw-Material Feed Guides (Bahan Mentah)"),
+                t("Tiada Panduan Bahan Mentah Pelet", "No Public Raw-Material Feed Guides"),
                 t(
-                    "Walaupun ada 96 perbincangan makanan ikan, 0 sumber awam menyenaraikan tempat membeli bahan mentah pelet. Rancang hasil juga untuk lonjakan permintaan Q3–Q4 (4x–7x, 79.1%).",
-                    "Despite 96 feed threads, 0 public sources explain where to buy pellet raw materials (bahan mentah). Follow trusted feed-saving accounts below and plan harvests for the Q3–Q4 4x–7x demand surge (79.1%).",
+                    "Walaupun ada 96 perbincangan makanan ikan, 0 sumber awam menyenaraikan tempat membeli bahan mentah pelet. Rancang hasil juga untuk lonjakan permintaan 4x–7x pada Q3–Q4 (79.1%).",
+                    "Despite 96 feed threads, 0 public sources explain where to buy pellet raw materials. Follow trusted feed-saving accounts below and plan harvests for the Q3–Q4 4x–7x demand surge (79.1%).",
                 ),
             ),
         ],
@@ -1801,11 +1849,11 @@ def render_easy_mode(data: dict, lang: str):
                 "action-card",
                 "action",
                 t("PELUANG JUALAN", "SALES WINDOW"),
-                "79.1% (4x–7x)",
+                "79.1%",
                 t("Lonjakan Permintaan Besar Pada Q3–Q4", "Q3–Q4 Demand Surge Window"),
                 t(
-                    "Sebanyak 79.1% perbincangan tahunan berlaku pada Q3–Q4 (4x–7x lebih tinggi berbanding Q1). Sediakan stok benih, tilapia saiz tuaian dan promosi sebelum Q3 bermula.",
-                    "Q3–Q4 hold 79.1% of yearly posts (4x–7x higher than Q1 volume). Prepare fingerlings, harvest-size tilapia, and promotional posts ahead of Q3.",
+                    "Sebanyak 79.1% perbincangan tahunan berlaku pada Q3–Q4, iaitu 4x–7x lebih tinggi berbanding Q1. Sediakan stok benih, tilapia saiz tuaian dan promosi sebelum Q3 bermula.",
+                    "Q3–Q4 hold 79.1% of yearly posts—4x–7x higher than Q1 volume. Prepare fingerlings, harvest-size tilapia, and promotional posts ahead of Q3.",
                 ),
             ),
             (
@@ -1813,10 +1861,10 @@ def render_easy_mode(data: dict, lang: str):
                 "action",
                 t("TINDAKAN", "ACTION"),
                 t("0 Direktori", "0 Directories"),
-                t("Peluang Terbuka: Bahan Mentah Pelet (Bahan Mentah)", "Unmet Market Gap: Pellet Raw Materials (Bahan Mentah)"),
+                t("Peluang Terbuka: Bahan Mentah Pelet", "Unmet Market Gap: Pellet Raw Materials"),
                 t(
-                    "Tiada (0) direktori awam menyenaraikan pembekal bahan mentah pelet walaupun penternak kerap mengadu kos tinggi. Kongsikan harga dan saluran bekalan jelas untuk menarik pembeli.",
-                    "Zero (0) public directories list pellet raw-material (bahan mentah) suppliers even as farmers cite high feed costs. Publishing clear prices and supply options meets urgent demand.",
+                    "Sifar direktori awam menyenaraikan pembekal bahan mentah pelet walaupun penternak kerap mengadu kos tinggi. Kongsikan harga dan saluran bekalan jelas untuk menarik pembeli.",
+                    "Zero public directories list pellet raw-material suppliers even as farmers cite high feed costs. Publishing clear prices and supply options meets urgent demand.",
                 ),
             ),
             (
@@ -1826,8 +1874,8 @@ def render_easy_mode(data: dict, lang: str):
                 "10.90% vs. 3.82%",
                 t("Masalah Tertumpu Di Facebook, Resipi Di TikTok", "Problems On Facebook, Recipes On TikTok"),
                 t(
-                    "Facebook merekodkan hampir 3x kadar tekanan (10.90% berbanding 3.82% di TikTok) dan memuncak pada Q3 (6.09%). Padankan promosi resipi TikTok dengan jualan terus B2B di Facebook.",
-                    "Facebook carries nearly 3x more urgent problem threads (10.90% vs. 3.82% on TikTok) peaking at 6.09% in Q3. Pair TikTok culinary reach with Facebook B2B supply support.",
+                    "Facebook merekodkan hampir 3x kadar tekanan (10.90%) berbanding TikTok (3.82%) dan memuncak pada Q3 (6.09%). Padankan promosi resipi TikTok dengan jualan terus B2B di Facebook.",
+                    "Facebook carries nearly 3x more urgent problem threads (10.90%) than TikTok (3.82%), peaking in Q3 (6.09%). Pair TikTok culinary reach with Facebook B2B supply support.",
                 ),
             ),
         ],
@@ -1839,15 +1887,15 @@ def render_easy_mode(data: dict, lang: str):
                 "7.44%",
                 t("Kadar Tekanan Tinggi Di Bebenang Agensi", "Elevated Distress In Agency Threads"),
                 t(
-                    "Perbincangan berkaitan agensi mencatatkan tekanan 7.44%, manakala Facebook hampir 3x lebih tinggi (10.90% berbanding 3.82% di TikTok). Utamakan balasan dua hala di laman Facebook DOF negeri.",
-                    "Agency-linked threads show 7.44% distress, and Facebook distress is nearly 3x TikTok (10.90% vs. 3.82%). Prioritize rapid two-way replies on state DOF Facebook pages.",
+                    "Perbincangan berkaitan agensi mencatatkan tekanan 7.44%, manakala Facebook (10.90%) hampir 3x lebih tinggi berbanding TikTok (3.82%). Utamakan balasan dua hala di laman Facebook DOF negeri.",
+                    "Agency-linked threads show 7.44% distress, and Facebook distress (10.90%) is nearly 3x TikTok (3.82%). Prioritize rapid two-way replies on state DOF Facebook pages.",
                 ),
             ),
             (
                 "high-alert",
                 "danger",
                 t("AMARAN TINGGI", "HIGH ALERT"),
-                "6.09% (Q3)",
+                "6.09%",
                 t("Puncak Tekanan Q3 Seiring Lonjakan 4x–7x", "Q3 Distress Peak Meets 4x–7x Surge"),
                 t(
                     "Masalah ternakan memuncak pada Q3 (6.09%) ketika aktiviti Q3–Q4 mencapai 79.1% jumlah setahun. Edarkan nasihat pencegahan penyakit dan kualiti air sebelum Q3 melalui Facebook dan rakan TikTok.",
@@ -1859,10 +1907,10 @@ def render_easy_mode(data: dict, lang: str):
                 "action",
                 t("TINDAKAN", "ACTION"),
                 t("0 Panduan", "0 Guides"),
-                t("Tutup Jurang Bahan Mentah Pelet (Bahan Mentah)", "Close The Raw-Material Feed Gap (Bahan Mentah)"),
+                t("Tutup Jurang Bahan Mentah Pelet", "Close The Raw-Material Feed Gap"),
                 t(
                     "Terdapat 0 panduan awam yang menyenaraikan sumber bahan mentah pelet yang sah. Menerbitkan direktori pembekal dan panduan makanan alternatif yang disahkan akan membantu penternak kecil.",
-                    "Zero (0) public guides list where to source raw pellet ingredients (bahan mentah). Publishing a verified DOF supplier and alternative-feed directory closes the community's top input gap.",
+                    "Zero public guides list where to source raw pellet ingredients. Publishing a verified DOF supplier and alternative-feed directory closes the community's top input gap.",
                 ),
             ),
         ],
@@ -1957,8 +2005,8 @@ def render_easy_mode(data: dict, lang: str):
             (
                 "Pejabat Perikanan Negeri Kedah",
                 t(
-                    "Contoh terbaik hab agensi Facebook dua hala (68 pengulas aktif) untuk program pengembangan dan maklum balas penternak.",
-                    "Benchmark two-way Facebook agency hub (68 active commenters) for extension outreach and farmer feedback.",
+                    "Contoh terbaik hab agensi Facebook dua hala dengan 68 pengulas aktif untuk program pengembangan dan maklum balas penternak.",
+                    "Benchmark two-way Facebook agency hub with 68 active commenters for extension outreach and farmer feedback.",
                 ),
             ),
             (
@@ -1971,8 +2019,8 @@ def render_easy_mode(data: dict, lang: str):
             (
                 "@ganu_reel.tv",
                 t(
-                    "Akaun berjangkauan tertinggi dalam rangkaian agensi TikTok (674 pautan)—berkesan untuk hebahan kesedaran pantas.",
-                    "Highest-reach account in the TikTok agency network (674 links)—effective for rapid public awareness campaigns.",
+                    "Akaun berjangkauan tertinggi dalam rangkaian agensi TikTok dengan 674 pautan—berkesan untuk hebahan kesedaran pantas.",
+                    "Highest-reach account in the TikTok agency network with 674 links—effective for rapid public awareness campaigns.",
                 ),
             ),
             (
@@ -2047,8 +2095,8 @@ def render_easy_mode(data: dict, lang: str):
 
     with c_chart:
         chart_header(
-            t("6 Topik Utama Komuniti Tilapia (% Catatan)", "Top 6 Tilapia Community Topics (% of Posts)"),
-            t("Ringkasan pantas 10,699 catatan awam: benih & jual beli paling tinggi, manakala panduan makanan ikan paling rendah.", "Quick snapshot of 10,699 public posts: fingerlings & trade lead, while fish feed advice lags behind."),
+            t("6 Topik Utama Komuniti Tilapia", "Top 6 Tilapia Community Topics"),
+            t("Peratusan daripada 10,699 catatan awam: benih & jual beli paling tinggi, manakala panduan makanan ikan paling rendah.", "Share of 10,699 public posts: fingerlings & trade lead, while fish feed advice lags behind."),
         )
         corpus_easy = data["corpus"]
         topic_specs = [
@@ -2057,7 +2105,7 @@ def render_easy_mode(data: dict, lang: str):
             ("T2_Water_Pond_RAS_Setup", t("Kualiti Air, Kolam & Tangki", "Water Quality, Ponds & Tanks")),
             ("T3_Disease_Mortality_Distress", t("Penyakit, Kematian & Masalah", "Disease, Mortality & Problems")),
             ("T6_Agency_Extension_Support", t("Bantuan Agensi & Kursus DOF", "Agency Help & DOF Courses")),
-            ("T1_Feed_Input_Costs", t("Makanan Ikan (Pelet) & Kos", "Fish Feed (Pellets) & Costs")),
+            ("T1_Feed_Input_Costs", t("Makanan Ikan, Pelet & Kos", "Fish Feed, Pellets & Costs")),
         ]
         t_rows = []
         for col_k, label_txt in topic_specs:
@@ -2130,7 +2178,7 @@ def load_network_nodes(network_name: str):
     return pd.read_csv(f"{DATA_DIR}/enriched_nodes/{network_name}_nodes_proposal_enriched.csv")
 
 
-# --- Sidebar (Apple HIG Connected Navigation Rail + Language & Accessibility) ---
+# --- Sidebar: Apple HIG Connected Navigation Rail + Language & Accessibility ---
 with st.sidebar:
     logos_html = ""
     if UUM_B64 and SULAM_B64:
@@ -2163,24 +2211,24 @@ with st.sidebar:
         t("RUANG KERJA", "WORKSPACE"),
         ["simple", "dashboard", "upload"],
         format_func=lambda m, _l=lang: {
-            "simple": tl(_l, "Mod Mudah (Penternak & Warga Emas)", "Easy Mode (Farmers & Seniors)"),
-            "dashboard": tl(_l, "Papan Pemuka Penuh (SNA & NLP)", "Full Dashboard (SNA & NLP)"),
-            "upload": tl(_l, "Analisis Data Anda (CSV)", "Analyze Your Data (CSV)"),
+            "simple": tl(_l, "Mod Mudah", "Easy Mode"),
+            "dashboard": tl(_l, "Papan Pemuka Penuh", "Full Dashboard"),
+            "upload": tl(_l, "Analisis Data CSV", "CSV Data Analyzer"),
         }[m],
         key="operating_mode",
     )
     large_text = st.toggle(
-        t("Teks Besar / Mesra Warga Emas (A+)", "Large Text / Senior Friendly (A+)"),
+        t("Teks Besar · Mesra Warga Emas", "Large Text · Senior Friendly"),
         value=False,
         key="large_text",
         help=t(
-            "Besarkan teks kepada 17–18px dengan kontras tinggi (#1D1D1F) dan jarak baris lebih luas di semua paparan.",
-            "Enlarge text to 17–18px with high-contrast ink (#1D1D1F) and generous line spacing across all workspaces.",
+            "Besarkan teks kepada 17–18px dengan kontras tinggi dan jarak baris lebih luas di semua paparan.",
+            "Enlarge text to 17–18px with high-contrast ink and generous line spacing across all workspaces.",
         ),
     )
     st.html('<hr class="sb-footer-divider">')
     if st.button(
-        t("Panduan Pengguna (BM / EN)", "User Manual (BM / EN)"),
+        t("Panduan Pengguna", "User Manual"),
         key="open_manual_btn",
         width="stretch",
     ):
@@ -2196,7 +2244,7 @@ with st.sidebar:
         f'</div>'
     )
 
-# --- Global Large Text / Senior Accessibility CSS Override (A+) ---
+# --- Global Large Text / Senior Accessibility CSS Override ---
 if large_text:
     st.html(
         """
@@ -2230,11 +2278,13 @@ if large_text:
             color: #1D1D1F !important;
         }
         .hig-header-title {
-            font-size: 20px !important;
+            font-size: 18px !important;
+            line-height: 1.25 !important;
+            letter-spacing: -0.026em !important;
             color: #1D1D1F !important;
         }
         .hig-pill {
-            font-size: 13.5px !important;
+            font-size: 11.8px !important;
         }
         .swiss-chart-title, .swiss-table-label, .swiss-kpi-code {
             font-size: 14.8px !important;
@@ -2296,6 +2346,9 @@ if large_text:
         .stCodeBlock pre {
             font-size: 17px !important;
             color: #1D1D1F !important;
+            white-space: pre-wrap !important;
+            word-break: break-word !important;
+            overflow-wrap: anywhere !important;
         }
         .stButton > button[kind="primary"],
         .stButton > button[kind="primary"] p {
@@ -2320,7 +2373,7 @@ if large_text:
         """
     )
 
-# --- Sleek Compact 1-Row Top Header Bar (Above-the-Fold Hierarchy) ---
+# --- Compact Top Institutional Header Bar With Full Official Project Title ---
 hdr_logos_html = ""
 if UUM_B64 and SULAM_B64:
     hdr_logos_html = (
@@ -2331,8 +2384,8 @@ if UUM_B64 and SULAM_B64:
         f'</div>'
     )
 hdr_title_txt = t(
-    "Wawasan Rangkaian & Komuniti Akuakultur Tilapia",
-    "Tilapia Aquaculture Community & Network Insights",
+    "Pengenalpastian Pempengaruh Berasaskan Komuniti dan Penglibatan Pemegang Taruh dalam Rangkaian Sosial Industri Tilapia",
+    "Community-Based Influencer Identification and Stakeholder Engagement in Tilapia Industry Social Networks",
 )
 pill_items = t("10,699 Item", "10,699 Items")
 pill_accts = t("7,029 Akaun", "7,029 Accounts")
@@ -2374,7 +2427,7 @@ if mode == "dashboard":
     # ------------------------------------------------------------------
     with t1:
         swiss_kpi_row([
-            (t("PERBINCANGAN AWAM", "PUBLIC DISCUSSIONS"), "10,699", "TikTok 9,837 | Facebook 862 (Q1–Q4)", True),
+            (t("PERBINCANGAN AWAM", "PUBLIC DISCUSSIONS"), "10,699", "TikTok 9,837 | Facebook 862 · Q1–Q4", True),
             (t("AKAUN AKTIF", "ACTIVE ACCOUNTS"), "7,029", t("7,168 pautan interaksi | 71.8% terhubung", "7,168 interaction links | 71.8% connected"), False),
             (t("KUMPULAN BERBEZA", "DISTINCT GROUPS"), "158", t("Pemisahan komuniti Q = 0.952", "Community separation Q = 0.952"), False),
             (t("PENGHUBUNG RENTAS PERANAN", "CROSS-ROLE BRIDGES"), "61", t("Akaun menghubungkan penternak, industri & agensi", "Accounts connecting farmers, industry & agencies"), True),
@@ -2382,7 +2435,7 @@ if mode == "dashboard":
 
         st.html(
             f'<div class="swiss-note"><strong>{t("MAKSUDNYA UNTUK KOMUNITI — ", "WHAT THIS MEANS FOR THE COMMUNITY — ")}</strong>'
-            f'{t("TikTok berfungsi seperti saluran siaran luas di mana ribuan penonton mengikuti pencipta kandungan individu, manakala Facebook berfungsi seperti bilik nasihat yang rapat (ketumpatan kumpulan 10x–45x lebih tinggi) di mana komuniti penternak menyelesaikan masalah kolam dan berjual beli benih. Merentasi kedua-dua platform, <strong>71.8%</strong> akaun aktif bersambung dalam satu jaringan yang disatukan oleh hanya <strong>61 akaun penghubung rentas peranan</strong>.", "TikTok works like a wide broadcast channel where thousands of viewers follow individual creators, while Facebook works like small, tightly knit advisory rooms (10x–45x higher group density) where farmers troubleshoot pond problems and trade fingerlings. Across both platforms, <strong>71.8%</strong> of active accounts link into one connected web held together by just <strong>61 cross-role bridge accounts</strong>.")}</div>'
+            f'{t("TikTok berfungsi seperti saluran siaran luas di mana ribuan penonton mengikuti pencipta kandungan individu, manakala Facebook berfungsi seperti bilik nasihat yang rapat dengan ketumpatan kumpulan 10x–45x lebih tinggi di mana komuniti penternak menyelesaikan masalah kolam dan berjual beli benih. Merentasi kedua-dua platform, <strong>71.8%</strong> akaun aktif bersambung dalam satu jaringan yang disatukan oleh hanya <strong>61 akaun penghubung rentas peranan</strong>.", "TikTok works like a wide broadcast channel where thousands of viewers follow individual creators, while Facebook works like small, tightly knit advisory rooms with 10x–45x higher group density where farmers troubleshoot pond problems and trade fingerlings. Across both platforms, <strong>71.8%</strong> of active accounts link into one connected web held together by just <strong>61 cross-role bridge accounts</strong>.")}</div>'
         )
 
         section_header(
@@ -2401,7 +2454,7 @@ if mode == "dashboard":
 
         with c_left:
             chart_header(
-                t("Pertumbuhan Rangkaian Suku Tahun (Akaun Aktif lwn. Pautan)", "Quarterly Network Growth (Active Accounts vs. Links)"),
+                t("Pertumbuhan Rangkaian Suku Tahun — Akaun Aktif lwn. Pautan", "Quarterly Network Growth — Active Accounts vs. Links"),
                 t("Akaun aktif berkembang daripada 508 pada Q1 kepada 3,242 pada Q4.", "Active accounts expand from 508 in Q1 to 3,242 in Q4."),
             )
             fig_q = go.Figure()
@@ -2422,8 +2475,8 @@ if mode == "dashboard":
 
         with c_right:
             chart_header(
-                t("Trajektori Topik & Tekanan Suku Tahun (% Catatan)", "Quarterly Topics & Distress Trajectory (% of Posts)"),
-                t("Perbincangan kulinari mendahului Q1, benih/jualan mendahului Q2–Q4, dan tekanan memuncak pada Q3.", "Culinary chatter leads Q1, seed/trade leads Q2–Q4, and distress spikes in Q3."),
+                t("Trajektori Topik & Tekanan Suku Tahun", "Quarterly Topics & Distress Trajectory"),
+                t("Peratusan catatan mengikut suku tahun: kulinari mendahului Q1, benih/jualan mendahului Q2–Q4, dan tekanan memuncak pada Q3.", "Share of posts by quarter: culinary chatter leads Q1, seed/trade leads Q2–Q4, and distress spikes in Q3."),
             )
             fig_qt = go.Figure()
             fig_qt.add_trace(go.Scatter(x=q_df["Quarter"], y=q_df["Seed_Trade_Pct"], mode="lines+markers", name=t("Benih/Jualan/Harga %", "Seed/Trade/Price %"), line=dict(color=ACCENT, width=2.6), marker=dict(symbol="circle", size=7)))
@@ -2443,7 +2496,7 @@ if mode == "dashboard":
                 ),
             )
 
-        st.html(f'<div class="swiss-table-label">{t("JADUAL RINGKASAN SUKU TAHUN (Q1–Q4 2026)", "QUARTERLY SUMMARY TABLE (Q1–Q4 2026)")}</div>')
+        st.html(f'<div class="swiss-table-label">{t("JADUAL RINGKASAN SUKU TAHUN · Q1–Q4 2026", "QUARTERLY SUMMARY TABLE · Q1–Q4 2026")}</div>')
         q_disp = q_df[["Quarter", "Total_Items", "SNA_Nodes", "SNA_Edges", "Distress_Pct", "Top_Domain_Theme", "Top_Degree_Hub", "Top_Betweenness_Bridge", "Modularity_Q", "LCC_Pct", "TT_Items", "FB_Items"]].copy()
         q_disp.columns = [
             t("Suku", "Quarter"),
@@ -2454,7 +2507,7 @@ if mode == "dashboard":
             t("Topik Utama", "Leading Topic"),
             t("Hab Jangkauan Tertinggi", "Top Reach Hub"),
             t("Akaun Penghubung Tertinggi", "Top Bridge Account"),
-            t("Pemisahan (Q)", "Separation (Q)"),
+            t("Modulariti Q", "Modularity Q"),
             t("Teras Terhubung %", "Connected Core %"),
             "TikTok",
             "Facebook",
@@ -2483,7 +2536,7 @@ if mode == "dashboard":
             t("Paparan Rangkaian", "Network View"),
             t("Akaun", "Accounts"),
             t("Pautan", "Links"),
-            t("Pemisahan (Q)", "Separation (Q)"),
+            t("Modulariti Q", "Modularity Q"),
             t("Penghubung Rentas Peranan", "Cross-Role Bridges"),
             t("Akaun CbC Tertinggi", "Top CbC Account"),
             t("Skor CbC Tertinggi", "Top CbC Score"),
@@ -2501,12 +2554,12 @@ if mode == "dashboard":
         section_header(
             "02",
             t(
-                "Peta Rangkaian Visual (Susun Atur ForceAtlas2)",
-                "Visual Network Maps (ForceAtlas2 Layout)",
+                "Peta Rangkaian Visual — ForceAtlas2",
+                "Visual Network Maps — ForceAtlas2",
             ),
             t(
-                "Setiap titik mewakili satu akaun dan setiap garis mewakili komen atau balasan. Kelompok berwarna sama menunjukkan komuniti yang berinteraksi rapat; label lebih besar menandakan akaun dengan jangkauan terluas (kiri) atau peranan penghubung terkuat antara kumpulan (kanan).",
-                "Each dot represents an account and each line represents comments or replies. Clusters of the same color show communities that interact closely; larger labels highlight accounts with the widest reach (left) or strongest bridging role between groups (right).",
+                "Setiap titik mewakili satu akaun dan setiap garis mewakili komen atau balasan. Kelompok berwarna sama menunjukkan komuniti yang berinteraksi rapat; label lebih besar menandakan akaun dengan jangkauan terluas di sebelah kiri atau peranan penghubung terkuat antara kumpulan di sebelah kanan.",
+                "Each dot represents an account and each line represents comments or replies. Clusters of the same color show communities that interact closely; larger labels highlight accounts with the widest reach on the left or strongest bridging role between groups on the right.",
             ),
             compact_top=True,
         )
@@ -2543,8 +2596,8 @@ if mode == "dashboard":
         swiss_kpi_row([
             (t("AKAUN AKTIF", "ACTIVE ACCOUNTS"), f"{int(row_m['nodes']):,}", t(f"{int(row_m['edges']):,} pautan interaksi", f"{int(row_m['edges']):,} interaction links"), True),
             (t("PEMISAHAN KOMUNITI", "COMMUNITY SEPARATION"), f"{row_m['modularity_Q']:.3f}", t(f"{int(row_b['communities'])} kumpulan | Pengelompokan {row_c['avg_clustering_coeff']:.4f}", f"{int(row_b['communities'])} groups | Clustering {row_c['avg_clustering_coeff']:.4f}"), False),
-            (t("TERAS TERHUBUNG", "CONNECTED CORE"), f"{row_b['largest_component_pct']}%", t(f"Lapisan teras terdalam (K-Core) = {int(row_m['max_k_core'])}", f"Deepest core layer (K-Core) = {int(row_m['max_k_core'])}"), False),
-            (t("PEMPENGARUH UTAMA (CbC)", "TOP INFLUENCER (CbC)"), f"{row_m['max_cbc']:.2f}", f"{row_m['top_cbc_account']}", True),
+            (t("TERAS TERHUBUNG", "CONNECTED CORE"), f"{row_b['largest_component_pct']}%", t(f"Lapisan teras terdalam K-Core = {int(row_m['max_k_core'])}", f"Deepest core layer K-Core = {int(row_m['max_k_core'])}"), False),
+            (t("PEMPENGARUH UTAMA · CbC", "TOP INFLUENCER · CbC"), f"{row_m['max_cbc']:.2f}", f"{row_m['top_cbc_account']}", True),
         ])
 
         st.html(f'<p class="swiss-caption"><strong>{t("PEMERHATIAN UTAMA —", "KEY OBSERVATION —")}</strong> {atlas_summary}</p>')
@@ -2559,32 +2612,32 @@ if mode == "dashboard":
             with gc1:
                 st.html(
                     f'<div class="gephi-plate"><div class="gephi-tag">{deg_code_disp} / {t("PAPARAN JANGKAUAN LANGSUNG", "DIRECT REACH VIEW")}</div>'
-                    f'<div class="gephi-title">{t("Saiz Mengikut Sambungan Langsung (Degree)", "Sized by Direct Connections (Degree)")}</div>'
+                    f'<div class="gephi-title">{t("Saiz Mengikut Sambungan Langsung", "Sized by Direct Connections")}</div>'
                     f'<div class="gephi-meta">{t("Menunjukkan pihak yang menarik audiens pengulas langsung terbesar.", "Shows who attracts the largest direct audience of commenters.")}</div></div>'
                 )
                 st.image(deg_path, width="stretch", alt=t(f"Peta rangkaian {atlas_label} mengikut jangkauan langsung", f"{atlas_label} network map sized by direct reach"))
             with gc2:
                 st.html(
                     f'<div class="gephi-plate"><div class="gephi-tag">{btw_code_disp} / {t("PAPARAN PENGHUBUNG STRUKTUR", "STRUCTURAL BRIDGE VIEW")}</div>'
-                    f'<div class="gephi-title">{t("Saiz Mengikut Peranan Penghubung (Betweenness)", "Sized by Cross-Group Brokerage (Betweenness)")}</div>'
+                    f'<div class="gephi-title">{t("Saiz Mengikut Peranan Penghubung", "Sized by Cross-Group Brokerage")}</div>'
                     f'<div class="gephi-meta">{t("Menunjukkan pihak yang menyambungkan kluster berbeza yang jarang berinteraksi terus.", "Shows who connects separate clusters that rarely talk directly.")}</div></div>'
                 )
                 st.image(btw_path, width="stretch", alt=t(f"Peta rangkaian {atlas_label} mengikut peranan penghubung", f"{atlas_label} network map sized by bridging role"))
         elif view_mode == "reach_only":
             st.html(
                 f'<div class="gephi-plate"><div class="gephi-tag">{deg_code_disp} / {t("PAPARAN LEBAR PENUH", "FULL-WIDTH VIEW")}</div>'
-                f'<div class="gephi-title">{atlas_label} — {t("Jangkauan Langsung (Degree)", "Direct Reach (Degree)")}</div></div>'
+                f'<div class="gephi-title">{atlas_label} — {t("Jangkauan Langsung", "Direct Reach")}</div></div>'
             )
             st.image(deg_path, width="stretch", alt=t(f"Peta jangkauan penuh {atlas_label}", f"{atlas_label} full-width reach network map"))
         else:
             st.html(
                 f'<div class="gephi-plate"><div class="gephi-tag">{btw_code_disp} / {t("PAPARAN LEBAR PENUH", "FULL-WIDTH VIEW")}</div>'
-                f'<div class="gephi-title">{atlas_label} — {t("Penghubung Struktur (Betweenness)", "Structural Bridges (Betweenness)")}</div></div>'
+                f'<div class="gephi-title">{atlas_label} — {t("Penghubung Struktur", "Structural Bridges")}</div></div>'
             )
             st.image(btw_path, width="stretch", alt=t(f"Peta penghubung penuh {atlas_label}", f"{atlas_label} full-width bridge network map"))
 
         contact_sheet = st.expander(
-            t("LAYARI SEMUA 20 PETA RANGKAIAN (GALERI LENGKAP)", "BROWSE ALL 20 NETWORK MAPS (COMPLETE GALLERY)"),
+            t("LAYARI SEMUA 20 PETA RANGKAIAN — GALERI LENGKAP", "BROWSE ALL 20 NETWORK MAPS — COMPLETE GALLERY"),
             on_change="rerun",
             key="gephi_contact_sheet",
         )
@@ -2647,10 +2700,10 @@ if mode == "dashboard":
             key="tab3_metric",
             format_func=lambda x, _l=lang: {
                 "cbc": tl(_l, "Pengaruh Komuniti (CbC)", "Community Influence (CbC)"),
-                "degree": tl(_l, "Jangkauan Langsung (Degree)", "Direct Reach (Degree)"),
-                "betweenness": tl(_l, "Skor Penghubung (Betweenness)", "Bridge Score (Betweenness)"),
-                "k_core": tl(_l, "Kedalaman Teras (K-Core)", "Core Depth (K-Core)"),
-                "eigenvector": tl(_l, "Pengaruh Berhubung (Eigenvector)", "Connected Influence (Eigenvector)"),
+                "degree": tl(_l, "Jangkauan Langsung · Degree", "Direct Reach · Degree"),
+                "betweenness": tl(_l, "Skor Penghubung · Betweenness", "Bridge Score · Betweenness"),
+                "k_core": tl(_l, "Kedalaman Teras · K-Core", "Core Depth · K-Core"),
+                "eigenvector": tl(_l, "Pengaruh Berhubung · Eigenvector", "Connected Influence · Eigenvector"),
             }[x],
         )
         top_n = f3.slider(t("BARIS", "ROWS"), 5, 50, 15, key="tab3_top_n")
@@ -2668,7 +2721,7 @@ if mode == "dashboard":
             format_func=lambda x, _l=lang: tl(_l, "Semua Peranan Praktikal", "All Operational Roles") if x == "__ALL__" else x,
         )
         acct_search = f5.text_input(
-            t("CARI AKAUN (CTH. ROQISAIF, KEDAH, CHESAYANG)", "SEARCH ACCOUNT (E.G. ROQISAIF, KEDAH, CHESAYANG)"),
+            t("CARI AKAUN — CTH. ROQISAIF, KEDAH, CHESAYANG", "SEARCH ACCOUNT — E.G. ROQISAIF, KEDAH, CHESAYANG"),
             placeholder=t("Taip nama akaun...", "Type account name..."),
             key="tab3_account_search",
         )
@@ -2702,8 +2755,8 @@ if mode == "dashboard":
                 global_hits = int(all_lbl_norm.map(lambda val: q_norm in val).sum()) if q_norm else 0
                 if global_hits > 0 and (sel_net != "10_ALL_TT_FB" or sel_op != "__ALL__"):
                     hint_msg = t(
-                        f"Tiada akaun sepadan dengan \"<strong>{q_esc}</strong>\" dalam penapis semasa, tetapi <strong>{global_hits} akaun ditemui</strong> dalam gabungan semua platform/peranan.",
-                        f"No accounts matched \"<strong>{q_esc}</strong>\" in the current filter, but <strong>{global_hits} matching account(s) exist</strong> across all platforms/roles.",
+                        f"Tiada akaun sepadan dengan \"<strong>{q_esc}</strong>\" dalam penapis semasa, tetapi <strong>{global_hits} akaun ditemui</strong> dalam gabungan semua platform dan peranan.",
+                        f"No accounts matched \"<strong>{q_esc}</strong>\" in the current filter, but <strong>{global_hits} matching accounts exist</strong> across all platforms and roles.",
                     )
                     st.html(f'<div class="swiss-note">{hint_msg}</div>')
                     st.button(
@@ -2748,8 +2801,8 @@ if mode == "dashboard":
                     fig_sc.update_traces(marker=marker_cfg)
                 apply_swiss_plot(fig_sc, height=430, legend_position="bottom")
                 fig_sc.update_layout(
-                    xaxis_title=t("Jangkauan Langsung (Degree)", "Direct Reach (Degree)"),
-                    yaxis_title=t("Skor Penghubung (Betweenness)", "Bridge Score (Betweenness)"),
+                    xaxis_title=t("Jangkauan Langsung", "Direct Reach"),
+                    yaxis_title=t("Skor Penghubung", "Bridge Score"),
                     legend=dict(orientation="h", yanchor="top", y=-0.22, x=0, xanchor="left", font=dict(size=11.2, color=INK_BODY)),
                     margin=dict(t=22, b=118, l=52, r=24),
                 )
@@ -2793,7 +2846,7 @@ if mode == "dashboard":
             )
             export_df = ndf_sorted[export_cols]
             st.download_button(
-                t("MUAT TURUN SENARAI DITAPIS (CSV)", "DOWNLOAD FILTERED LIST (CSV)"),
+                t("MUAT TURUN SENARAI DITAPIS · CSV", "DOWNLOAD FILTERED LIST · CSV"),
                 data=export_df.to_csv(index=False).encode("utf-8"),
                 file_name=f"tilapia_filtered_accounts_{sel_net}.csv",
                 mime="text/csv",
@@ -2801,8 +2854,8 @@ if mode == "dashboard":
                 disabled=(len(export_df) == 0),
             )
             exp_cap = t(
-                f"Mengeksport {len(export_df):,} akaun ditapis (termasuk pautan profil awam).",
-                f"Exports {len(export_df):,} filtered accounts (including public profile links).",
+                f"Mengeksport {len(export_df):,} akaun ditapis termasuk pautan profil awam.",
+                f"Exports {len(export_df):,} filtered accounts including public profile links.",
             )
             st.html(f'<p class="swiss-caption" style="margin-top:6px;">{exp_cap}</p>')
 
@@ -2833,7 +2886,7 @@ if mode == "dashboard":
             corr_m.columns = c_lbls
             fig_sp = px.imshow(corr_m, text_auto=True, color_continuous_scale=SWISS_SEQ_SCALE, zmin=0, zmax=1)
             chart_header(
-                t("Sejauh Mana Kebebasan Metrik Pengaruh? (Korelasi Spearman)", "How Independent Are the Influence Metrics? (Spearman Correlation)"),
+                t("Kebebasan Metrik Pengaruh — Korelasi Spearman", "Influence Metric Independence — Spearman Correlation"),
                 t("Korelasi rendah antara Jangkauan dan CbC (0.171) mengesahkan setiap metrik menangkap jenis pemimpin yang berbeza.", "Low correlation between Reach and CbC (0.171) confirms each metric captures a different type of leader."),
             )
             apply_swiss_plot(fig_sp, height=370, legend_position="none")
@@ -2886,8 +2939,8 @@ if mode == "dashboard":
             )
             fig_cov.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
             chart_header(
-                t("Perbandingan Capaian Komuniti — 20 Akaun Teratas (% Kumpulan Dicapai)", "Community Reach Comparison — Top-20 Seeds (% Groups Reached)"),
-                t("Merentasi keseluruhan ekosistem, CbC mencapai 23.4% komuniti (37 kumpulan), mendahului Jangkauan Global (22.8%).", "Across the full ecosystem, CbC reaches 23.4% of communities (37 groups), ahead of Global Reach (22.8%)."),
+                t("Perbandingan Capaian Komuniti — 20 Akaun Teratas", "Community Reach Comparison — Top-20 Seeds"),
+                t("Merentasi keseluruhan ekosistem, CbC mencapai 23.4% daripada 158 komuniti, mendahului Jangkauan Global (22.8%).", "Across the full ecosystem, CbC reaches 23.4% of 158 communities, ahead of Global Reach (22.8%)."),
             )
             apply_swiss_plot(fig_cov, height=370, legend_position="top")
             fig_cov.update_layout(yaxis_range=[0, 118], xaxis_title="", margin=dict(t=44, b=36, l=44, r=16))
@@ -2909,8 +2962,8 @@ if mode == "dashboard":
                 "Directory of All 61 Cross-Role Bridge Accounts",
             ),
             t(
-                "Kesemua 61 akaun ini menyertai secara aktif dalam dua atau lebih lingkaran komuniti (penternak, industri dan agensi), membawa maklumat praktikal merentasi sempadan kumpulan.",
-                "These 61 accounts actively participate across two or more stakeholder circles (farmers, industry, and agencies), carrying practical information across group boundaries.",
+                "Kesemua 61 akaun ini menyertai secara aktif dalam dua atau lebih lingkaran komuniti merangkumi penternak, industri dan agensi, membawa maklumat praktikal merentasi sempadan kumpulan.",
+                "These 61 accounts actively participate across two or more stakeholder circles spanning farmers, industry, and agencies, carrying practical information across group boundaries.",
             ),
         )
         br_roles = sorted(data["bridges61"]["Roles_Bridged"].unique().tolist())
@@ -2939,15 +2992,15 @@ if mode == "dashboard":
         )
 
         fb_anon_exp = st.expander(
-            t("NOTA TENTANG PESERTA KUMPULAN FACEBOOK TANPA NAMA (6 CATATAN / BALASAN)", "NOTE ON ANONYMOUS FACEBOOK GROUP PARTICIPANTS (6 POSTS / REPLIES)"),
+            t("NOTA PESERTA KUMPULAN FACEBOOK TANPA NAMA — 6 CATATAN & BALASAN", "NOTE ON ANONYMOUS FACEBOOK GROUP PARTICIPANTS — 6 POSTS & REPLIES"),
             on_change="rerun",
             key="fb_anon_expander",
         )
         if fb_anon_exp.open:
             with fb_anon_exp:
                 fb_anon_note = t(
-                    'Sebahagian penternak menggunakan ciri "Siaran Tanpa Nama" Facebook apabila bertanyakan soalan sensitif (seperti menghilangkan rasa <em>hanyir</em>) atau menyemak margin harga borong. Setiap peserta tanpa nama dinomborkan berasingan supaya individu berbeza tidak sekali-kali digabungkan.',
-                    'Some farmers use Facebook\'s built-in "Anonymous Post" feature when asking sensitive troubleshooting questions (such as eliminating muddy <em>hanyir</em> taste) or checking wholesale pricing margins. Each anonymous poster is numbered separately so different people are never merged together.',
+                    'Sebahagian penternak menggunakan ciri "Siaran Tanpa Nama" Facebook apabila bertanyakan soalan sensitif seperti menghilangkan rasa <em>hanyir</em> atau menyemak margin harga borong. Setiap peserta tanpa nama dinomborkan berasingan supaya individu berbeza tidak sekali-kali digabungkan.',
+                    'Some farmers use Facebook\'s built-in "Anonymous Post" feature when asking sensitive troubleshooting questions such as eliminating muddy <em>hanyir</em> taste or checking wholesale pricing margins. Each anonymous poster is numbered separately so different people are never merged together.',
                 )
                 st.html(f'<p class="swiss-explain">{fb_anon_note}</p>')
                 st.dataframe(
@@ -2985,20 +3038,20 @@ if mode == "dashboard":
         )
         t4_badge_hi = t("AMARAN TINGGI", "HIGH ALERT")
         t4_badge_act = t("TINDAKAN", "ACTION")
-        t4_c1_title = t("Tekanan Facebook (~3x TikTok 3.82%)", "Facebook Distress (~3x TikTok 3.82%)")
+        t4_c1_title = t("Tekanan Facebook · 3x TikTok", "Facebook Distress · 3x TikTok")
         t4_c1_body = t(
             "Kadar aduan kematian ikan, penyakit dan kualiti air jauh lebih tertumpu di Facebook (10.90%) berbanding TikTok (3.82%).",
             "Urgent reports of fish mortality, disease, and water-quality issues concentrate heavily on Facebook (10.90%) versus TikTok (3.82%).",
         )
         t4_c2_title = t("Puncak Tekanan Bermusim Q3", "Q3 Seasonal Distress Peak")
         t4_c2_body = t(
-            "Tekanan akuakultur memuncak pada suku ketiga (Q3: 6.09%)—jadikan tempoh sebelum Q3 sebagai fasa hebahan pencegahan utama.",
+            "Tekanan akuakultur memuncak pada suku ketiga Q3 (6.09%)—jadikan tempoh sebelum Q3 sebagai fasa hebahan pencegahan utama.",
             "Aquaculture distress peaks sharply in Q3 (6.09%)—making pre-Q3 outreach the critical window for preventive advisories.",
         )
-        t4_c3_title = t("Bebenang Agensi &amp; Bahan Mentah Pelet", "Agency Threads &amp; Pellet Raw Materials (Bahan Mentah)")
+        t4_c3_title = t("Bebenang Agensi &amp; Bahan Mentah Pelet", "Agency Threads &amp; Pellet Raw Materials")
         t4_c3_body = t(
             "Bebenang agensi merekodkan tekanan 7.44%, manakala 0 direktori awam menyenaraikan sumber bahan mentah pelet untuk penternak kecil.",
-            "Agency-linked threads record 7.44% distress, while 0 public directories explain where smallholders can source pellet raw materials (bahan mentah).",
+            "Agency-linked threads record 7.44% distress, while 0 public directories explain where smallholders can source pellet raw materials.",
         )
         st.html(
             f"""
@@ -3048,7 +3101,7 @@ if mode == "dashboard":
                 color_discrete_map={"Facebook": ACCENT, "TikTok": BLACK},
             )
             chart_header(
-                t("Topik Perbincangan — Facebook lwn. TikTok (%)", "Discussion Topics — Facebook vs. TikTok (%)"),
+                t("Topik Perbincangan — Facebook lwn. TikTok", "Discussion Topics — Facebook vs. TikTok"),
                 t("Hampir separuh catatan Facebook membincangkan benih & jual beli (47.1%); TikTok mendahului permintaan kulinari (15.1%).", "Nearly half of Facebook posts discuss fingerlings & trade (47.1%); TikTok leads in culinary demand (15.1%)."),
             )
             apply_swiss_plot(fig_tp, height=360, horizontal=True, legend_position="top")
@@ -3098,7 +3151,7 @@ if mode == "dashboard":
             )
             fig_ds.update_traces(texttemplate="%{text:.1f}%", textposition="inside")
             chart_header(
-                t("Cabaran Ternakan Mendesak (Kadar Tekanan Mengikut Platform)", "Urgent Farming Challenges (Distress Rate by Platform)"),
+                t("Cabaran Ternakan Mendesak Mengikut Platform", "Urgent Farming Challenges by Platform"),
                 t("Tekanan ternakan hampir 3x lebih tinggi di Facebook (10.9%) berbanding di TikTok (3.8%).", "Farming distress is nearly 3x higher on Facebook (10.9%) than on TikTok (3.8%)."),
             )
             apply_swiss_plot(fig_ds, height=360, legend_position="top")
@@ -3116,8 +3169,8 @@ if mode == "dashboard":
 
         takeaway_head = t("APA MAKSUD INI? — ", "WHAT THIS MEANS — ")
         takeaway_body = t(
-            "TikTok paling kuat untuk menarik minat resipi dan pengguna (15.1%), manakala Facebook menumpukan perbincangan teknikal, jual beli benih (47.1%) dan hampir 3x lebih banyak aduan masalah mendesak (10.90% berbanding 3.82% di TikTok). Bagi pegawai DOF dan pembekal, memantau kumpulan Facebook sebelum Q3 ialah cara terpantas mengesan risiko kematian ikan dan kekurangan bekalan lebih awal.",
-            "TikTok excels at consumer recipe demand (15.1%), while Facebook carries technical trade (47.1%) and nearly 3x higher urgent distress (10.90% vs. 3.82% on TikTok). For DOF officers and suppliers, monitoring Facebook groups ahead of Q3 is the fastest early-warning channel for spotting fish mortality risks and input shortages.",
+            "TikTok paling kuat untuk menarik minat resipi dan pengguna (15.1%), manakala Facebook menumpukan perbincangan teknikal, jual beli benih (47.1%) dan hampir 3x lebih banyak aduan masalah mendesak di Facebook (10.90%) berbanding TikTok (3.82%). Bagi pegawai DOF dan pembekal, memantau kumpulan Facebook sebelum Q3 ialah cara terpantas mengesan risiko kematian ikan dan kekurangan bekalan lebih awal.",
+            "TikTok excels at consumer recipe demand (15.1%), while Facebook carries technical trade (47.1%) and nearly 3x higher urgent distress on Facebook (10.90%) than TikTok (3.82%). For DOF officers and suppliers, monitoring Facebook groups ahead of Q3 is the fastest early-warning channel for spotting fish mortality risks and input shortages.",
         )
         st.html(f'<div class="swiss-note"><strong>{takeaway_head}</strong>{takeaway_body}</div>')
 
@@ -3139,8 +3192,8 @@ if mode == "dashboard":
             hm_df = hm_df.rename(columns={"Distress_Pct": "Distress %"})
         fig_hm = px.imshow(hm_df, text_auto=".1f", aspect="auto", color_continuous_scale=SWISS_SEQ_SCALE)
         chart_header(
-            t("Perkara yang Dibincangkan oleh Hab Utama Komuniti (% Perbincangan Setiap Hab)", "What Top Community Hubs Actually Discuss (% of Each Hub's Threads)"),
-            t("Petak biru lebih gelap menunjukkan pengkhususan setiap akaun—daripada permintaan kulinari (@chesayang_kitchen) hingga nasihat kolam/makanan (@roqisaif) dan pengembangan komuniti agensi.", "Darker blue cells show each account's specialty—from culinary demand (@chesayang_kitchen) to pond/feed advice (@roqisaif) and agency extension."),
+            t("Perkara yang Dibincangkan oleh Hab Utama Komuniti", "What Top Community Hubs Actually Discuss"),
+            t("Peratusan bebenang setiap hab: petak biru gelap menunjukkan fokus akaun daripada permintaan kulinari @chesayang_kitchen hingga nasihat kolam & makanan @roqisaif.", "Percentage of each hub's threads: darker blue cells show each account's specialty from culinary demand @chesayang_kitchen to pond & feed advice @roqisaif."),
         )
         apply_swiss_plot(fig_hm, height=420, legend_position="none")
         fig_hm.update_layout(yaxis=dict(showgrid=False, automargin=True), xaxis=dict(automargin=True), margin=dict(t=16, b=44, l=16, r=16))
@@ -3158,14 +3211,14 @@ if mode == "dashboard":
         c_sil, c_ht = st.columns([5, 7])
         with c_sil:
             fig_sil = go.Figure()
-            fig_sil.add_trace(go.Scatter(x=data["silhouette"]["k_clusters"], y=data["silhouette"]["silhouette_euclidean"], mode="lines+markers", name=t("Skor Euclidean (Memuncak pada 6)", "Euclidean Score (Peaks at 6)"), line=dict(color=ACCENT, width=2.5), marker=dict(symbol="circle", size=7)))
+            fig_sil.add_trace(go.Scatter(x=data["silhouette"]["k_clusters"], y=data["silhouette"]["silhouette_euclidean"], mode="lines+markers", name=t("Skor Euclidean · Puncak k = 6", "Euclidean Score · Peak k = 6"), line=dict(color=ACCENT, width=2.5), marker=dict(symbol="circle", size=7)))
             fig_sil.add_trace(go.Scatter(x=data["silhouette"]["k_clusters"], y=data["silhouette"]["silhouette_cosine"], mode="lines+markers", name=t("Skor Kosinus", "Cosine Score"), line=dict(color=BLACK, width=2.2), marker=dict(symbol="square", size=7)))
             chart_header(
-                t("Semakan Kualiti Pengelompokan Topik (Indeks Siluet)", "Topic Grouping Quality Check (Silhouette Index)"),
+                t("Semakan Kualiti Pengelompokan Topik — Indeks Siluet", "Topic Grouping Quality Check — Silhouette Index"),
                 t("Puncak pada k = 6 mengesahkan enam kategori topik akuakultur kami padan dengan data.", "A peak at k = 6 confirms our six aquaculture topic categories fit the data cleanly."),
             )
             apply_swiss_plot(fig_sil, height=330, legend_position="top")
-            fig_sil.update_layout(xaxis_title=t("Bilangan Kumpulan Topik (k)", "Number of Topic Groups (k)"), yaxis_title=t("Skor Siluet", "Silhouette Score"), margin=dict(t=52, b=42, l=48, r=16))
+            fig_sil.update_layout(xaxis_title=t("Bilangan Kumpulan Topik", "Number of Topic Groups"), yaxis_title=t("Skor Siluet", "Silhouette Score"), margin=dict(t=52, b=42, l=48, r=16))
             st.plotly_chart(
                 fig_sil,
                 width="stretch",
@@ -3178,7 +3231,7 @@ if mode == "dashboard":
             )
 
         with c_ht:
-            st.html(f'<div class="swiss-table-label">{t("TANDA PAGAR PALING KERAP DIGUNAKAN MENGIKUT KUMPULAN &amp; SUKU TAHUN (TIKTOK)", "MOST USED HASHTAGS BY STAKEHOLDER GROUP &amp; QUARTER (TIKTOK)")}</div>')
+            st.html(f'<div class="swiss-table-label">{t("TANDA PAGAR PALING KERAP DIGUNAKAN MENGIKUT KUMPULAN &amp; SUKU TAHUN · TIKTOK", "MOST USED HASHTAGS BY STAKEHOLDER GROUP &amp; QUARTER · TIKTOK")}</div>')
             ht_disp = data["hashtags"].copy()
             ht_disp.columns = [
                 t("Kumpulan Komuniti", "Stakeholder Group"),
@@ -3188,9 +3241,9 @@ if mode == "dashboard":
             ]
             st.dataframe(ht_disp, width="stretch", hide_index=True, height=300)
 
-        st.html(f'<div class="swiss-table-label">{t("TANDA PAGAR YANG DIGUNAKAN OLEH PEMPENGARUH UTAMA KOMUNITI (DENGAN PAUTAN TERUS)", "HASHTAGS USED BY TOP COMMUNITY INFLUENCERS (WITH DIRECT LINKS)")}</div>')
+        st.html(f'<div class="swiss-table-label">{t("TANDA PAGAR PEMPENGARUH UTAMA KOMUNITI &amp; PAUTAN PROFIL", "HASHTAGS USED BY TOP COMMUNITY INFLUENCERS &amp; PROFILE LINKS")}</div>')
         inf_ht = data["top_accounts"][["Account", "Direct_Link", "Platform", "CbC", "Top_Hashtags", "Top_Themes", "Operational_Role"]].copy()
-        inf_ht["Top_Hashtags"] = inf_ht["Top_Hashtags"].fillna(t("Tiada tanda pagar dalam kapsyen (kapsyen sahaja / laman FB)", "No hashtags in captions (caption-only / FB page)"))
+        inf_ht["Top_Hashtags"] = inf_ht["Top_Hashtags"].fillna(t("Tiada tanda pagar dalam kapsyen", "No hashtags in captions"))
         st.dataframe(
             inf_ht,
             width="stretch",
@@ -3209,20 +3262,20 @@ if mode == "dashboard":
         section_header(
             "04B",
             t(
-                "Audit Bahan Mentah & Pelet Makanan Ikan (96 Perbincangan Berkaitan)",
-                "Feed & Pellet Raw-Material Audit (96 Relevant Discussions)",
+                "Audit Bahan Mentah & Pelet Makanan Ikan",
+                "Feed & Pellet Raw-Material Audit",
             ),
             t(
-                "Komuniti penternak dan komuniti industri sering membangkitkan kenaikan kos pelet—audit ini menjejak setiap sebutan awam tentang pelet komersial, mesin DIY dan makanan alternatif.",
-                "Farmers and industry stakeholders frequently raise rising pellet costs—this audit tracks every public mention of commercial pellets, DIY machines, and alternative feeds.",
+                "Komuniti penternak dan komuniti industri sering membangkitkan kenaikan kos pelet—audit 96 perbincangan awam ini menjejak setiap sebutan tentang pelet komersial, mesin DIY dan makanan alternatif.",
+                "Farmers and industry stakeholders frequently raise rising pellet costs—this 96-post audit tracks every public mention of commercial pellets, DIY machines, and alternative feeds.",
             ),
         )
         st.html(
             f'<div class="swiss-note"><strong>{t("JURANG MAKLUMAT UTAMA KOMUNITI — ", "KEY COMMUNITY INFORMATION GAP — ")}</strong>'
-            f'{t("Daripada 10,699 catatan dan komen awam, 96 membincangkan pelet komersial (<em>Pellet Dinding 7902, Seamaster, dedak, beg kuning</em>) atau alternatif (<em>bioflok, jagung, ulat, kangkung, azolla, BSF</em>), namun <strong>sifar catatan awam menerangkan di mana penternak kecil boleh mendapatkan bahan mentah pelet</strong>. Menerbitkan panduan terbuka pembekal bahan mentah dan makanan alternatif merupakan peluang berimpak tinggi.", "Across 10,699 public posts and comments, 96 discuss commercial pellets (<em>Pellet Dinding 7902, Seamaster, dedak, beg kuning</em>) or alternatives (<em>bioflok, jagung, ulat, kangkung, azolla, BSF</em>), yet <strong>zero public posts explain where smallholders can source raw pellet ingredients (bahan mentah)</strong>. Publishing an open supplier and feed-alternative guide is a high-impact opportunity.")}</div>'
+            f'{t("Daripada 10,699 catatan dan komen awam, 96 membincangkan pelet komersial seperti <em>Pellet Dinding 7902, Seamaster, dedak, beg kuning</em> atau alternatif seperti <em>bioflok, jagung, ulat, kangkung, azolla, BSF</em>, namun <strong>sifar catatan awam menerangkan di mana penternak kecil boleh mendapatkan bahan mentah pelet</strong>. Menerbitkan panduan terbuka pembekal bahan mentah dan makanan alternatif merupakan peluang berimpak tinggi.", "Across 10,699 public posts and comments, 96 discuss commercial pellets such as <em>Pellet Dinding 7902, Seamaster, dedak, beg kuning</em> or alternatives such as <em>bioflok, jagung, ulat, kangkung, azolla, BSF</em>, yet <strong>zero public posts explain where smallholders can source raw pellet ingredients</strong>. Publishing an open supplier and feed-alternative guide is a high-impact opportunity.")}</div>'
         )
         feed_search = st.text_input(
-            t("CARI PERBINCANGAN MAKANAN (CTH. DEDAK, PELLET, BIOFLOK, ULAT, JAGUNG)", "SEARCH FEED DISCUSSIONS (E.G. DEDAK, PELLET, BIOFLOK, ULAT, JAGUNG)"),
+            t("CARI PERBINCANGAN MAKANAN — CTH. DEDAK, PELLET, BIOFLOK, ULAT, JAGUNG", "SEARCH FEED DISCUSSIONS — E.G. DEDAK, PELLET, BIOFLOK, ULAT, JAGUNG"),
             placeholder=t("Taip kata kunci makanan ikan...", "Type feed keyword..."),
             key="feed_search",
         )
@@ -3279,25 +3332,25 @@ if mode == "dashboard":
                 <div class="swiss-benefit-card accent">
                     <div class="swiss-benefit-num">{t("MANFAAT 01 / AKSES ILMU RAKAN SEJAWAT", "BENEFIT 01 / PEER KNOWLEDGE ACCESS")}</div>
                     <div class="swiss-benefit-title">{t("Hubungkan Penternak Kecil kepada Penghubung Teknikal Dipercayai", "Connect Smallholder Farmers to Trusted Technical Bridges")}</div>
-                    <p class="swiss-benefit-body">{t("Bekerjasama dengan penghubung pengamal teras (K-Core 3) yang aktif berkongsi persediaan air/RAS (13.2%–13.9%), sumber benih (15.6%–27.8%) dan nasihat makanan (5.7%–6.6%) menyebarkan ilmu ternakan yang boleh dipercayai dengan jauh lebih meluas berbanding pengumuman sehala.", "Partnering with core practitioner bridges (K-Core 3) who actively share water/RAS setup (13.2%–13.9%), fingerling sourcing (15.6%–27.8%), and feed advice (5.7%–6.6%) spreads reliable husbandry knowledge far wider than one-way announcements.")}</p>
+                    <p class="swiss-benefit-body">{t("Bekerjasama dengan penghubung pengamal teras K-Core 3 yang aktif berkongsi persediaan air/RAS (13.2%–13.9%), sumber benih (15.6%–27.8%) dan nasihat makanan (5.7%–6.6%) menyebarkan ilmu ternakan yang boleh dipercayai dengan jauh lebih meluas berbanding pengumuman sehala.", "Partnering with core K-Core 3 practitioner bridges who actively share water/RAS setup (13.2%–13.9%), fingerling sourcing (15.6%–27.8%), and feed advice (5.7%–6.6%) spreads reliable husbandry knowledge far wider than one-way announcements.")}</p>
                     <div class="swiss-benefit-meta"><strong>{t("Akaun Tumpuan:", "Accounts of Interest:")}</strong> @roqisaif, @demiseekortilapia, @house_of_tilapia, Hafidz Zainal Hatchery</div>
                 </div>
                 <div class="swiss-benefit-card">
                     <div class="swiss-benefit-num">{t("MANFAAT 02 / TINDAK BALAS KRISIS AWAL", "BENEFIT 02 / EARLY CRISIS RESPONSE")}</div>
                     <div class="swiss-benefit-title">{t("Kongsi Nasihat Penyakit &amp; Kualiti Air Sebelum Q3", "Share Disease &amp; Water-Quality Advisories Before Q3")}</div>
-                    <p class="swiss-benefit-body">{t("Tekanan ternakan hampir 3x lebih tinggi di Facebook (10.9% berbanding 3.8% di TikTok), tertumpu pada laman komuniti agensi (7.4%), dan memuncak pada Q3 (6.09%). Mempercepatkan balasan dua hala sebelum Q3 membantu mengurangkan kematian ikan yang boleh dielakkan.", "Urgent farming distress is nearly 3x higher on Facebook (10.9% vs. 3.8% on TikTok), concentrates on agency pages (7.4%), and spikes in Q3 (6.09%). Scaling responsive two-way replies ahead of Q3 helps prevent avoidable fish mortality.")}</p>
+                    <p class="swiss-benefit-body">{t("Tekanan ternakan hampir 3x lebih tinggi di Facebook (10.9%) berbanding TikTok (3.8%), tertumpu pada laman komuniti agensi (7.4%), dan memuncak pada Q3 (6.09%). Mempercepatkan balasan dua hala sebelum Q3 membantu mengurangkan kematian ikan yang boleh dielakkan.", "Urgent farming distress is nearly 3x higher on Facebook (10.9%) than TikTok (3.8%), concentrates on agency pages (7.4%), and spikes in Q3 (6.09%). Scaling responsive two-way replies ahead of Q3 helps prevent avoidable fish mortality.")}</p>
                     <div class="swiss-benefit-meta"><strong>{t("Saluran Isyarat Tinggi:", "High-Signal Channels:")}</strong> {t("Laman Facebook komuniti agensi, @ppa.b.tinggi, @ganu_reel.tv", "Agency Facebook pages, @ppa.b.tinggi, @ganu_reel.tv")}</div>
                 </div>
                 <div class="swiss-benefit-card">
                     <div class="swiss-benefit-num">{t("MANFAAT 03 / KELEGAAN KOS INPUT", "BENEFIT 03 / INPUT COST RELIEF")}</div>
-                    <div class="swiss-benefit-title">{t("Tutup Jurang Maklumat Bahan Mentah Pelet", "Close the Information Gap on Pellet Raw Materials (Bahan Mentah)")}</div>
-                    <p class="swiss-benefit-body">{t("Walaupun 96 catatan menyebut pelet komersial atau alternatif (bioflok, jagung, ulat, azolla, BSF), sifar menerangkan tempat mendapatkan bahan mentah pelet. Direktori terbuka input makanan mentah dan alternatif tempatan menyokong margin penternak secara langsung.", "While 96 posts mention commercial pellets or alternatives (biofloc, corn, maggots, azolla, BSF), zero explain where to source raw pellet ingredients. Open directories for raw feed inputs and local alternatives directly support farmer margins.")}</p>
+                    <div class="swiss-benefit-title">{t("Tutup Jurang Maklumat Bahan Mentah Pelet", "Close the Information Gap on Pellet Raw Materials")}</div>
+                    <p class="swiss-benefit-body">{t("Walaupun 96 catatan menyebut pelet komersial atau alternatif seperti bioflok, jagung, ulat, azolla dan BSF, sifar menerangkan tempat mendapatkan bahan mentah pelet. Direktori terbuka input makanan mentah dan alternatif tempatan menyokong margin penternak secara langsung.", "While 96 posts mention commercial pellets or alternatives such as biofloc, corn, maggots, azolla, and BSF, zero explain where to source raw pellet ingredients. Open directories for raw feed inputs and local alternatives directly support farmer margins.")}</p>
                     <div class="swiss-benefit-meta"><strong>{t("Keutamaan Komuniti:", "Community Priority:")}</strong> {t("Pembekal bahan mentah makanan disahkan &amp; panduan makanan alternatif jimat kos", "Verified feed raw-material suppliers &amp; cost-saving alternative feed guides")}</div>
                 </div>
                 <div class="swiss-benefit-card accent">
                     <div class="swiss-benefit-num">{t("MANFAAT 04 / PERMINTAAN &amp; ALAT GUNA SEMULA", "BENEFIT 04 / DEMAND &amp; REUSABLE TOOL")}</div>
                     <div class="swiss-benefit-title">{t("Padankan Permintaan TikTok Dengan Jualan Facebook &amp; Analitik Guna Semula", "Pair TikTok Demand With Facebook Trade &amp; Reusable Analytics")}</div>
-                    <p class="swiss-benefit-body">{t("Menggabungkan hab kulinari TikTok (28.9%–40.9% fokus resipi) dengan kumpulan B2B Facebook membantu komuniti penternak memasarkan tilapia saiz tuaian dan menangani masalah bau hanyir—manakala ruang muat naik CSV membolehkan komuniti terus memantau data baharu bila-bila masa.", "Combining TikTok culinary hubs (28.9%–40.9% recipe focus) with Facebook B2B groups helps farmers market harvest-size tilapia and address muddy-taste (hanyir) purging—while the CSV analyzer tab lets the community keep tracking new data anytime.")}</p>
+                    <p class="swiss-benefit-body">{t("Menggabungkan hab kulinari TikTok (28.9%–40.9%) dengan kumpulan B2B Facebook membantu komuniti penternak memasarkan tilapia saiz tuaian dan menangani masalah bau hanyir—manakala ruang Analisis Data CSV membolehkan komuniti terus memantau data baharu bila-bila masa.", "Combining TikTok culinary hubs (28.9%–40.9%) with Facebook B2B groups helps farmers market harvest-size tilapia and address muddy-taste hanyir purging—while the CSV Data Analyzer lets the community keep tracking new data anytime.")}</p>
                     <div class="swiss-benefit-meta"><strong>{t("Saluran Permintaan &amp; Dagangan:", "Demand &amp; Trade Channels:")}</strong> @chesayang_kitchen, @juneythefoodie, {t("Kumpulan komuniti penternak &amp; pembekal FB", "FB Farmer &amp; Supplier groups")}</div>
                 </div>
             </div>
@@ -3318,17 +3371,17 @@ if mode == "dashboard":
 
         swiss_kpi_row([
             (t("KEDUDUKAN AGENSI FACEBOOK", "FACEBOOK AGENCY RANK"), "#1", t("Hab utama komuniti agensi Facebook", "Pejabat Perikanan Negeri Kedah"), True),
-            (t("JANGKAUAN / SKOR PENGHUBUNG", "REACH / BRIDGE SCORE"), "68 / 0.282", t("Lebih 3x ganda berbanding halaman agensi lain (19 & 16)", "More than 3x other agency hubs (19 & 16)"), False),
+            (t("JANGKAUAN / SKOR PENGHUBUNG", "REACH / BRIDGE SCORE"), "68 / 0.282", t("Lebih 3x ganda berbanding halaman agensi lain", "More than 3x other agency hubs"), False),
             (t("PENGARUH KOMUNITI", "COMMUNITY INFLUENCE"), "21.58", t("100 item awam | 7 catatan, 93 komen/balasan", "100 public items | 7 posts, 93 comments/replies"), True),
-            (t("KEHADIRAN TIKTOK", "TIKTOK PRESENCE"), t("Tiada Ditemui", "None Found"), t("Tiada akaun TikTok khusus (saluran induk melalui @dofmy)", "No dedicated TikTok (HQ via @dofmy)"), False),
+            (t("KEHADIRAN TIKTOK", "TIKTOK PRESENCE"), t("Tiada Ditemui", "None Found"), t("Tiada akaun TikTok khusus · saluran induk @dofmy", "No dedicated TikTok · HQ via @dofmy"), False),
         ])
 
         st.html(
             f'<div class="swiss-note"><strong>{t("LAMAN RASMI &amp; JURANG DIGITAL — ", "OFFICIAL PAGE &amp; DIGITAL GAP — ")}</strong>'
             f'{t("Laman Facebook disahkan dalam set data sedia ada: ", "Verified Facebook Page: ")}'
             f'<a href="https://www.facebook.com/profile.php?id=100014994135077" target="_blank" style="color:#004E89; font-weight:700;">'
-            f'{t("Laman Hab Komuniti Agensi #1", "Pejabat Perikanan Negeri Kedah")}</a> '
-            f'{t("(dihubungkan oleh pengulas aktif komuniti penternak <strong>Azwan Salleh</strong> dan <strong>Mad Krie</strong>). Semakan merentas platform kami mendapati <strong>tiada akaun TikTok khusus</strong> bagi hab ini—kini kemas kini perikanan di TikTok bergantung pada akaun ibu pejabat nasional (<code>@dofmy</code>) atau media pihak ketiga. Melancarkan atau berganding dengan penghubung penternak TikTok akan memperluas penglibatan Facebook mereka yang kukuh kepada penternak muda.", "(linked across participants by active farmer commenters <strong>Azwan Salleh</strong> and <strong>Mad Krie</strong>). Our cross-platform check found <strong>no dedicated TikTok account</strong> for this agency hub—currently, fisheries updates on TikTok rely on the national headquarters account (<code>@dofmy</code>) or third-party media. Launching or partnering with local TikTok farmer bridges would extend their strong Facebook engagement to younger farmers.")}</div>'
+            f'{t("Laman Hab Komuniti Agensi #1", "Pejabat Perikanan Negeri Kedah")}</a>, '
+            f'{t("dihubungkan oleh pengulas aktif komuniti penternak <strong>Azwan Salleh</strong> dan <strong>Mad Krie</strong>. Semakan merentas platform kami mendapati <strong>tiada akaun TikTok khusus</strong> bagi hab ini—kini kemas kini perikanan di TikTok bergantung pada akaun ibu pejabat nasional <code>@dofmy</code> atau media pihak ketiga. Melancarkan atau berganding dengan penghubung penternak TikTok akan memperluas penglibatan Facebook mereka yang kukuh kepada penternak muda.", "linked across participants by active farmer commenters <strong>Azwan Salleh</strong> and <strong>Mad Krie</strong>. Our cross-platform check found <strong>no dedicated TikTok account</strong> for this agency hub—currently, fisheries updates on TikTok rely on the national headquarters account <code>@dofmy</code> or third-party media. Launching or partnering with local TikTok farmer bridges would extend their strong Facebook engagement to younger farmers.")}</div>'
         )
 
         kd_left, kd_right = st.columns([5, 7])
@@ -3340,7 +3393,7 @@ if mode == "dashboard":
                 alt=t("Peta rangkaian ForceAtlas2 bagi hab utama komuniti agensi di Facebook", "ForceAtlas2 network map of the anchor agency hub on Facebook"),
             )
         with kd_right:
-            st.html(f'<div class="swiss-table-label">{t("CATATAN AWAM &amp; INTERAKSI KOMUNITI (HAB AGENSI FACEBOOK)", "PUBLIC POSTS &amp; COMMUNITY INTERACTIONS (FACEBOOK AGENCY HUB)")}</div>')
+            st.html(f'<div class="swiss-table-label">{t("CATATAN AWAM &amp; INTERAKSI KOMUNITI — HAB AGENSI FACEBOOK", "PUBLIC POSTS &amp; COMMUNITY INTERACTIONS — FACEBOOK AGENCY HUB")}</div>')
             kd_disp = data["kedah"][["kind", "quarter", "author_name", "likes", "text"]].copy()
             kd_disp.columns = [
                 t("Jenis", "Type"),
@@ -3354,12 +3407,12 @@ if mode == "dashboard":
         section_header(
             "05C",
             t(
-                "Perspektif Lapangan Penternak Kecil (Ahli Komuniti)",
-                "Smallholder Farmer Field Perspective (Community Member)",
+                "Perspektif Lapangan Penternak Kecil",
+                "Smallholder Farmer Field Perspective",
             ),
             t(
-                "Butiran individu dirahsiakan demi privasi awam. Perbincangan lapangan menjelaskan mengapa penonton media sosial yang pasif tidak kelihatan dalam graf komen—dan bagaimana papan pemuka ini menyambungkan keperluan sebenar mereka ke hab awam yang membantu.",
-                "Individual farmer details are anonymized for public privacy. Field discussions highlight why passive social media viewers do not appear in comment graphs—and how this dashboard connects their real needs to helpful public hubs.",
+                "Butiran individu ahli komuniti dirahsiakan demi privasi awam. Perbincangan lapangan menjelaskan mengapa penonton media sosial yang pasif tidak kelihatan dalam graf komen—dan bagaimana papan pemuka ini menyambungkan keperluan sebenar mereka ke hab awam yang membantu.",
+                "Individual community member details are anonymized for public privacy. Field discussions highlight why passive social media viewers do not appear in comment graphs—and how this dashboard connects their real needs to helpful public hubs.",
             ),
         )
         silent_head = t('MERAPATKAN JURANG "PEMERHATI SENYAP" — ', 'BRIDGING THE "SILENT OBSERVER" GAP — ')
@@ -3371,35 +3424,35 @@ if mode == "dashboard":
 
         community_map = pd.DataFrame([
             {
-                t("Keperluan Komuniti (Maklum Balas Lapangan)", "Community Need (Field Feedback)"): t(
+                t("Keperluan Komuniti", "Community Need"): t(
                     "Persediaan ternakan kolam kanvas & bioflok",
                     "Canvas-tank & biofloc farming setups",
                 ),
                 t("Bukti dalam Data Awam", "Evidence in Public Data"): t(
                     "73 catatan kanvas & 40 catatan bioflok di TikTok & Facebook",
-                    "73 canvas ('kanvas') & 40 biofloc ('bioflok') posts across TikTok & Facebook",
+                    "73 canvas & 40 biofloc posts across TikTok & Facebook",
                 ),
                 t("Akaun / Sumber Awam Disyorkan", "Recommended Public Accounts / Resources"): t(
-                    "@house_of_tilapia (panduan tangki/kanvas), @roqisaif (13.9% Air/RAS), perbincangan nyah-hanyir FB",
-                    "@house_of_tilapia (tank/canvas guides), @roqisaif (13.9% Water/RAS), FB purging advice threads",
+                    "@house_of_tilapia · panduan kanvas, @roqisaif (13.9% Air/RAS), perbincangan nyah-hanyir FB",
+                    "@house_of_tilapia · canvas guides, @roqisaif (13.9% Water/RAS), FB purging advice threads",
                 ),
             },
             {
-                t("Keperluan Komuniti (Maklum Balas Lapangan)", "Community Need (Field Feedback)"): t(
-                    "Mengurangkan kos pelet (RM50–80/20kg) melalui daun tempatan & mesin pelet DIY",
-                    "Reducing pellet cost (RM50–80/20kg) via local leaves & DIY pellet machines",
+                t("Keperluan Komuniti", "Community Need"): t(
+                    "Mengurangkan kos pelet RM50–80/20kg melalui daun tempatan & mesin pelet DIY",
+                    "Reducing RM50–80/20kg pellet cost via local leaves & DIY pellet machines",
                 ),
                 t("Bukti dalam Data Awam", "Evidence in Public Data"): t(
                     "96 sebutan makanan/pelet; 0 panduan awam tentang sumber bahan mentah",
-                    "96 feed/pellet mentions; 0 public guides on raw-material ('bahan mentah') sourcing",
+                    "96 feed/pellet mentions; 0 public guides on raw-material sourcing",
                 ),
                 t("Akaun / Sumber Awam Disyorkan", "Recommended Public Accounts / Resources"): t(
-                    "@roqisaif (6.6% Makanan), @demiseekortilapia (5.7% Makanan), @jaikumpaw (5.5% Makanan) + pengembangan komuniti agensi",
-                    "@roqisaif (6.6% Feed), @demiseekortilapia (5.7% Feed), @jaikumpaw (5.5% Feed) + agency feed extension",
+                    "@roqisaif (6.6%), @demiseekortilapia (5.7%), @jaikumpaw (5.5%) + pengembangan komuniti agensi",
+                    "@roqisaif (6.6%), @demiseekortilapia (5.7%), @jaikumpaw (5.5%) + agency feed extension",
                 ),
             },
             {
-                t("Keperluan Komuniti (Maklum Balas Lapangan)", "Community Need (Field Feedback)"): t(
+                t("Keperluan Komuniti", "Community Need"): t(
                     "Kecemasan kematian ikan & oksigen/kualiti air",
                     "Fish mortality & oxygen/water-quality emergencies",
                 ),
@@ -3408,42 +3461,42 @@ if mode == "dashboard":
                     "10.9% Facebook distress (~3x TikTok); Q3 distress peak (6.09%)",
                 ),
                 t("Akaun / Sumber Awam Disyorkan", "Recommended Public Accounts / Resources"): t(
-                    "Hab utama Facebook komuniti agensi (#1), @ppa.b.tinggi (hab pengembangan TikTok)",
-                    "Agency Facebook #1 hub, @ppa.b.tinggi (TikTok extension hub)",
+                    "Hab utama #1 Facebook komuniti agensi, @ppa.b.tinggi · hab pengembangan TikTok",
+                    "Agency Facebook #1 hub, @ppa.b.tinggi · TikTok extension hub",
                 ),
             },
             {
-                t("Keperluan Komuniti (Maklum Balas Lapangan)", "Community Need (Field Feedback)"): t(
-                    "Menjimatkan kos elektrik pengudaraan kolam (pam solar / kincir air DIY)",
-                    "Reducing pond aeration electricity costs (solar / DIY waterwheels)",
+                t("Keperluan Komuniti", "Community Need"): t(
+                    "Menjimatkan kos elektrik pengudaraan kolam melalui pam solar & kincir air DIY",
+                    "Reducing pond aeration electricity costs via solar pumps & DIY waterwheels",
                 ),
                 t("Bukti dalam Data Awam", "Evidence in Public Data"): t(
-                    "16 sebutan pam/tenaga solar (7 TikTok, 9 Facebook)",
-                    "16 solar pump/energy mentions (7 TikTok, 9 Facebook)",
+                    "16 sebutan pam/tenaga solar · 7 TikTok, 9 Facebook",
+                    "16 solar pump/energy mentions · 7 TikTok, 9 Facebook",
                 ),
                 t("Akaun / Sumber Awam Disyorkan", "Recommended Public Accounts / Resources"): t(
-                    "Kumpulan penyelesaian masalah rakan komuniti penternak Facebook (ketumpatan dialog 10x–45x lebih tinggi)",
-                    "Facebook Farmer peer troubleshooting groups (10x–45x higher dialogue density)",
+                    "Kumpulan penyelesaian masalah rakan penternak Facebook · ketumpatan 10x–45x lebih tinggi",
+                    "Facebook Farmer peer troubleshooting groups · 10x–45x higher dialogue density",
                 ),
             },
             {
-                t("Keperluan Komuniti (Maklum Balas Lapangan)", "Community Need (Field Feedback)"): t(
-                    "Memasarkan tilapia saiz tuaian (4–5 ekor sekilogram)",
-                    "Marketing harvest-size tilapia (4–5 fish per kg)",
+                t("Keperluan Komuniti", "Community Need"): t(
+                    "Memasarkan tilapia saiz tuaian 4–5 ekor sekilogram",
+                    "Marketing harvest-size tilapia at 4–5 fish per kg",
                 ),
                 t("Bukti dalam Data Awam", "Evidence in Public Data"): t(
                     "1,708 catatan Benih/Jualan/Harga (15.96%) + 1,547 catatan Kulinari/Permintaan (14.46%)",
                     "1,708 Seed/Trade/Pricing posts (15.96%) + 1,547 Culinary/Demand posts (14.46%)",
                 ),
                 t("Akaun / Sumber Awam Disyorkan", "Recommended Public Accounts / Resources"): t(
-                    "Penghubung benih/jualan FB (Hafidz Zainal Hatchery, Hijjaz Hizzazi) + hab kulinari TikTok (@chesayang_kitchen, @juneythefoodie)",
-                    "FB hatchery/trade bridges (Hafidz Zainal Hatchery, Hijjaz Hizzazi) + TikTok culinary hubs (@chesayang_kitchen, @juneythefoodie)",
+                    "Penghubung benih/jualan FB Hafidz Zainal Hatchery & Hijjaz Hizzazi + hab kulinari TikTok @chesayang_kitchen & @juneythefoodie",
+                    "FB hatchery/trade bridges Hafidz Zainal Hatchery & Hijjaz Hizzazi + TikTok culinary hubs @chesayang_kitchen & @juneythefoodie",
                 ),
             },
         ])
         st.dataframe(community_map, width="stretch", hide_index=True)
 
-        # 05D: Optional SULAM Field Engagement Photo Showcase (auto-loads assets/sulam/*.jpg|*.png)
+        # 05D: Optional SULAM Field Engagement Photo Showcase
         section_header(
             "05D",
             t(
@@ -3476,8 +3529,8 @@ if mode == "dashboard":
                 "UUM SULAM 2026 Field Engagement & Community Evaluation Documentation",
             )
             sc_desc = t(
-                "Letakkan gambar sesi lapangan (<code>.jpg</code> atau <code>.png</code>) di dalam folder <code>assets/sulam/</code> untuk memaparkannya secara automatik di sini tanpa mengubah kod. Identiti peserta individu penternak kecil dilindungi selaras dengan etika privasi komuniti.",
-                "Place field engagement photos (<code>.jpg</code> or <code>.png</code>) inside <code>assets/sulam/</code> to display them automatically in this showcase without code changes. Individual smallholder identities remain anonymized in accordance with community privacy ethics.",
+                "Letakkan gambar sesi lapangan berformat <code>.jpg</code> atau <code>.png</code> di dalam folder <code>assets/sulam/</code> untuk memaparkannya secara automatik di sini tanpa mengubah kod. Identiti peserta individu penternak kecil dilindungi selaras dengan etika privasi komuniti.",
+                "Place field engagement photos in <code>.jpg</code> or <code>.png</code> format inside <code>assets/sulam/</code> to display them automatically in this showcase without code changes. Individual smallholder identities remain anonymized in accordance with community privacy ethics.",
             )
             st.html(
                 f'<div class="sulam-showcase-empty">'
@@ -3488,20 +3541,20 @@ if mode == "dashboard":
             )
 
 # ==============================================================================
-# WORKSPACE: EASY MODE (GUIDED 4-STEP VIEW FOR FARMERS & SENIORS)
+# WORKSPACE: EASY MODE — GUIDED 4-STEP VIEW FOR FARMERS & SENIORS
 # ==============================================================================
 elif mode == "simple":
     render_easy_mode(load_preloaded(), lang)
 
 # ==============================================================================
-# WORKSPACE: REUSABLE UPLOAD YOUR OWN DATA ENGINE (CSV)
+# WORKSPACE: CSV DATA ANALYZER — REUSABLE UPLOAD ENGINE
 # ==============================================================================
 elif mode == "upload":
     section_header(
         "01",
         t(
-            "Analisis Set Data Komuniti Anda Sendiri (Muat Naik CSV)",
-            "Analyze Your Own Community Dataset (CSV Upload)",
+            "Analisis Set Data Komuniti Anda",
+            "Analyze Your Own Community Dataset",
         ),
         t(
             "Muat turun templat CSV 3-lajur di bawah—atau cuba sampel 250 baris dengan 1 klik—untuk memetakan hab komuniti, penghubung rentas peranan, topik perbincangan Melayu/Inggeris, dan tekanan akuakultur secara automatik.",
@@ -3530,25 +3583,25 @@ elif mode == "upload":
             width="stretch",
         )
     use_demo = dl3.button(
-        t("CUBA DEMO LANGSUNG 1-KLIK (250 BARIS)", "TRY 1-CLICK LIVE DEMO (250 ROWS)"),
+        t("CUBA DEMO LANGSUNG 1-KLIK", "TRY 1-CLICK LIVE DEMO"),
         type="primary",
         key="run_live_demo",
         width="stretch",
     )
 
-    with st.expander(t("CARA MENYEDIAKAN FAIL CSV ANDA (PANDUAN LAJUR)", "HOW TO PREPARE YOUR CSV FILE (COLUMN GUIDE)"), key="schema_expander"):
+    with st.expander(t("CARA MENYEDIAKAN FAIL CSV ANDA — PANDUAN LAJUR", "HOW TO PREPARE YOUR CSV FILE — COLUMN GUIDE"), key="schema_expander"):
         if lang == "BM":
             st.markdown(
                 """
                 | Lajur | Keperluan | Apa yang Perlu Diisi |
                 | :--- | :--- | :--- |
                 | `author` | Wajib | Akaun yang menghantar komen, balasan, atau mesej |
-                | `target_author` | Wajib | Akaun yang menerima interaksi (pemilik catatan atau pengulas asal) |
-                | `text` | Wajib | Teks catatan, kapsyen, atau komen (Bahasa Melayu / Inggeris / campuran) |
-                | `item_id` | Pilihan | ID baris unik (dijana secara automatik jika tiada) |
-                | `platform` | Pilihan | Nama platform (contoh: `TikTok`, `Facebook`) |
-                | `role` | Pilihan | Kumpulan komuniti (contoh: `Penternak`, `Industri`, `Agensi`) — mengaktifkan pengesanan penghubung rentas peranan |
-                | `quarter` | Pilihan | Tempoh masa (`Q1`–`Q4`) |
+                | `target_author` | Wajib | Akaun yang menerima interaksi seperti pemilik catatan atau pengulas asal |
+                | `text` | Wajib | Teks catatan, kapsyen, atau komen dalam Bahasa Melayu, Inggeris, atau campuran |
+                | `item_id` | Pilihan | ID baris unik — dijana secara automatik jika tiada |
+                | `platform` | Pilihan | Nama platform seperti `TikTok` atau `Facebook` |
+                | `role` | Pilihan | Kumpulan komuniti seperti `Penternak`, `Industri`, atau `Agensi` untuk pengesanan penghubung rentas peranan |
+                | `quarter` | Pilihan | Tempoh masa `Q1` hingga `Q4` |
                 """
             )
         else:
@@ -3557,12 +3610,12 @@ elif mode == "upload":
                 | Column | Requirement | What to Put |
                 | :--- | :--- | :--- |
                 | `author` | Required | Account posting the comment, reply, or message |
-                | `target_author` | Required | Account receiving the interaction (post owner or parent commenter) |
-                | `text` | Required | Post, caption, or comment text (Malay / English / mixed) |
-                | `item_id` | Optional | Unique row ID (auto-generated if omitted) |
-                | `platform` | Optional | Platform name (e.g., `TikTok`, `Facebook`) |
-                | `role` | Optional | Stakeholder group (e.g., `Penternak`, `Industri`, `Agensi`) — enables cross-role bridge detection |
-                | `quarter` | Optional | Time period (`Q1`–`Q4`) |
+                | `target_author` | Required | Account receiving the interaction such as post owner or parent commenter |
+                | `text` | Required | Post, caption, or comment text in Malay, English, or mixed |
+                | `item_id` | Optional | Unique row ID — auto-generated if omitted |
+                | `platform` | Optional | Platform name such as `TikTok` or `Facebook` |
+                | `role` | Optional | Stakeholder group such as `Penternak`, `Industri`, or `Agensi` for cross-role bridge detection |
+                | `quarter` | Optional | Time period `Q1` through `Q4` |
                 """
             )
 
@@ -3581,7 +3634,7 @@ elif mode == "upload":
         and st.session_state.get("_prev_lang") == lang
         and st.session_state.get("_had_uploader_file", False)
     ):
-        # User explicitly clicked clear (×) on the file uploader while staying on this view
+        # User explicitly clicked clear on the file uploader while staying on this view
         st.session_state.pop("saved_upload_bytes", None)
         st.session_state.pop("saved_upload_name", None)
 
@@ -3597,7 +3650,7 @@ elif mode == "upload":
             st.error(t(f"Tidak dapat membaca fail CSV: {e}", f"Could not read CSV file: {e}"))
     elif st.session_state.get("demo_loaded", False):
         raw_df = pd.read_csv(f"{TEMPLATE_DIR}/sample_demo_upload.csv")
-        source_label = t("Sampel Interaksi Komuniti (250 Baris)", "Sample Community Interactions (250 Rows)")
+        source_label = t("Sampel Interaksi Komuniti · 250 Baris", "Sample Community Interactions · 250 Rows")
     elif st.session_state.get("saved_upload_bytes") is not None:
         try:
             raw_df = pd.read_csv(io.BytesIO(st.session_state["saved_upload_bytes"]))
@@ -3616,7 +3669,7 @@ elif mode == "upload":
         if not has_standard_cols:
             st.html(
                 f'<div class="swiss-note"><strong>{t("PEMBANTU PEMETAAN LAJUR — ", "COLUMN MAPPING HELPER — ")}</strong>'
-                f'{t("Fail CSV ini menggunakan nama lajur tersuai atau mentah dan bukannya templat piawai (<code>author</code>, <code>target_author</code>, <code>text</code>). Padankan lajur anda di bawah untuk menjalankan analisis.", "This CSV uses custom or raw scraper column headers instead of the standard template (<code>author</code>, <code>target_author</code>, <code>text</code>). Map your columns below to run the analysis.")}</div>'
+                f'{t("Fail CSV ini menggunakan nama lajur tersuai atau mentah dan bukannya templat piawai <code>author</code>, <code>target_author</code>, dan <code>text</code>. Padankan lajur anda di bawah untuk menjalankan analisis.", "This CSV uses custom or raw scraper column headers instead of the standard template <code>author</code>, <code>target_author</code>, and <code>text</code>. Map your columns below to run the analysis.")}</div>'
             )
             cols_list = [str(c) for c in raw_df.columns]
             low_lookup = {c.strip().lower(): c for c in cols_list}
@@ -3629,19 +3682,19 @@ elif mode == "upload":
 
             m1, m2, m3 = st.columns([4, 4, 4])
             map_author = m1.selectbox(
-                t("PADANKAN KE: AUTHOR (PENGIRIM)", "MAP TO: AUTHOR (SENDER)"),
+                t("PADANKAN KE: AUTHOR · PENGIRIM", "MAP TO: AUTHOR · SENDER"),
                 cols_list,
                 index=_guess_idx(["author", "authorMeta/name", "username", "user", "sender", "from"], 0),
                 key="map_col_author",
             )
             map_target = m2.selectbox(
-                t("PADANKAN KE: TARGET_AUTHOR (PENERIMA / TOPIK)", "MAP TO: TARGET_AUTHOR (RECEIVER / TOPIC)"),
+                t("PADANKAN KE: TARGET_AUTHOR · PENERIMA", "MAP TO: TARGET_AUTHOR · RECEIVER"),
                 cols_list,
                 index=_guess_idx(["target_author", "target", "reply_to", "parent_author", "owner", "mentions/0", "searchHashtag/name", "input"], 1),
                 key="map_col_target",
             )
             map_text = m3.selectbox(
-                t("PADANKAN KE: TEXT (CATATAN / KOMEN)", "MAP TO: TEXT (POST / COMMENT)"),
+                t("PADANKAN KE: TEXT · CATATAN ATAU KOMEN", "MAP TO: TEXT · POST OR COMMENT"),
                 cols_list,
                 index=_guess_idx(["text", "comment", "caption", "content", "message", "body"], 2),
                 key="map_col_text",
@@ -3658,21 +3711,21 @@ elif mode == "upload":
                 opt_cols,
                 index=role_default,
                 key="map_col_role",
-                format_func=lambda x, _l=lang: tl(_l, "(Tiada)", "(None)") if x == "(None)" else x,
+                format_func=lambda x, _l=lang: tl(_l, "Tiada", "None") if x == "(None)" else x,
             )
             map_plat = o2.selectbox(
                 t("PILIHAN: PLATFORM", "OPTIONAL: PLATFORM"),
                 opt_cols,
                 index=plat_default,
                 key="map_col_plat",
-                format_func=lambda x, _l=lang: tl(_l, "(Tiada)", "(None)") if x == "(None)" else x,
+                format_func=lambda x, _l=lang: tl(_l, "Tiada", "None") if x == "(None)" else x,
             )
             map_qtr = o3.selectbox(
                 t("PILIHAN: SUKU TAHUN", "OPTIONAL: QUARTER"),
                 opt_cols,
                 index=qtr_default,
                 key="map_col_qtr",
-                format_func=lambda x, _l=lang: tl(_l, "(Tiada)", "(None)") if x == "(None)" else x,
+                format_func=lambda x, _l=lang: tl(_l, "Tiada", "None") if x == "(None)" else x,
             )
 
             mapped_df = pd.DataFrame({
@@ -3714,7 +3767,7 @@ elif mode == "upload":
                 summary, corr_df = extra
                 swiss_kpi_row([
                     (t("AKAUN AKTIF", "ACTIVE ACCOUNTS"), f"{summary['nodes']:,}", t(f"{summary['edges']:,} pautan interaksi unik", f"{summary['edges']:,} unique interaction links"), True),
-                    (t("PEMISAHAN KUMPULAN (Q)", "GROUP SEPARATION (Q)"), f"{summary['modularity_Q']:.3f}", t(f"{summary['communities']} komuniti | Teras {summary['lcc_pct']}%", f"{summary['communities']} communities | Core {summary['lcc_pct']}%"), False),
+                    (t("PEMISAHAN KUMPULAN · Q", "GROUP SEPARATION · Q"), f"{summary['modularity_Q']:.3f}", t(f"{summary['communities']} komuniti | Teras {summary['lcc_pct']}%", f"{summary['communities']} communities | Core {summary['lcc_pct']}%"), False),
                     (t("PEMPENGARUH UTAMA", "KEY INFLUENCERS"), f"{summary['key_influencers']}", t(f"{summary['multirole_bridges']} Penghubung Rentas Peranan", f"{summary['multirole_bridges']} Cross-Role Bridges"), False),
                     (t("KADAR TEKANAN", "DISTRESS RATE"), f"{100*nlp_df['is_distress'].mean():.1f}%", t(f"Pengelompokan Setempat {summary['avg_clustering']:.4f}", f"Local Clustering {summary['avg_clustering']:.4f}"), True),
                 ])
@@ -3739,9 +3792,9 @@ elif mode == "upload":
                         key="mode_b_size_by",
                         format_func=lambda m, _l=lang: {
                             "CbC": tl(_l, "Pengaruh Komuniti (CbC)", "CbC"),
-                            "Degree": tl(_l, "Jangkauan Langsung (Degree)", "Degree"),
-                            "Betweenness": tl(_l, "Skor Penghubung (Betweenness)", "Betweenness"),
-                            "K_Core": tl(_l, "Kedalaman Teras (K-Core)", "K-Core"),
+                            "Degree": tl(_l, "Jangkauan Langsung · Degree", "Degree"),
+                            "Betweenness": tl(_l, "Skor Penghubung · Betweenness", "Betweenness"),
+                            "K_Core": tl(_l, "Kedalaman Teras · K-Core", "K-Core"),
                         }[m],
                     )
                     max_slider = min(200, max(25, summary["nodes"]))
@@ -3749,8 +3802,8 @@ elif mode == "upload":
                     max_n = c_mx.slider(t("MAKSIMUM AKAUN DIPAPARKAN", "MAX ACCOUNTS SHOWN"), 20, max_slider, max(20, default_slider), key="mode_b_max_nodes")
                     sz_display = {
                         "CbC": "CbC",
-                        "Degree": t("Jangkauan (Degree)", "Degree"),
-                        "Betweenness": t("Penghubung (Betweenness)", "Betweenness"),
+                        "Degree": t("Jangkauan", "Degree"),
+                        "Betweenness": t("Penghubung", "Betweenness"),
                         "K_Core": "K-Core",
                     }[sz_metric]
                     chart_header(
@@ -3781,7 +3834,7 @@ elif mode == "upload":
 
                     cl, cr = st.columns([7, 5])
                     with cl:
-                        st.html(f'<div class="swiss-table-label">{t("PEMPENGARUH &amp; PENGHUBUNG TERATAS (DISUSUN MENGIKUT CbC)", "TOP INFLUENCERS &amp; BRIDGES (SORTED BY CbC)")}</div>')
+                        st.html(f'<div class="swiss-table-label">{t("PEMPENGARUH &amp; PENGHUBUNG TERATAS — DISUSUN MENGIKUT CbC", "TOP INFLUENCERS &amp; BRIDGES — SORTED BY CbC")}</div>')
                         st.dataframe(
                             nodes_df.head(25),
                             width="stretch",
@@ -3815,7 +3868,7 @@ elif mode == "upload":
                             corr_disp.index = corr_lbls
                             corr_disp.columns = corr_lbls
                         fig_c = px.imshow(corr_disp, text_auto=True, color_continuous_scale=SWISS_SEQ_SCALE, zmin=0, zmax=1)
-                        chart_header(t("Korelasi Metrik Pengaruh (Spearman)", "Influence Metric Correlation (Spearman)"))
+                        chart_header(t("Korelasi Metrik Pengaruh — Spearman", "Influence Metric Correlation — Spearman"))
                         apply_swiss_plot(fig_c, height=370, legend_position="none")
                         fig_c.update_layout(yaxis=dict(showgrid=False, automargin=True), xaxis=dict(automargin=True), margin=dict(t=16, b=40, l=16, r=16))
                         st.plotly_chart(
@@ -3842,7 +3895,7 @@ elif mode == "upload":
 
                     ct1, ct2 = st.columns([6, 6])
                     with ct1:
-                        chart_header(t("Topik Akuakultur Dikesan (%)", "Detected Aquaculture Topics (%)"))
+                        chart_header(t("Topik Akuakultur Dikesan", "Detected Aquaculture Topics"))
                         fig_ut = px.bar(t_summary, x=lbl_u_pct, y=lbl_u_theme, orientation="h", text=lbl_u_pct, color_discrete_sequence=[ACCENT])
                         fig_ut.update_traces(
                             texttemplate="%{text:.1f}%",
@@ -3963,7 +4016,7 @@ elif mode == "upload":
                     st.markdown(t("Muat turun kedudukan pengaruh akaun yang diperkaya, jadual pautan sedia Gephi, dan catatan bertanda topik:", "Download enriched account influence rankings, Gephi-ready edge tables, and topic-tagged posts:"))
                     e1, e2, e3 = st.columns([4, 4, 4])
                     e1.download_button(
-                        t("MUAT TURUN KEDUDUKAN AKAUN (CbC)", "DOWNLOAD ACCOUNT RANKINGS (CbC)"),
+                        t("MUAT TURUN KEDUDUKAN AKAUN · CbC", "DOWNLOAD ACCOUNT RANKINGS · CbC"),
                         nodes_df.to_csv(index=False).encode("utf-8"),
                         file_name="uploaded_sna_nodes_cbc.csv",
                         mime="text/csv",
