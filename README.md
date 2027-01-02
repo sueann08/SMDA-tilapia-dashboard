@@ -14,6 +14,12 @@ Two-mode reusable web application for **STISK3123 (Social Network Analysis)**, S
 - **Operational Distress Alert Bar (Tab 04):** High-contrast 3-card alert bar summarizing Facebook distress (`10.90%` vs. TikTok `3.82%`), Q3 seasonal distress peak (`6.09%`), and agency threads (`7.44%`) plus `0` public pellet raw-material (`bahan mentah`) directories—paired with a plain-language **"Apa Maksud Ini? / What This Means"** takeaway callout.
 - **Quick Account Search & Filtered CSV Export (Tab 03):** Instant real-time account search beside the practical role filter, empty-result and zero-CbC scatter plot guards, and a compact `DOWNLOAD FILTERED LIST (CSV)` button exporting the exact filtered contact list.
 
+## What's New (v7 Apple HIG Redesign & Streamlining)
+- **Connected Inverted-Notch Sidebar (`#F5F5F7` → `#FFFFFF`):** Soft neutral navigation rail with a seamless white active cutout, top/bottom inverted curved fillets, `#004E89` cobalt accent pill, inline Lucide/SF-Symbols vector SVG icons, and smooth `220ms cubic-bezier(0.22, 1, 0.36, 1)` transitions.
+- **Streamlined 3-Workspace Navigation & Zero Tab Clipping:** Consolidated to 3 focused workspaces (*Easy Mode*, *Full Dashboard*, *Analyze Your Data CSV*), shortened all 5 Full Dashboard tabs (`01 Ringkasan` … `05 Impak SULAM` / `01 Overview` … `05 SULAM Impact`) to fit 1366px screens without horizontal overflow, moved `Panduan Pengguna (BM / EN)` into a sidebar footer modal dialog, and deduplicated Easy Mode Step 04 hashtags and sidebar credits (`UUM SOC · SULAM 2026`).
+- **Slim 1-Row Header & Above-the-Fold Hierarchy:** Replaced the tall repeating masthead with a compact 1-row top bar featuring UUM & SULAM logos, concise 1-line title, and right-aligned corpus pills (`10,699 Items · 7,029 Accounts · Q1–Q4 2026`).
+- **Bulletproof Tab 03 Account Search & Polish:** Case-insensitive substring matching on `Label` (stripping leading `@`) applied before `.head(top_n)` across scatter plot and table with 1-click cross-network lookup, animated `→` hover micro-interactions, high-contrast `#1D1D1F` bar annotations in Mode B Tab 02, and an optional `assets/sulam/` field photo showcase in Tab 05.
+
 ## Run Locally
 ```bash
 pip install -r requirements.txt

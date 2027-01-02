@@ -1,13 +1,14 @@
 """
 Tilapia Aquaculture Community — Social Network & Malay NLP Insights Platform
 Universiti Utara Malaysia (UUM) | Service Learning Malaysia – University for Society (SULAM)
-Strict Swiss International Style Edition (DESIGN.md)
-  - Pure white canvas (#FFFFFF), black ink (#000000), body (#3F3F46), muted (#71717A)
-  - Structural rules (#000000 2px, #E4E4E7 1px), single Swiss Cobalt accent (#004E89)
-  - Official UUM & SULAM institutional branding, public-friendly bilingual (BM/EN) wording, +12% readability scale
-  - All 20 ForceAtlas2 Gephi graphs, Community Spotlight, Reusable CSV Analyzer, & Plain-Language User Manual
+Apple Human Interface Guidelines (HIG) Edition
+  - Clean white canvas (#FFFFFF), soft neutral navigation rail (#F5F5F7), primary ink (#1D1D1F), cobalt accent (#004E89)
+  - Connected inverted-notch sidebar cutout with inline vector icons & 220ms fluid transitions
+  - Official UUM & SULAM institutional branding, bilingual (BM/EN) parity, Large Text (A+) accessibility
+  - All 20 ForceAtlas2 Gephi graphs, Easy Mode, Community Spotlight, Reusable CSV Analyzer, & User Manual modal
 """
 import base64
+import glob
 import html
 import io
 import os
@@ -33,10 +34,12 @@ st.set_page_config(
 
 # --- Session State Initialization & Bilingual Helpers ---
 st.session_state.setdefault("lang", "BM")
-st.session_state.setdefault("operating_mode", "dashboard")
+st.session_state.setdefault("operating_mode", "simple")
 st.session_state.setdefault("active_main_tab_idx", 0)
 st.session_state.setdefault("active_upload_tab_idx", 0)
 st.session_state.setdefault("demo_loaded", False)
+st.session_state.setdefault("tab3_account_search", "")
+st.session_state.setdefault("feed_search", "")
 
 
 def t(bm_text: str, en_text: str) -> str:
@@ -52,34 +55,32 @@ def tl(lang_code: str, bm_text: str, en_text: str) -> str:
 def get_main_tab_labels(lang: str) -> list[str]:
     if lang == "BM":
         return [
-            "01 / RINGKASAN & TREN (Q1–Q4)",
-            "02 / PETA RANGKAIAN (FORCEATLAS2)",
-            "03 / PEMPENGARUH & PENGHUBUNG",
-            "04 / TOPIK, CABARAN & MAKANAN",
-            "05 / IMPAK KOMUNITI & SOROTAN",
-            "06 / PANDUAN PENGGUNA",
+            "01 Ringkasan",
+            "02 Peta Rangkaian",
+            "03 Pempengaruh",
+            "04 Topik & Tekanan",
+            "05 Impak SULAM",
         ]
     return [
-        "01 / OVERVIEW & TRENDS (Q1–Q4)",
-        "02 / NETWORK MAPS (FORCEATLAS2)",
-        "03 / KEY INFLUENCERS & BRIDGES",
-        "04 / TOPICS, CHALLENGES & FEED",
-        "05 / COMMUNITY IMPACT & SPOTLIGHT",
-        "06 / USER MANUAL",
+        "01 Overview",
+        "02 Network Maps",
+        "03 Influencers",
+        "04 Topics & Distress",
+        "05 SULAM Impact",
     ]
 
 
 def get_upload_tab_labels(lang: str) -> list[str]:
     if lang == "BM":
         return [
-            "01 / RANGKAIAN INTERAKTIF & CbC",
-            "02 / TOPIK, TEKANAN & TANDA PAGAR",
-            "03 / MUAT TURUN KEPUTUSAN",
+            "01 Rangkaian & CbC",
+            "02 Topik & Tekanan",
+            "03 Muat Turun CSV",
         ]
     return [
-        "01 / INTERACTIVE NETWORK & CbC",
-        "02 / TOPICS, DISTRESS & HASHTAGS",
-        "03 / DOWNLOAD RESULTS",
+        "01 Network & CbC",
+        "02 Topics & Distress",
+        "03 Download CSV",
     ]
 
 
@@ -129,7 +130,7 @@ def _on_lang_change():
             st.session_state[_k] = st.session_state[_k]
 
 
-# --- Strict Swiss International Style CSS (DESIGN.md) with +12% Readability Scale ---
+# --- Apple Human Interface Guidelines (HIG) Global Stylesheet ---
 st.html(
     """
     <style>
@@ -137,20 +138,16 @@ st.html(
 
     :root {
         --bg: #FFFFFF;
-        --ink: #000000;
-        --ink-body: #3F3F46;
-        --ink-muted: #71717A;
-        --rule-primary: #000000;
-        --rule-subtle: #E4E4E7;
+        --bg-sidebar: #F5F5F7;
+        --ink: #1D1D1F;
+        --ink-body: #3A3A3C;
+        --ink-muted: #6E6E73;
+        --rule-primary: #1D1D1F;
+        --rule-subtle: #E5E5EA;
         --accent: #004E89;
-        --radius: 6px;
-    }
-
-    *, *::before, *::after {
-        box-shadow: none !important;
-        background-image: none !important;
-        transition: none !important;
-        animation: none !important;
+        --danger: #B91C1C;
+        --radius: 10px;
+        --ease-hig: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *:focus-visible {
@@ -159,290 +156,462 @@ st.html(
     }
 
     html, body, [class*="css"], .stApp {
-        font-family: 'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif !important;
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
         background-color: #FFFFFF !important;
-        color: #000000 !important;
-        font-size: 15.7px;
+        color: #1D1D1F !important;
+        font-size: 15.5px;
+        -webkit-font-smoothing: antialiased;
     }
 
-    /* Native Markdown, Bullets, Tables & Controls (+12% Readability) */
+    /* Native Markdown, Bullets, Tables & Controls */
     .stMarkdown, .stMarkdown p, .stMarkdown li,
     div[data-testid="stMarkdownContainer"] p,
     div[data-testid="stMarkdownContainer"] li {
-        font-size: 15.7px !important;
-        line-height: 1.62 !important;
-        color: #3F3F46;
+        font-size: 15.5px !important;
+        line-height: 1.58 !important;
+        color: #3A3A3C;
     }
     .stMarkdown table, .stMarkdown th, .stMarkdown td,
     div[data-testid="stMarkdownContainer"] table {
-        font-size: 14.6px !important;
+        font-size: 14.5px !important;
         line-height: 1.5 !important;
     }
-    div[role="radiogroup"] label p,
     div[data-baseweb="select"],
     div[data-baseweb="input"] input,
-    div[data-testid="stSegmentedControl"] button {
-        font-size: 15px !important;
-    }
-    section[data-testid="stSidebar"] div[data-testid="stMarkdownContainer"] p,
-    section[data-testid="stSidebar"] div[role="radiogroup"] label p {
-        font-size: 14.6px !important;
-        line-height: 1.5 !important;
+    button[data-variant="segmented_control"] {
+        font-size: 14.5px !important;
     }
 
-    /* Chrome Cleanup */
-    #MainMenu, footer, [data-testid="stDecoration"] {
+    /* Chrome Cleanup — Transparent Top Bar so Slim Header Is Never Occluded */
+    #MainMenu, footer, [data-testid="stDecoration"], [data-testid="stAppDeployButton"] {
         display: none !important;
     }
     header[data-testid="stHeader"] {
-        background-color: #FFFFFF !important;
-        border-bottom: 1px solid #E4E4E7 !important;
+        background-color: transparent !important;
+        backdrop-filter: none !important;
+        border-bottom: none !important;
+        height: 2.2rem !important;
+        pointer-events: none !important;
+    }
+    header[data-testid="stHeader"] button,
+    header[data-testid="stHeader"] a {
+        pointer-events: auto !important;
     }
 
-    /* Main Container */
+    /* Main Content Container — Clean Clearance & Above-the-Fold Hierarchy */
     .block-container {
-        padding-left: 2.5rem !important;
-        padding-right: 2.5rem !important;
-        max-width: 1400px !important;
+        padding-top: 2.2rem !important;
+        padding-bottom: 2.5rem !important;
+        padding-left: 2.25rem !important;
+        padding-right: 2.25rem !important;
+        max-width: 1420px !important;
     }
 
-    /* Sidebar — Pure White Canvas with Thick 2px Structural Rule */
+    /* =====================================================================
+       SIDEBAR — Apple HIG Soft Neutral Rail (#F5F5F7) + Connected Cutout
+       ===================================================================== */
     section[data-testid="stSidebar"] {
-        background-color: #FFFFFF !important;
-        border-right: 2px solid #000000 !important;
+        background-color: #F5F5F7 !important;
+        border-right: none !important;
+        box-shadow: none !important;
     }
-    section[data-testid="stSidebar"] > div {
-        padding-left: 1.25rem !important;
+    section[data-testid="stSidebar"] > div,
+    section[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+        background-color: #F5F5F7 !important;
+        padding-left: 1.15rem !important;
         padding-right: 1.25rem !important;
+        scrollbar-gutter: auto !important;
+        overflow-x: hidden !important;
+    }
+    section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {
+        padding-top: 1.1rem !important;
+        padding-bottom: 1.25rem !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        width: 100% !important;
+        overflow: visible !important;
+    }
+    section[data-testid="stSidebar"] [data-testid="stVerticalBlock"],
+    section[data-testid="stSidebar"] [data-testid="stElementContainer"],
+    section[data-testid="stSidebar"] [data-testid="stRadio"],
+    section[data-testid="stSidebar"] div[data-testid="stRadioGroup"],
+    section[data-testid="stSidebar"] div[data-testid="stRadioGroup"] > div {
+        width: 100% !important;
+        overflow: visible !important;
+    }
+
+    /* Sidebar Brand Header */
+    .sb-header-wrap {
+        padding-bottom: 12px;
+        margin-bottom: 8px;
+        border-bottom: 1px solid #E5E5EA;
     }
     .sb-logos {
         display: flex;
         align-items: center;
-        gap: 12px;
-        margin-bottom: 12px;
-        padding-bottom: 12px;
-        border-bottom: 1px solid #E4E4E7;
+        gap: 10px;
+        margin-bottom: 8px;
     }
     .sb-logos img.logo-uum-sb {
-        height: 30px;
+        height: 26px;
         width: auto;
         display: block;
     }
     .sb-logos img.logo-sulam-sb {
-        height: 36px;
+        height: 30px;
         width: auto;
         display: block;
     }
     .sb-logo-sep {
         width: 1px;
-        height: 28px;
-        background: #E4E4E7;
+        height: 22px;
+        background: #D2D2D7;
+    }
+    .sb-kicker {
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #004E89;
+        margin-bottom: 2px;
     }
     .sb-brand {
-        font-size: 19px;
-        font-weight: 800;
+        font-size: 16.5px;
+        font-weight: 700;
         letter-spacing: -0.02em;
-        color: #000000;
-        line-height: 1.2;
-        text-align: left;
-        margin: 4px 0 0 0;
-    }
-    .sb-spec {
-        font-size: 14px;
-        line-height: 1.65;
-        color: #3F3F46;
-        text-align: left;
-        font-variant-numeric: tabular-nums;
-    }
-    .sb-spec strong {
-        color: #000000;
-        font-weight: 700;
-    }
-    .sb-spec-head {
-        font-size: 11.2px;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: #71717A;
-        margin: 16px 0 6px 0;
-        padding-bottom: 4px;
-        border-bottom: 1px solid #E4E4E7;
-        text-align: left;
+        color: #1D1D1F;
+        line-height: 1.22;
+        margin: 0;
     }
 
-    /* Institutional Top Brand Lockup */
-    .swiss-brand-bar {
+    /* Connected Inverted-Notch Workspace Navigation (Scoped to stRadioGroup) */
+    section[data-testid="stSidebar"] div[data-testid="stRadioGroup"] {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 6px !important;
+        padding: 8px 0 !important;
+        width: 100% !important;
+    }
+    section[data-testid="stSidebar"] div[data-testid="stRadioGroup"] > div {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    section[data-testid="stSidebar"] label[data-testid="stRadioOption"] {
+        position: relative !important;
+        display: flex !important;
+        align-items: center !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        margin: 0 !important;
+        padding: 11px 14px 11px 42px !important;
+        border-radius: 14px !important;
+        background-color: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        cursor: pointer !important;
+        overflow: visible !important;
+        z-index: 1;
+        transition:
+            background-color 220ms var(--ease-hig),
+            color 220ms var(--ease-hig),
+            width 220ms var(--ease-hig),
+            margin-right 220ms var(--ease-hig),
+            padding-right 220ms var(--ease-hig) !important;
+    }
+    section[data-testid="stSidebar"] label[data-testid="stRadioOption"]:hover {
+        background-color: rgba(29, 29, 31, 0.05) !important;
+    }
+
+    /* Hide decorative default radio circle while keeping hidden native input accessible */
+    section[data-testid="stSidebar"] label[data-testid="stRadioOption"] > div {
+        position: static !important;
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+    section[data-testid="stSidebar"] label[data-testid="stRadioOption"] > div > div:not([data-testid="stMarkdownContainer"]) {
+        display: none !important;
+    }
+
+    section[data-testid="stSidebar"] label[data-testid="stRadioOption"] div[data-testid="stMarkdownContainer"] {
+        position: static !important;
+        width: 100% !important;
+    }
+    section[data-testid="stSidebar"] label[data-testid="stRadioOption"] div[data-testid="stMarkdownContainer"] p {
+        font-size: 13.8px !important;
+        font-weight: 500 !important;
+        line-height: 1.32 !important;
+        color: #3A3A3C !important;
+        margin: 0 !important;
+        transition: color 220ms var(--ease-hig), font-weight 220ms var(--ease-hig) !important;
+    }
+
+    /* Left Cobalt Accent Indicator Pill */
+    section[data-testid="stSidebar"] label[data-testid="stRadioOption"] div[data-testid="stMarkdownContainer"]::before {
+        content: "";
+        position: absolute;
+        left: 7px;
+        top: 50%;
+        width: 3.5px;
+        height: 20px;
+        border-radius: 999px;
+        background-color: #004E89;
+        opacity: 0;
+        transform: translateY(-50%) scaleY(0.3);
+        transition: transform 220ms var(--ease-hig), opacity 220ms var(--ease-hig);
+        pointer-events: none;
+    }
+
+    /* Inline Vector SVG Icons (SF-Symbols / Lucide Style — Zero Emojis) */
+    section[data-testid="stSidebar"] label[data-testid="stRadioOption"] div[data-testid="stMarkdownContainer"]::after {
+        content: "";
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        width: 18px;
+        height: 18px;
+        background-color: #6E6E73;
+        transform: translateY(-50%) scale(1);
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        transition: background-color 220ms var(--ease-hig), transform 220ms var(--ease-hig);
+        pointer-events: none;
+    }
+    /* Icon 1: Easy Mode (Compass) */
+    section[data-testid="stSidebar"] div[data-testid="stRadioGroup"] > div:nth-child(1) label[data-testid="stRadioOption"] div[data-testid="stMarkdownContainer"]::after {
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpolygon points='16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpolygon points='16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76'/%3E%3C/svg%3E");
+    }
+    /* Icon 2: Full Dashboard SNA & NLP (Analytics Bar Chart) */
+    section[data-testid="stSidebar"] div[data-testid="stRadioGroup"] > div:nth-child(2) label[data-testid="stRadioOption"] div[data-testid="stMarkdownContainer"]::after {
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v18h18'/%3E%3Cpath d='M18 17V9'/%3E%3Cpath d='M13 17V5'/%3E%3Cpath d='M8 17v-3'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v18h18'/%3E%3Cpath d='M18 17V9'/%3E%3Cpath d='M13 17V5'/%3E%3Cpath d='M8 17v-3'/%3E%3C/svg%3E");
+    }
+    /* Icon 3: Analyze Your Data CSV (Upload Cloud/Tray) */
+    section[data-testid="stSidebar"] div[data-testid="stRadioGroup"] > div:nth-child(3) label[data-testid="stRadioOption"] div[data-testid="stMarkdownContainer"]::after {
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3Cpolyline points='17 8 12 3 7 8'/%3E%3Cline x1='12' y1='3' x2='12' y2='15'/%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3Cpolyline points='17 8 12 3 7 8'/%3E%3Cline x1='12' y1='3' x2='12' y2='15'/%3E%3C/svg%3E");
+    }
+    section[data-testid="stSidebar"] label[data-testid="stRadioOption"]:hover div[data-testid="stMarkdownContainer"]::after {
+        background-color: #1D1D1F;
+        transform: translateY(-50%) scale(1.06);
+    }
+
+    /* Top-Right & Bottom-Right Inverted Curved Fillets (::before & ::after on label) */
+    section[data-testid="stSidebar"] label[data-testid="stRadioOption"]::before,
+    section[data-testid="stSidebar"] label[data-testid="stRadioOption"]::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        width: 14px;
+        height: 14px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 220ms var(--ease-hig);
+    }
+    section[data-testid="stSidebar"] label[data-testid="stRadioOption"]::before {
+        top: -14px;
+        background-image: radial-gradient(circle at 0 0, transparent 14px, #FFFFFF 14.4px) !important;
+    }
+    section[data-testid="stSidebar"] label[data-testid="stRadioOption"]::after {
+        bottom: -14px;
+        background-image: radial-gradient(circle at 0 100%, transparent 14px, #FFFFFF 14.4px) !important;
+    }
+
+    /* Active Connected Cutout State — Flush to Right Sidebar Edge */
+    section[data-testid="stSidebar"] label[data-testid="stRadioOption"][data-selected="true"],
+    section[data-testid="stSidebar"] label[data-testid="stRadioOption"]:has(input:checked) {
+        background-color: #FFFFFF !important;
+        width: calc(100% + 1.25rem) !important;
+        margin-right: -1.25rem !important;
+        padding-right: 1.65rem !important;
+        border-radius: 14px 0 0 14px !important;
+        z-index: 3;
+    }
+    section[data-testid="stSidebar"] label[data-testid="stRadioOption"][data-selected="true"]::before,
+    section[data-testid="stSidebar"] label[data-testid="stRadioOption"][data-selected="true"]::after,
+    section[data-testid="stSidebar"] label[data-testid="stRadioOption"]:has(input:checked)::before,
+    section[data-testid="stSidebar"] label[data-testid="stRadioOption"]:has(input:checked)::after {
+        opacity: 1;
+    }
+    section[data-testid="stSidebar"] label[data-testid="stRadioOption"][data-selected="true"] div[data-testid="stMarkdownContainer"] p,
+    section[data-testid="stSidebar"] label[data-testid="stRadioOption"]:has(input:checked) div[data-testid="stMarkdownContainer"] p {
+        color: #004E89 !important;
+        font-weight: 700 !important;
+    }
+    section[data-testid="stSidebar"] label[data-testid="stRadioOption"][data-selected="true"] div[data-testid="stMarkdownContainer"]::before,
+    section[data-testid="stSidebar"] label[data-testid="stRadioOption"]:has(input:checked) div[data-testid="stMarkdownContainer"]::before {
+        opacity: 1;
+        transform: translateY(-50%) scaleY(1);
+    }
+    section[data-testid="stSidebar"] label[data-testid="stRadioOption"][data-selected="true"] div[data-testid="stMarkdownContainer"]::after,
+    section[data-testid="stSidebar"] label[data-testid="stRadioOption"]:has(input:checked) div[data-testid="stMarkdownContainer"]::after {
+        background-color: #004E89 !important;
+        transform: translateY(-50%) scale(1.12);
+    }
+
+    /* Sidebar Footer Credit & Manual Button */
+    .sb-footer-divider {
+        border: none;
+        border-top: 1px solid #E5E5EA;
+        margin: 12px 0 10px 0;
+    }
+    .sb-credit {
+        font-size: 12.2px;
+        line-height: 1.45;
+        color: #6E6E73;
+        margin-top: 10px;
+        text-align: left;
+    }
+    .sb-credit strong {
+        color: #1D1D1F;
+        font-weight: 600;
+    }
+
+    /* =====================================================================
+       SLIM 1-ROW TOP HEADER BAR
+       ===================================================================== */
+    .hig-slim-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 20px;
-        padding-bottom: 16px;
-        margin-bottom: 20px;
-        border-bottom: 1px solid #E4E4E7;
+        gap: 16px;
+        padding: 4px 0 12px 0;
+        margin-bottom: 14px;
+        border-bottom: 1px solid #E5E5EA;
         flex-wrap: wrap;
     }
-    .swiss-brand-logos {
+    .hig-header-left {
         display: flex;
         align-items: center;
-        gap: 18px;
+        gap: 12px;
+        min-width: 0;
     }
-    .swiss-brand-logos img.logo-uum-hdr {
-        height: 46px;
+    .hig-header-logos {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        flex-shrink: 0;
+    }
+    .hig-header-logos img.logo-uum-hdr {
+        height: 28px;
         width: auto;
         display: block;
     }
-    .swiss-brand-logos img.logo-sulam-hdr {
-        height: 54px;
+    .hig-header-logos img.logo-sulam-hdr {
+        height: 32px;
         width: auto;
         display: block;
     }
-    .swiss-brand-sep {
+    .hig-logo-sep {
         width: 1px;
-        height: 42px;
-        background-color: #D4D4D8;
+        height: 22px;
+        background-color: #D2D2D7;
     }
-    .swiss-brand-tag {
-        font-size: 11.8px;
-        font-weight: 700;
-        letter-spacing: 0.11em;
-        text-transform: uppercase;
-        color: #71717A;
-        text-align: left;
-        line-height: 1.48;
+    .hig-title-block {
+        min-width: 0;
     }
-    .swiss-brand-tag strong {
-        color: #000000;
+    .hig-header-title {
+        font-size: clamp(17px, 1.55vw, 21px) !important;
+        font-weight: 700 !important;
+        letter-spacing: -0.02em !important;
+        color: #1D1D1F !important;
+        line-height: 1.2 !important;
+        margin: 0 !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
-
-    /* Strict 12-Column Swiss Masthead */
-    .swiss-grid-12 {
-        display: grid;
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        column-gap: 24px;
-        row-gap: 16px;
-        align-items: start;
-        text-align: left;
-        margin-bottom: 20px;
+    .hig-meta-pills {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        flex-shrink: 0;
     }
-    .swiss-col-8 {
-        grid-column: span 8;
-        text-align: left;
-    }
-    .swiss-col-4 {
-        grid-column: span 4;
-        border-left: 1px solid #E4E4E7;
-        padding-left: 20px;
-        text-align: left;
-    }
-    .swiss-kicker {
-        font-size: 12.3px;
-        font-weight: 700;
-        letter-spacing: 0.13em;
-        text-transform: uppercase;
-        color: #004E89;
-        margin-bottom: 10px;
-        text-align: left;
-    }
-    .swiss-h1 {
-        font-size: clamp(38px, 4.1vw, 56px);
-        font-weight: 800;
-        line-height: 1.04;
-        letter-spacing: -0.03em;
-        color: #000000;
-        margin: 0 0 14px 0;
-        text-align: left;
-    }
-    .swiss-lead {
-        font-size: 15.7px;
-        line-height: 1.62;
-        color: #3F3F46;
-        max-width: 780px;
-        margin: 0;
-        text-align: left;
-    }
-    .swiss-meta-row {
-        display: grid;
-        grid-template-columns: 118px minmax(0, 1fr);
-        column-gap: 12px;
-        padding: 8px 0;
-        border-bottom: 1px solid #E4E4E7;
-        font-size: 13.5px;
-        text-align: left;
-        align-items: baseline;
-    }
-    .swiss-meta-row:first-child {
-        border-top: 2px solid #000000;
-    }
-    .swiss-meta-k {
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.07em;
-        color: #71717A;
-        font-size: 11.2px;
-        text-align: left;
-    }
-    .swiss-meta-v {
+    .hig-pill {
+        display: inline-flex;
+        align-items: center;
+        background-color: #F5F5F7;
+        border: 1px solid #E5E5EA;
+        border-radius: 999px;
+        padding: 4px 11px;
+        font-size: 12.2px;
         font-weight: 600;
-        color: #000000;
-        text-align: left;
+        color: #1D1D1F;
         font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+    .hig-pill.accent {
+        color: #004E89;
+        border-color: rgba(0, 78, 137, 0.22);
+        background-color: rgba(0, 78, 137, 0.05);
     }
 
     /* Structural Rules */
     .rule-thick {
         border: none;
-        border-top: 2px solid #000000;
-        margin: 0 0 24px 0;
+        border-top: 1.5px solid #1D1D1F;
+        margin: 0 0 18px 0;
     }
     .rule-thin {
         border: none;
-        border-top: 1px solid #E4E4E7;
-        margin: 18px 0;
+        border-top: 1px solid #E5E5EA;
+        margin: 14px 0;
     }
 
-    /* Section Designations */
+    /* Section Designations — Compact Above-the-Fold Rhythm */
     .sec-head {
         display: grid;
         grid-template-columns: auto minmax(0, 1fr);
-        column-gap: 20px;
+        column-gap: 14px;
         align-items: baseline;
-        border-top: 2px solid #000000;
-        padding-top: 16px;
-        margin: 34px 0 16px 0;
+        border-top: 1px solid #E5E5EA;
+        padding-top: 14px;
+        margin: 22px 0 8px 0;
         text-align: left;
     }
+    .sec-head.compact-top {
+        border-top: none;
+        padding-top: 2px;
+        margin: 6px 0 6px 0;
+    }
     .sec-num {
-        font-size: clamp(40px, 3.8vw, 54px);
+        font-size: clamp(24px, 2.2vw, 32px);
         font-weight: 800;
-        line-height: 0.92;
+        line-height: 1;
         color: #004E89;
         font-variant-numeric: tabular-nums;
         letter-spacing: -0.03em;
     }
     .sec-title {
-        font-size: 20.2px;
+        font-size: 18px;
         font-weight: 700;
-        letter-spacing: 0.02em;
-        color: #000000;
-        text-transform: uppercase;
-        line-height: 1.24;
+        letter-spacing: -0.015em;
+        color: #1D1D1F;
+        line-height: 1.26;
         text-align: left;
     }
 
     /* Plain-Language Reader Explanation Strip */
     .swiss-explain {
-        font-size: 14.6px;
-        line-height: 1.6;
-        color: #3F3F46;
-        margin: 0 0 14px 0;
+        font-size: 14.5px;
+        line-height: 1.56;
+        color: #3A3A3C;
+        margin: 0 0 12px 0;
         text-align: left;
-        max-width: 920px;
+        max-width: 940px;
     }
     .swiss-explain strong {
-        color: #000000;
+        color: #1D1D1F;
     }
 
-    /* Metric Glossary Grid */
+    /* Metric Glossary Grid (inside User Manual dialog) */
     .swiss-glossary {
         display: grid;
         grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -451,14 +620,14 @@ st.html(
     }
     .swiss-gloss-item {
         grid-column: span 4;
-        border-top: 1px solid #000000;
+        border-top: 1.5px solid #1D1D1F;
         padding-top: 10px;
         text-align: left;
     }
     .swiss-gloss-term {
-        font-size: 12.3px;
-        font-weight: 800;
-        letter-spacing: 0.07em;
+        font-size: 12.2px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
         text-transform: uppercase;
         color: #004E89;
         margin-bottom: 5px;
@@ -466,46 +635,47 @@ st.html(
     .swiss-gloss-def {
         font-size: 14px;
         line-height: 1.55;
-        color: #3F3F46;
+        color: #3A3A3C;
     }
 
-    /* Strict 12-Column KPI Strip */
+    /* 12-Column KPI Strip */
     .swiss-kpi-grid-12 {
         display: grid;
         grid-template-columns: repeat(12, minmax(0, 1fr));
-        gap: 16px;
-        margin-bottom: 20px;
+        gap: 14px;
+        margin-bottom: 16px;
     }
     .swiss-kpi {
         grid-column: span 3;
         background: #FFFFFF;
-        border: 1px solid #E4E4E7;
-        border-top: 2px solid #000000;
-        border-radius: 6px !important;
-        padding: 16px 18px;
+        border: 1px solid #E5E5EA;
+        border-top: 2.5px solid #1D1D1F;
+        border-radius: 10px !important;
+        padding: 14px 16px;
         text-align: left;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        transition: border-color 220ms var(--ease-hig);
     }
     .swiss-kpi.accent {
-        border-top: 2px solid #004E89;
+        border-top: 2.5px solid #004E89;
     }
     .swiss-kpi-code {
-        font-size: 11.2px;
+        font-size: 11px;
         font-weight: 700;
-        letter-spacing: 0.12em;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: #71717A;
-        margin-bottom: 10px;
+        color: #6E6E73;
+        margin-bottom: 6px;
         text-align: left;
     }
     .swiss-kpi-num {
-        font-size: clamp(26px, 2.3vw, 35px);
+        font-size: clamp(24px, 2.1vw, 32px);
         font-weight: 800;
-        line-height: 1.05;
+        line-height: 1.06;
         letter-spacing: -0.025em;
-        color: #000000;
+        color: #1D1D1F;
         font-variant-numeric: tabular-nums;
         text-align: left;
         overflow-wrap: break-word;
@@ -514,71 +684,70 @@ st.html(
         color: #004E89;
     }
     .swiss-kpi-sub {
-        font-size: 13.5px;
-        color: #71717A;
-        margin-top: 10px;
-        line-height: 1.45;
+        font-size: 13px;
+        color: #6E6E73;
+        margin-top: 8px;
+        line-height: 1.42;
         font-variant-numeric: tabular-nums;
         text-align: left;
     }
 
-    /* Editorial Note Block */
+    /* Editorial Callout Block */
     .swiss-note {
-        background: #FFFFFF;
-        border: 1px solid #E4E4E7;
-        border-left: 3px solid #004E89;
-        border-radius: 6px !important;
-        padding: 16px 20px;
-        margin: 14px 0 22px 0;
+        background: #F5F5F7;
+        border: 1px solid #E5E5EA;
+        border-left: 3.5px solid #004E89;
+        border-radius: 10px !important;
+        padding: 12px 16px;
+        margin: 10px 0 16px 0;
         text-align: left;
-        font-size: 15.7px;
-        line-height: 1.62;
-        color: #3F3F46;
+        font-size: 14.8px;
+        line-height: 1.56;
+        color: #3A3A3C;
     }
     .swiss-note strong {
-        color: #000000;
+        color: #1D1D1F;
         font-weight: 700;
     }
     .swiss-caption {
-        font-size: 14.6px;
-        color: #71717A;
-        line-height: 1.58;
-        margin: 10px 0 16px 0;
+        font-size: 14px;
+        color: #6E6E73;
+        line-height: 1.52;
+        margin: 8px 0 14px 0;
         text-align: left;
         font-variant-numeric: tabular-nums;
     }
     .swiss-caption strong {
-        color: #000000;
+        color: #1D1D1F;
     }
     .swiss-table-label {
-        font-size: 12.3px;
+        font-size: 12px;
         font-weight: 700;
-        letter-spacing: 0.09em;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
-        color: #000000;
-        border-bottom: 1px solid #000000;
+        color: #1D1D1F;
+        border-bottom: 1px solid #D2D2D7;
         padding-bottom: 6px;
-        margin: 14px 0 10px 0;
+        margin: 12px 0 8px 0;
         text-align: left;
     }
     .swiss-chart-title {
-        font-size: 12.9px;
+        font-size: 13.5px;
         font-weight: 700;
-        letter-spacing: 0.07em;
-        text-transform: uppercase;
-        color: #000000;
-        border-top: 1px solid #000000;
+        letter-spacing: -0.01em;
+        color: #1D1D1F;
+        border-top: 1px solid #E5E5EA;
         padding-top: 10px;
-        margin: 12px 0 4px 0;
+        margin: 10px 0 3px 0;
         text-align: left;
-        line-height: 1.38;
+        line-height: 1.35;
     }
     .swiss-chart-sub {
-        font-size: 13.5px;
-        color: #71717A;
+        font-size: 13.2px;
+        color: #6E6E73;
         margin: 0 0 8px 0;
         text-align: left;
-        line-height: 1.48;
+        line-height: 1.45;
     }
 
     /* Community Benefit Cards */
@@ -586,247 +755,347 @@ st.html(
         display: grid;
         grid-template-columns: repeat(12, minmax(0, 1fr));
         gap: 16px;
-        margin: 14px 0 24px 0;
+        margin: 12px 0 22px 0;
     }
     .swiss-benefit-card {
         grid-column: span 6;
         background: #FFFFFF;
-        border: 1px solid #E4E4E7;
-        border-top: 3px solid #000000;
-        border-radius: 6px !important;
-        padding: 18px 20px;
+        border: 1px solid #E5E5EA;
+        border-top: 3px solid #1D1D1F;
+        border-radius: 10px !important;
+        padding: 16px 18px;
         text-align: left;
     }
     .swiss-benefit-card.accent {
         border-top: 3px solid #004E89;
     }
     .swiss-benefit-num {
-        font-size: 11.2px;
-        font-weight: 800;
-        letter-spacing: 0.12em;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
         color: #004E89;
-        margin-bottom: 6px;
+        margin-bottom: 5px;
     }
     .swiss-benefit-title {
-        font-size: 16.8px;
+        font-size: 16.5px;
         font-weight: 700;
-        color: #000000;
-        margin-bottom: 8px;
+        color: #1D1D1F;
+        margin-bottom: 6px;
         line-height: 1.32;
     }
     .swiss-benefit-body {
-        font-size: 14.6px;
-        line-height: 1.6;
-        color: #3F3F46;
+        font-size: 14.5px;
+        line-height: 1.58;
+        color: #3A3A3C;
         margin: 0;
     }
     .swiss-benefit-meta {
-        font-size: 12.9px;
-        color: #71717A;
+        font-size: 12.8px;
+        color: #6E6E73;
         margin-top: 10px;
         padding-top: 8px;
-        border-top: 1px solid #E4E4E7;
-        line-height: 1.48;
+        border-top: 1px solid #E5E5EA;
+        line-height: 1.45;
     }
 
-    /* User Manual Step & Tip Cards (Strict Swiss Grid, +12% Readability) */
+    /* SULAM Optional Photo Showcase Card */
+    .sulam-showcase-empty {
+        background: #F5F5F7;
+        border: 1px dashed #C7C7CC;
+        border-radius: 12px;
+        padding: 18px 20px;
+        margin: 10px 0 18px 0;
+        text-align: left;
+    }
+    .sulam-showcase-tag {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #004E89;
+        margin-bottom: 4px;
+    }
+    .sulam-showcase-title {
+        font-size: 15.8px;
+        font-weight: 700;
+        color: #1D1D1F;
+        margin-bottom: 4px;
+    }
+    .sulam-showcase-desc {
+        font-size: 14.2px;
+        line-height: 1.55;
+        color: #3A3A3C;
+        margin: 0;
+    }
+
+    /* User Manual Step & Tip Cards */
     .manual-step-grid {
         display: grid;
         grid-template-columns: repeat(12, minmax(0, 1fr));
-        gap: 16px;
-        margin: 12px 0 24px 0;
+        gap: 14px;
+        margin: 10px 0 20px 0;
     }
     .manual-step-card {
         grid-column: span 6;
         background: #FFFFFF;
-        border: 1px solid #E4E4E7;
-        border-top: 2px solid #000000;
-        border-radius: 6px !important;
-        padding: 18px 20px;
+        border: 1px solid #E5E5EA;
+        border-top: 2.5px solid #1D1D1F;
+        border-radius: 10px !important;
+        padding: 16px 18px;
         text-align: left;
     }
     .manual-step-card.accent {
-        border-top: 2px solid #004E89;
+        border-top: 2.5px solid #004E89;
     }
     .manual-step-num {
-        font-size: 11.2px;
-        font-weight: 800;
-        letter-spacing: 0.12em;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
         color: #004E89;
-        margin-bottom: 6px;
+        margin-bottom: 5px;
     }
     .manual-step-title {
-        font-size: 16.8px;
+        font-size: 16px;
         font-weight: 700;
-        color: #000000;
-        margin-bottom: 8px;
+        color: #1D1D1F;
+        margin-bottom: 6px;
         line-height: 1.32;
     }
     .manual-step-body {
-        font-size: 15.7px;
-        line-height: 1.62;
-        color: #3F3F46;
+        font-size: 14.8px;
+        line-height: 1.58;
+        color: #3A3A3C;
         margin: 0;
-    }
-    .manual-list {
-        margin: 8px 0 0 18px;
-        padding: 0;
-        font-size: 15.7px;
-        line-height: 1.62;
-        color: #3F3F46;
-    }
-    .manual-list li {
-        margin-bottom: 6px;
     }
 
     /* Gephi Plate Frame */
     .gephi-plate {
         background: #FFFFFF;
-        border: 1px solid #E4E4E7;
-        border-top: 2px solid #000000;
-        border-radius: 6px !important;
+        border: 1px solid #E5E5EA;
+        border-top: 2.5px solid #1D1D1F;
+        border-radius: 10px !important;
         padding: 12px 16px 10px 16px;
         margin-bottom: 10px;
         text-align: left;
     }
     .gephi-tag {
-        font-size: 11.2px;
-        font-weight: 800;
-        letter-spacing: 0.12em;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
         color: #004E89;
         font-variant-numeric: tabular-nums;
     }
     .gephi-title {
-        font-size: 16.8px;
+        font-size: 16px;
         font-weight: 700;
-        color: #000000;
+        color: #1D1D1F;
         margin: 3px 0 4px 0;
         line-height: 1.3;
     }
     .gephi-meta {
-        font-size: 13.5px;
-        color: #71717A;
+        font-size: 13.2px;
+        color: #6E6E73;
         line-height: 1.45;
     }
 
-    /* Tabs */
-    .stTabs [data-baseweb="tab-list"] {
-        gap: 22px;
-        border-bottom: 2px solid #000000;
-        padding-bottom: 0px;
-        overflow-x: auto;
-        flex-wrap: nowrap;
+    /* =====================================================================
+       TABS — Concise 5-Tab Bar (Zero Horizontal Clipping on 1366px Screens)
+       ===================================================================== */
+    .stTabs [data-baseweb="tab-list"],
+    .stTabs [role="tablist"] {
+        gap: 18px !important;
+        border-bottom: 1px solid #E5E5EA !important;
+        padding-bottom: 0px !important;
+        overflow-x: auto !important;
+        flex-wrap: nowrap !important;
     }
-    .stTabs [data-baseweb="tab"] {
-        font-size: 12.9px !important;
-        font-weight: 700 !important;
-        letter-spacing: 0.08em !important;
-        text-transform: uppercase !important;
-        color: #71717A !important;
-        padding: 12px 0px !important;
+    .stTabs [data-baseweb="tab"],
+    .stTabs [role="tab"],
+    .stTabs [data-testid="stTab"] {
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        letter-spacing: -0.01em !important;
+        text-transform: none !important;
+        color: #6E6E73 !important;
+        padding: 9px 4px !important;
         background: transparent !important;
         white-space: nowrap !important;
+        transition: color 220ms var(--ease-hig), border-color 220ms var(--ease-hig) !important;
+    }
+    .stTabs [role="tab"] p,
+    .stTabs [data-testid="stTab"] p {
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        letter-spacing: -0.01em !important;
+        text-transform: none !important;
+        color: inherit !important;
+        margin: 0 !important;
+    }
+    .stTabs [role="tab"]:hover,
+    .stTabs [data-testid="stTab"]:hover {
+        color: #1D1D1F !important;
     }
     .stTabs [aria-selected="true"] {
         color: #004E89 !important;
-        border-bottom: 3px solid #004E89 !important;
+        border-bottom: 2.5px solid #004E89 !important;
+    }
+    .stTabs [aria-selected="true"] p {
+        color: #004E89 !important;
+        font-weight: 700 !important;
     }
     .stTabs [data-baseweb="tab-highlight"] {
         background-color: #004E89 !important;
-        height: 3px !important;
+        height: 2.5px !important;
     }
-    .stTabs [data-baseweb="tab-panel"] {
-        padding-top: 24px !important;
+    .stTabs [data-baseweb="tab-panel"],
+    .stTabs [role="tabpanel"] {
+        padding-top: 14px !important;
     }
 
-    /* Controls */
+    /* =====================================================================
+       BUTTONS, MICRO-INTERACTIONS & ARROWS
+       ===================================================================== */
     .stButton > button,
     .stDownloadButton > button {
-        border-radius: 6px !important;
-        border: 1px solid #000000 !important;
+        border-radius: 8px !important;
+        border: 1px solid #D2D2D7 !important;
         background-color: #FFFFFF !important;
-        color: #000000 !important;
-        font-size: 12.3px !important;
-        font-weight: 700 !important;
-        letter-spacing: 0.07em !important;
-        text-transform: uppercase !important;
-        padding: 0.65rem 1rem !important;
+        color: #1D1D1F !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.01em !important;
+        padding: 0.55rem 1rem !important;
+        box-shadow: none !important;
+        transition:
+            background-color 220ms var(--ease-hig),
+            border-color 220ms var(--ease-hig),
+            color 220ms var(--ease-hig),
+            transform 220ms var(--ease-hig) !important;
     }
     .stButton > button:hover,
     .stDownloadButton > button:hover {
         border-color: #004E89 !important;
         color: #004E89 !important;
-        background-color: #FFFFFF !important;
+        background-color: rgba(0, 78, 137, 0.04) !important;
     }
     .stButton > button[kind="primary"] {
         background-color: #004E89 !important;
         border-color: #004E89 !important;
         color: #FFFFFF !important;
     }
-    .stButton > button[kind="primary"]:hover {
-        background-color: #000000 !important;
-        border-color: #000000 !important;
+    .stButton > button[kind="primary"] p {
         color: #FFFFFF !important;
+    }
+    .stButton > button[kind="primary"] p::after {
+        content: " →";
+        display: inline-block;
+        margin-left: 4px;
+        transition: transform 220ms var(--ease-hig);
+    }
+    .stButton > button[kind="primary"]:hover {
+        background-color: #003B68 !important;
+        border-color: #003B68 !important;
+        color: #FFFFFF !important;
+    }
+    .stButton > button[kind="primary"]:hover p::after {
+        transform: translateX(4px);
+    }
+
+    /* Sidebar Footer Manual Button Icon & Subtle Arrow */
+    section[data-testid="stSidebar"] .stButton > button {
+        background-color: #FFFFFF !important;
+        border: 1px solid #D2D2D7 !important;
+        border-radius: 10px !important;
+        font-size: 13.2px !important;
+        font-weight: 600 !important;
+        color: #1D1D1F !important;
+        justify-content: flex-start !important;
+        padding: 0.52rem 0.85rem !important;
+    }
+    section[data-testid="stSidebar"] .stButton > button p::after {
+        content: " →";
+        display: inline-block;
+        margin-left: 4px;
+        color: #004E89;
+        transition: transform 220ms var(--ease-hig);
+    }
+    section[data-testid="stSidebar"] .stButton > button:hover p::after {
+        transform: translateX(4px);
     }
 
     div[data-baseweb="select"] > div,
     div[data-baseweb="input"] > div,
     section[data-testid="stFileUploaderDropzone"],
     div[data-testid="stExpander"] {
-        border-radius: 6px !important;
-        border-color: #E4E4E7 !important;
+        border-radius: 8px !important;
+        border-color: #D2D2D7 !important;
         background-color: #FFFFFF !important;
+        box-shadow: none !important;
+        transition: border-color 220ms var(--ease-hig) !important;
     }
     div[data-testid="stExpander"] summary,
     div[data-testid="stExpander"] summary p {
-        font-size: 12.9px !important;
-        font-weight: 700 !important;
-        letter-spacing: 0.07em !important;
-        text-transform: uppercase !important;
-        color: #000000 !important;
+        font-size: 13.2px !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.01em !important;
+        color: #1D1D1F !important;
     }
-    .stSelectbox label, .stSlider label, .stRadio label, .stMultiSelect label,
+    .stSelectbox label, .stSlider label, .stRadio label[data-testid="stWidgetLabel"], .stMultiSelect label,
     .stTextInput label, .stFileUploader label, div[data-testid="stWidgetLabel"],
     div[data-testid="stWidgetLabel"] p {
-        font-size: 11.8px !important;
+        font-size: 11.5px !important;
         font-weight: 700 !important;
-        letter-spacing: 0.09em !important;
+        letter-spacing: 0.06em !important;
         text-transform: uppercase !important;
-        color: #71717A !important;
+        color: #6E6E73 !important;
+    }
+
+    /* Copyable Code Block (Easy Mode Step 04 Hashtags) */
+    div[data-testid="stCode"] pre,
+    .stCodeBlock pre {
+        background-color: #F5F5F7 !important;
+        border: 1px solid #D2D2D7 !important;
+        border-radius: 10px !important;
+        padding: 14px 16px !important;
+        color: #1D1D1F !important;
+        font-size: 14.8px !important;
+        font-weight: 600 !important;
+        line-height: 1.6 !important;
     }
 
     div[data-testid="stDataFrame"], table {
         font-variant-numeric: tabular-nums !important;
     }
     div[data-testid="stDataFrame"] {
-        border: 1px solid #E4E4E7 !important;
-        border-radius: 6px !important;
-        margin-bottom: 16px !important;
-        --gdg-base-font-style: 14.6px 'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif;
-        --gdg-header-font-style: 700 14px 'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif;
+        border: 1px solid #E5E5EA !important;
+        border-radius: 10px !important;
+        margin-bottom: 14px !important;
+        --gdg-base-font-style: 14.5px -apple-system, BlinkMacSystemFont, 'Inter', Helvetica, Arial, sans-serif;
+        --gdg-header-font-style: 700 13.8px -apple-system, BlinkMacSystemFont, 'Inter', Helvetica, Arial, sans-serif;
     }
 
-    /* Operational Alert & Easy Mode Cards (Strict Swiss Style) */
+    /* Operational Alert & Easy Mode Cards */
     .alert-card-grid {
         display: grid;
         grid-template-columns: repeat(12, minmax(0, 1fr));
-        gap: 16px;
-        margin: 14px 0 22px 0;
+        gap: 14px;
+        margin: 10px 0 18px 0;
     }
     .alert-card {
         grid-column: span 4;
         background: #FFFFFF;
-        border: 1px solid #E4E4E7;
+        border: 1px solid #E5E5EA;
         border-top: 3px solid #004E89;
-        border-radius: 6px !important;
-        padding: 18px 20px;
+        border-radius: 10px !important;
+        padding: 16px 18px;
         text-align: left;
         display: flex;
         flex-direction: column;
         justify-content: flex-start;
+        transition: border-color 220ms var(--ease-hig);
     }
     .alert-card.high-alert {
         border-top: 3px solid #B91C1C;
@@ -834,14 +1103,14 @@ st.html(
     .status-badge {
         display: inline-block;
         width: fit-content;
-        font-size: 11.2px;
+        font-size: 11px;
         font-weight: 800;
-        letter-spacing: 0.1em;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
         padding: 3px 9px;
-        border-radius: 4px !important;
+        border-radius: 6px !important;
         background: #FFFFFF;
-        margin-bottom: 10px;
+        margin-bottom: 8px;
     }
     .status-badge.danger {
         border: 1.5px solid #B91C1C;
@@ -852,13 +1121,13 @@ st.html(
         color: #004E89;
     }
     .alert-card-stat {
-        font-size: clamp(24px, 2.2vw, 32px);
+        font-size: clamp(23px, 2.1vw, 30px);
         font-weight: 800;
         line-height: 1.08;
         letter-spacing: -0.025em;
-        color: #000000;
+        color: #1D1D1F;
         font-variant-numeric: tabular-nums;
-        margin-bottom: 8px;
+        margin-bottom: 6px;
     }
     .alert-card.high-alert .alert-card-stat {
         color: #B91C1C;
@@ -867,110 +1136,104 @@ st.html(
         color: #004E89;
     }
     .alert-card-title {
-        font-size: 16.5px;
+        font-size: 16px;
         font-weight: 700;
-        color: #000000;
-        line-height: 1.32;
-        margin: 0 0 8px 0;
+        color: #1D1D1F;
+        line-height: 1.3;
+        margin: 0 0 6px 0;
     }
     .alert-card-body {
-        font-size: 14.8px;
-        line-height: 1.6;
-        color: #3F3F46;
+        font-size: 14.5px;
+        line-height: 1.56;
+        color: #3A3A3C;
         margin: 0;
     }
 
-    /* Easy Mode Verified Reference Account Cards */
+    /* Easy Mode Verified Reference Account Cards + Animated Arrow CTA */
     .ref-account-grid {
         display: grid;
         grid-template-columns: repeat(12, minmax(0, 1fr));
-        gap: 16px;
-        margin: 12px 0 24px 0;
+        gap: 14px;
+        margin: 10px 0 20px 0;
     }
     .ref-account-card {
         grid-column: span 6;
         background: #FFFFFF;
-        border: 1px solid #E4E4E7;
-        border-top: 2px solid #000000;
-        border-radius: 6px !important;
-        padding: 18px 20px;
+        border: 1px solid #E5E5EA;
+        border-top: 2.5px solid #1D1D1F;
+        border-radius: 10px !important;
+        padding: 16px 18px;
         text-align: left;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         gap: 12px;
+        transition: border-color 220ms var(--ease-hig);
+    }
+    .ref-account-card:hover {
+        border-color: #004E89;
     }
     .ref-account-meta {
-        font-size: 11.2px;
-        font-weight: 800;
-        letter-spacing: 0.11em;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
         color: #004E89;
         margin-bottom: 4px;
     }
     .ref-account-name {
-        font-size: 18px;
-        font-weight: 800;
-        color: #000000;
+        font-size: 17.5px;
+        font-weight: 700;
+        color: #1D1D1F;
         line-height: 1.25;
-        margin: 0 0 6px 0;
+        margin: 0 0 5px 0;
     }
     .ref-account-desc {
-        font-size: 15px;
-        line-height: 1.6;
-        color: #3F3F46;
+        font-size: 14.6px;
+        line-height: 1.56;
+        color: #3A3A3C;
         margin: 0;
     }
     .ref-account-btn {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
         width: fit-content;
         border: 1.5px solid #004E89;
-        border-radius: 6px !important;
-        padding: 8px 14px;
-        font-size: 12.3px;
+        border-radius: 8px !important;
+        padding: 7px 14px;
+        font-size: 12.2px;
         font-weight: 700;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.05em;
         text-transform: uppercase;
         color: #004E89 !important;
         background: #FFFFFF;
         text-decoration: none !important;
+        transition:
+            background-color 220ms var(--ease-hig),
+            color 220ms var(--ease-hig),
+            border-color 220ms var(--ease-hig);
+    }
+    .ref-account-btn .btn-arrow {
+        display: inline-block;
+        transition: transform 220ms var(--ease-hig);
     }
     .ref-account-btn:hover {
         background: #004E89 !important;
         color: #FFFFFF !important;
     }
-
-    /* Easy Mode Hashtag Chips */
-    .hashtag-chip-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin: 12px 0 14px 0;
-    }
-    .hashtag-chip {
-        display: inline-block;
-        border: 1.5px solid #000000;
-        border-radius: 6px !important;
-        padding: 6px 12px;
-        background: #FFFFFF;
-        color: #000000;
-        font-size: 14.6px;
-        font-weight: 700;
+    .ref-account-btn:hover .btn-arrow {
+        transform: translateX(4px);
     }
 
     /* Responsive Breakpoints */
     @media (max-width: 960px) {
         .block-container {
-            padding-left: 1.25rem !important;
-            padding-right: 1.25rem !important;
+            padding-left: 1.2rem !important;
+            padding-right: 1.2rem !important;
         }
-        .swiss-grid-12 {
-            grid-template-columns: 1fr;
-        }
-        .swiss-col-8, .swiss-col-4 {
-            grid-column: span 1;
-            border-left: none;
-            padding-left: 0;
+        .hig-header-title {
+            white-space: normal;
         }
         .swiss-kpi {
             grid-column: span 6;
@@ -985,10 +1248,16 @@ st.html(
     @media (max-width: 640px) {
         .sec-head {
             grid-template-columns: 1fr;
-            row-gap: 6px;
+            row-gap: 4px;
         }
         .swiss-kpi, .swiss-gloss-item {
             grid-column: span 12;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            transition-duration: 0.01ms !important;
+            animation-duration: 0.01ms !important;
         }
     }
     @media print {
@@ -1007,19 +1276,20 @@ st.html(
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 GEPHI_DIR = os.path.join(os.path.dirname(__file__), "assets", "gephi")
 LOGO_DIR = os.path.join(os.path.dirname(__file__), "assets", "logos")
+SULAM_PHOTO_DIR = os.path.join(os.path.dirname(__file__), "assets", "sulam")
 TEMPLATE_DIR = os.path.join(os.path.dirname(__file__), "templates")
 
-# Strict DESIGN.md Color Tokens
+# Apple HIG Color Tokens (White Canvas, Soft Neutral Sidebar, #1D1D1F Primary Ink, Cobalt Accent)
 WHITE = "#FFFFFF"
-BLACK = "#000000"
-INK_BODY = "#3F3F46"
-INK_MUTED = "#71717A"
-RULE_SUBTLE = "#E4E4E7"
+BLACK = "#1D1D1F"
+INK_BODY = "#3A3A3C"
+INK_MUTED = "#6E6E73"
+RULE_SUBTLE = "#E5E5EA"
 ACCENT = "#004E89"
 
-CHART_DARK = "#52525B"
-CHART_MID = "#A1A1AA"
-CHART_LIGHT = "#D4D4D8"
+CHART_DARK = "#48484A"
+CHART_MID = "#8E8E93"
+CHART_LIGHT = "#D1D1D6"
 
 SWISS_SEQ_SCALE = [[0.0, WHITE], [0.4, CHART_LIGHT], [1.0, ACCENT]]
 PLOTLY_CONFIG = {"displayModeBar": False, "responsive": True}
@@ -1175,7 +1445,8 @@ def apply_swiss_plot(
     horizontal: bool = False,
     legend_position: str = "top",
 ):
-    """Apply strict Swiss typography (+12% scale) and zero-overlap spacing to Plotly figures."""
+    """Apply clean Apple HIG typography, high-contrast labels, and zero-overlap spacing to Plotly figures."""
+    font_stack = "-apple-system, BlinkMacSystemFont, Inter, Helvetica Neue, Helvetica, Arial, sans-serif"
     if legend_position == "bottom":
         legend_cfg = dict(
             orientation="h",
@@ -1204,7 +1475,7 @@ def apply_swiss_plot(
 
     fig.update_layout(
         title=dict(text=""),
-        font=dict(family="Helvetica Neue, Inter, Helvetica, Arial, sans-serif", size=12.3, color=BLACK),
+        font=dict(family=font_stack, size=12.3, color=BLACK),
         plot_bgcolor=WHITE,
         paper_bgcolor=WHITE,
         height=height,
@@ -1214,7 +1485,7 @@ def apply_swiss_plot(
         hoverlabel=dict(
             bgcolor=WHITE,
             bordercolor=BLACK,
-            font=dict(family="Helvetica Neue, Inter, Helvetica, Arial, sans-serif", size=12.3, color=BLACK),
+            font=dict(family=font_stack, size=12.3, color=BLACK),
         ),
         xaxis=dict(
             showgrid=horizontal,
@@ -1239,18 +1510,28 @@ def apply_swiss_plot(
             title_font=dict(color=BLACK, size=12.3),
         ),
     )
+    # Ensure outside bar value labels and annotations always render in high-contrast #1D1D1F ink
+    for tr in fig.data:
+        if getattr(tr, "type", None) == "bar":
+            tp = getattr(tr, "textposition", None)
+            if tp == "outside" or (isinstance(tp, (list, tuple)) and "outside" in tp):
+                tr.update(textfont=dict(color=BLACK, size=12.3, family=font_stack))
+    if fig.layout.annotations:
+        for ann in fig.layout.annotations:
+            ann.font.color = BLACK
     return fig
 
 
 def chart_header(title_text: str, subtitle_text: str = ""):
     sub_html = f'<div class="swiss-chart-sub">{subtitle_text}</div>' if subtitle_text else ""
-    st.html(f'<div class="swiss-chart-title">{title_text.upper()}</div>{sub_html}')
+    st.html(f'<div class="swiss-chart-title">{title_text}</div>{sub_html}')
 
 
-def section_header(num: str, title: str, explain: str = ""):
+def section_header(num: str, title: str, explain: str = "", compact_top: bool = False):
     exp_html = f'<p class="swiss-explain">{explain}</p>' if explain else ""
+    cls = "sec-head compact-top" if compact_top else "sec-head"
     st.html(
-        f'<div class="sec-head"><span class="sec-num">{num}</span><span class="sec-title">{title}</span></div>{exp_html}'
+        f'<div class="{cls}"><span class="sec-num">{num}</span><span class="sec-title">{title}</span></div>{exp_html}'
     )
 
 
@@ -1272,43 +1553,44 @@ def render_user_manual():
     """Render a plain-language bilingual User Manual for older and first-time community users."""
     st.html(
         f'<div class="swiss-note"><strong>{t("SELAMAT DATANG KE PANDUAN PENGGUNA — ", "WELCOME TO THE USER MANUAL — ")}</strong>'
-        f'{t("Panduan ini menerangkan langkah demi langkah cara membaca data komuniti akuakultur tilapia yang sedia ada, cara memuat naik fail CSV anda sendiri, dan maksud setiap ukuran dalam bahasa harian yang mudah difahami. Tiada pengetahuan teknikal diperlukan.", "This guide walks step by step through browsing the preloaded tilapia aquaculture community insights, uploading your own CSV file, and understanding every metric in plain, everyday language. No technical background is needed.")}</div>'
+        f'{t("Panduan ini menerangkan langkah demi langkah cara menggunakan Mod Mudah, Papan Pemuka Penuh (5 tab), dan Analisis Data CSV anda sendiri dalam bahasa harian yang mudah difahami.", "This guide walks step by step through Easy Mode, the 5-tab Full Dashboard, and the CSV Data Analyzer in plain, everyday language.")}</div>'
     )
 
-    # M1: How to Browse Community Insights (Preloaded View)
+    # M1: How to Browse Community Insights (Easy Mode & Full Dashboard)
     section_header(
         "M1",
         t(
-            "Cara Melayari Wawasan Komuniti (Paparan Sedia Ada)",
-            "How to Browse Community Insights (Preloaded View)",
+            "Cara Melayari Mod Mudah & Papan Pemuka Penuh",
+            "How to Browse Easy Mode & Full Dashboard",
         ),
         t(
-            "Di ruang kerja 'Papan Pemuka Wawasan Komuniti', semua carta dan peta sudah siap dimuatkan. Klik mana-mana tab di bahagian atas untuk meneroka mengikut langkah di bawah.",
-            "In the 'Community Insights Dashboard' workspace, all charts and maps are already loaded. Click any numbered tab across the top to explore using the steps below.",
+            "Mulakan di 'Mod Mudah (Penternak & Warga Emas)' untuk ringkasan 4 langkah pantas, atau pilih 'Papan Pemuka Penuh (SNA & NLP)' untuk meneroka 5 tab analitik lengkap.",
+            "Start in 'Easy Mode (Farmers & Seniors)' for a guided 4-step summary, or choose 'Full Dashboard (SNA & NLP)' to explore all 5 analytical tabs.",
         ),
+        compact_top=True,
     )
     st.html(
         f"""
         <div class="manual-step-grid">
             <div class="manual-step-card accent">
-                <div class="manual-step-num">{t("LANGKAH 01 / TAB 01", "STEP 01 / TAB 01")}</div>
+                <div class="manual-step-num">{t("TAB 01 / RINGKASAN", "TAB 01 / OVERVIEW")}</div>
                 <div class="manual-step-title">{t("Baca Kad Ringkasan & Tren Suku Tahun (Q1–Q4)", "Read Summary Cards & Quarterly Trends (Q1–Q4)")}</div>
-                <p class="manual-step-body">{t("Mulakan dengan 4 kad nombor di bahagian atas untuk melihat jumlah perbincangan awam (10,699), akaun aktif (7,029), bilangan kumpulan (158), dan penghubung rentas peranan (61). Skrol ke bawah untuk melihat bagaimana perbualan dan isu komuniti berubah dari Suku 1 hingga Suku 4.", "Start with the 4 summary cards at the top to see total public posts (10,699), active accounts (7,029), distinct groups (158), and cross-role bridges (61). Scroll down to see how activity and community issues shift from Q1 to Q4.")}</p>
+                <p class="manual-step-body">{t("Mulakan dengan 4 kad nombor di bahagian atas untuk melihat jumlah perbincangan awam (10,699), akaun aktif (7,029), bilangan kumpulan (158), dan penghubung rentas peranan (61), diikuti tren Q1 hingga Q4.", "Start with the 4 top KPI cards showing total public posts (10,699), active accounts (7,029), distinct groups (158), and cross-role bridges (61), followed by Q1–Q4 trends.")}</p>
             </div>
             <div class="manual-step-card">
-                <div class="manual-step-num">{t("LANGKAH 02 / TAB 02", "STEP 02 / TAB 02")}</div>
+                <div class="manual-step-num">{t("TAB 02 / PETA RANGKAIAN", "TAB 02 / NETWORK MAPS")}</div>
                 <div class="manual-step-title">{t("Teroka 20 Peta Rangkaian (ForceAtlas2)", "Explore All 20 Visual Network Maps")}</div>
-                <p class="manual-step-body">{t("Pilih kumpulan yang ingin dilihat—seperti Komuniti Penternak, Komuniti Industri, atau Komuniti Agensi—daripada senarai pilihan. Gunakan butang Mod Paparan untuk melihat peta Jangkauan (kiri) dan Penghubung (kanan) bersebelahan atau satu persatu, atau buka galeri untuk melihat kesemua 20 peta.", "Pick a stakeholder view—such as Farmers, Industry, or Agencies—from the dropdown menu. Use View Mode to compare Direct Reach (left) and Bridges (right) side-by-side or full-width, or open the gallery expander to browse all 20 maps.")}</p>
+                <p class="manual-step-body">{t("Pilih kumpulan komuniti daripada senarai pilihan. Gunakan Mod Paparan untuk membandingkan peta Jangkauan (kiri) dan Penghubung (kanan), atau buka galeri penuh kesemua 20 peta.", "Pick a stakeholder view from the dropdown menu. Use View Mode to compare Direct Reach (left) and Bridges (right), or open the gallery expander for all 20 maps.")}</p>
             </div>
             <div class="manual-step-card">
-                <div class="manual-step-num">{t("LANGKAH 03 / TAB 03", "STEP 03 / TAB 03")}</div>
-                <div class="manual-step-title">{t("Kenal Pasti Pempengaruh Utama & 61 Penghubung", "Inspect Top Influencers & 61 Cross-Role Bridges")}</div>
-                <p class="manual-step-body">{t("Tapis jadual mengikut peranan praktikal atau susun mengikut Jangkauan, Skor Penghubung, atau Pengaruh Komuniti (CbC). Klik pautan 'Buka' pada mana-mana baris untuk melihat profil awam akaun tersebut. Di bahagian bawah, jadual 61 Penghubung menunjukkan akaun yang menyatukan komuniti penternak, industri dan agensi.", "Filter the table by practical role or sort by Reach, Bridge Score, or Community Influence (CbC). Click 'Open' on any row to view that public profile. Further down, the 61 Bridges directory lists accounts active across farmers, industry, and agencies.")}</p>
+                <div class="manual-step-num">{t("TAB 03 / PEMPENGARUH", "TAB 03 / INFLUENCERS")}</div>
+                <div class="manual-step-title">{t("Cari Akaun, Pempengaruh Utama & 61 Penghubung", "Search Accounts, Top Influencers & 61 Bridges")}</div>
+                <p class="manual-step-body">{t("Taip nama akaun (contoh: roqisaif, Kedah, chesayang) dalam kotak Cari Akaun untuk menapis carta serakan dan jadual serta-merta, klik 'Buka' untuk ke profil awam, atau muat turun senarai CSV.", "Type any handle (e.g., roqisaif, Kedah, chesayang) in Search Account to filter both the scatter plot and table immediately, click 'Open' to visit the public profile, or export the filtered CSV.")}</p>
             </div>
             <div class="manual-step-card accent">
-                <div class="manual-step-num">{t("LANGKAH 04 / TAB 04 & 05", "STEP 04 / TABS 04 & 05")}</div>
-                <div class="manual-step-title">{t("Semak Topik, Tekanan Ternakan & Impak Komuniti", "Review Topics, Distress & Community Impact")}</div>
-                <p class="manual-step-body">{t("Di Tab 04, bandingkan topik perbincangan antara TikTok dan Facebook, semak kadar tekanan ternakan (kematian ikan, penyakit, kualiti air), dan taip kata kunci seperti 'dedak' atau 'bioflok' dalam kotak carian makanan ikan. Di Tab 05, baca 4 manfaat praktikal serta jadual padanan keperluan komuniti akuakultur tilapia.", "In Tab 04, compare TikTok vs. Facebook topics, check farming distress rates, and type keywords such as 'dedak' or 'bioflok' into the feed search box. In Tab 05, review 4 practical community benefits and the field-needs table for the tilapia aquaculture community.")}</p>
+                <div class="manual-step-num">{t("TAB 04 & 05 / TOPIK & IMPAK SULAM", "TABS 04 & 05 / TOPICS & SULAM IMPACT")}</div>
+                <div class="manual-step-title">{t("Semak Amaran Tekanan, Makanan Ikan & Impak SULAM", "Review Distress Alerts, Feed Audit & SULAM Impact")}</div>
+                <p class="manual-step-body">{t("Di Tab 04, semak bar amaran tekanan (Facebook 10.90% lwn. TikTok 3.82%; puncak Q3 6.09%) dan carian makanan ikan. Di Tab 05, lihat manfaat komuniti, sorotan agensi Kedah, dan galeri SULAM.", "In Tab 04, check the distress alert bar (Facebook 10.90% vs. TikTok 3.82%; Q3 peak 6.09%) and feed search. In Tab 05, review community benefits, Kedah agency spotlight, and the SULAM showcase.")}</p>
             </div>
         </div>
         """
@@ -1318,12 +1600,12 @@ def render_user_manual():
     section_header(
         "M2",
         t(
-            "Cara Menggunakan Muat Naik CSV & Pemeta Lajur",
-            "How to Use the CSV Upload & Column Mapper",
+            "Cara Menggunakan Analisis Data Anda (CSV)",
+            "How to Use Analyze Your Data (CSV)",
         ),
         t(
-            "Pilih 'Analisis Data Anda Sendiri (CSV)' di bar sisi kiri untuk menganalisis rekod komen atau mesej komuniti anda sendiri dengan serta-merta.",
-            "Select 'Analyze Your Own Data (CSV)' in the left sidebar to analyze your own community comments or interaction export right away.",
+            "Pilih 'Analisis Data Anda (CSV)' di bar sisi kiri untuk menganalisis rekod komen atau interaksi komuniti anda sendiri dengan serta-merta.",
+            "Select 'Analyze Your Data (CSV)' in the left sidebar to analyze your own community comments or interaction export right away.",
         ),
     )
     st.html(
@@ -1332,22 +1614,22 @@ def render_user_manual():
             <div class="manual-step-card accent">
                 <div class="manual-step-num">{t("LANGKAH 01 / SEDIAKAN FAIL", "STEP 01 / PREPARE FILE")}</div>
                 <div class="manual-step-title">{t("Muat Turun Templat atau Cuba Demo 1-Klik", "Download Template or Try the 1-Click Live Demo")}</div>
-                <p class="manual-step-body">{t("Jika anda ingin mencuba dahulu tanpa fail sendiri, tekan butang biru 'CUBA DEMO LANGSUNG 1-KLIK (250 BARIS)'. Untuk data anda sendiri, muat turun 'Templat CSV Kosong' atau 'CSV Sampel' sebagai rujukan format.", "To test the tool right away without preparing a file, click the blue 'TRY 1-CLICK LIVE DEMO (250 ROWS)' button. For your own data, download the blank CSV template or sample CSV as a guide.")}</p>
+                <p class="manual-step-body">{t("Tekan butang biru 'CUBA DEMO LANGSUNG 1-KLIK (250 BARIS)' untuk menguji serta-merta, atau muat turun Templat CSV Kosong sebagai rujukan.", "Click the cobalt 'TRY 1-CLICK LIVE DEMO (250 ROWS)' button to test immediately, or download the blank CSV template as a guide.")}</p>
             </div>
             <div class="manual-step-card">
                 <div class="manual-step-num">{t("LANGKAH 02 / MUAT NAIK", "STEP 02 / UPLOAD CSV")}</div>
                 <div class="manual-step-title">{t("Pilih & Muat Naik Fail CSV Anda", "Select & Upload Your CSV File")}</div>
-                <p class="manual-step-body">{t("Tekan kotak 'Muat Naik Fail CSV Anda' (atau seret fail .csv ke dalam kotak tersebut). Sistem memproses fail secara terus di papan pemuka dan memaparkan mesej pengesahan sebaik sahaja selesai.", "Click 'Upload Your CSV File' (or drag a .csv file into the box). The platform processes the rows automatically and displays a confirmation banner once ready.")}</p>
+                <p class="manual-step-body">{t("Seret fail .csv ke dalam kotak muat naik. Sistem memproses baris interaksi secara automatik dan memaparkan pengesahan sebaik sahaja sedia.", "Drag your .csv file into the upload box. The engine validates interaction rows automatically and confirms once ready.")}</p>
             </div>
             <div class="manual-step-card">
                 <div class="manual-step-num">{t("LANGKAH 03 / PEMETA LAJUR", "STEP 03 / COLUMN MAPPER")}</div>
-                <div class="manual-step-title">{t("Padankan Nama Lajur Anda (Pemeta Lajur)", "Match Your Columns With the Column Mapper")}</div>
-                <p class="manual-step-body">{t("Jika fail CSV anda menggunakan nama lajur berbeza (contohnya dari eksport media sosial), Pembantu Pemetaan Lajur akan muncul secara automatik. Pilih lajur yang sepadan untuk 3 lajur wajib (<code>author</code> = pengirim, <code>target_author</code> = penerima/sasaran, <code>text</code> = teks komen/catatan) dan 3 lajur pilihan (<code>role</code>, <code>platform</code>, <code>quarter</code>).", "If your CSV uses different header names, the Column Mapping Helper opens automatically. Match the 3 required fields (<code>author</code> = sender, <code>target_author</code> = receiver/target, <code>text</code> = comment or post text) and optional fields (<code>role</code>, <code>platform</code>, <code>quarter</code>).")}</p>
+                <div class="manual-step-title">{t("Padankan Nama Lajur Tersuai", "Match Custom Columns Automatically")}</div>
+                <p class="manual-step-body">{t("Jika fail CSV anda menggunakan nama lajur berbeza, Pembantu Pemetaan Lajur dibuka secara automatik untuk memadankan <code>author</code>, <code>target_author</code>, dan <code>text</code>.", "If your CSV uses custom headers, the Column Mapping Helper opens automatically to map <code>author</code>, <code>target_author</code>, and <code>text</code>.")}</p>
             </div>
             <div class="manual-step-card accent">
                 <div class="manual-step-num">{t("LANGKAH 04 / HASIL & EKSPORT", "STEP 04 / RESULTS & EXPORT")}</div>
-                <div class="manual-step-title">{t("Semak 3 Tab Keputusan & Muat Turun CSV", "Explore the 3 Result Tabs & Download CSVs")}</div>
-                <p class="manual-step-body">{t("Lihat peta rangkaian interaktif di Tab 01 (tukar saiz nod mengikut CbC, Jangkauan atau Penghubung), carta topik & tekanan ternakan di Tab 02, dan muat turun tiga fail keputusan CSV di Tab 03 untuk dibuka di Excel atau Gephi.", "Explore the interactive network map in Tab 01, topic & distress charts in Tab 02, and download three ready-to-use CSV result files in Tab 03 for Excel or Gephi.")}</p>
+                <div class="manual-step-title">{t("Teroka 3 Tab Keputusan & Eksport CSV", "Explore 3 Result Tabs & Export CSVs")}</div>
+                <p class="manual-step-body">{t("Semak graf rangkaian interaktif di Tab 01, taburan topik & tekanan di Tab 02, dan muat turun fail CSV sedia Excel/Gephi di Tab 03.", "Inspect the interactive network in Tab 01, topic & distress charts in Tab 02, and download Excel/Gephi-ready CSVs in Tab 03.")}</p>
             </div>
         </div>
         """
@@ -1361,8 +1643,8 @@ def render_user_manual():
             "Simple Metric Glossary (Plain Language)",
         ),
         t(
-            "Anda tidak perlu menghafal istilah teknikal—rujuk penjelasan ringkas di bawah untuk memahami maksud setiap skor.",
-            "You do not need to memorize technical terms—use these everyday explanations to see what each number tells you.",
+            "Rujuk penjelasan ringkas di bawah untuk memahami maksud setiap skor rangkaian dan topik tanpa istilah teknikal.",
+            "Use these everyday explanations to see what each network and topic score tells you without technical jargon.",
         ),
     )
     st.html(
@@ -1370,27 +1652,27 @@ def render_user_manual():
         <div class="swiss-glossary">
             <div class="swiss-gloss-item">
                 <div class="swiss-gloss-term">{t("Jangkauan (Degree)", "Reach (Degree)")}</div>
-                <div class="swiss-gloss-def">{t("Mengira berapa ramai pengguna berbeza yang berinteraksi secara langsung dengan sesuatu akaun. Nilai tinggi bermakna akaun itu seperti pembesar suara yang ramai pengulas.", "Counts how many different people directly commented on or replied to an account. A high number means a wide, visible audience.")}</div>
+                <div class="swiss-gloss-def">{t("Mengira berapa ramai pengguna berbeza yang berinteraksi terus dengan sesuatu akaun. Nilai tinggi bermakna audiens langsung yang luas.", "Counts how many different people directly commented on or replied to an account. Higher means wider direct visibility.")}</div>
             </div>
             <div class="swiss-gloss-item">
                 <div class="swiss-gloss-term">{t("Peranan Penghubung (Betweenness)", "Bridge Role (Betweenness)")}</div>
-                <div class="swiss-gloss-def">{t("Mengukur sejauh mana sesuatu akaun menjadi jambatan antara kumpulan yang jarang bercakap sesama sendiri—contohnya menyampaikan maklumat antara komuniti penternak, komuniti industri dan komuniti agensi.", "Shows how often an account acts as a bridge linking separate circles—for example carrying practical tips between farmers, industry, and agencies.")}</div>
+                <div class="swiss-gloss-def">{t("Mengukur kekerapan sesuatu akaun menjadi jambatan antara kumpulan berbeza seperti penternak, industri dan agensi.", "Shows how often an account acts as a bridge linking separate circles across farmers, industry, and agencies.")}</div>
             </div>
             <div class="swiss-gloss-item">
                 <div class="swiss-gloss-term">{t("Pengaruh Komuniti (CbC)", "Community Influence (CbC)")}</div>
-                <div class="swiss-gloss-def">{t("Memberi markah lebih tinggi kepada akaun yang sambungannya merangkumi kumpulan komuniti yang besar. Ini membantu mengenal pasti rakan kongsi komuniti yang benar-benar berpengaruh, bukan sekadar popular sementara.", "Weights an account's links by the size of the community groups they reach—highlighting steady, impactful partners beyond raw follower count.")}</div>
+                <div class="swiss-gloss-def">{t("Menimbang sambungan akaun mengikut saiz kumpulan komuniti yang dicapainya—menonjolkan rakan komuniti yang benar-benar berimpak.", "Weights an account's links by the size of the community groups they reach—highlighting steady, high-impact partners.")}</div>
             </div>
             <div class="swiss-gloss-item">
                 <div class="swiss-gloss-term">{t("Kedalaman Teras (K-Core)", "Core Depth (K-Core)")}</div>
-                <div class="swiss-gloss-def">{t("Menunjukkan sama ada akaun berada di dalam kelompok teras yang saling berhubung rapat. Ahli teras lebih konsisten membantu rakan penternak berbanding pengulas sekali lalu.", "Shows how deeply an account sits inside the tightest, most active inner circle—separating trusted regulars from one-off commenters.")}</div>
+                <div class="swiss-gloss-def">{t("Menunjukkan sejauh mana akaun berada dalam kelompok teras aktif, membezakan pengamal tetap daripada catatan tular sekali lalu.", "Shows how deeply an account sits inside the tightest active inner circle, separating trusted regulars from one-off viral posts.")}</div>
             </div>
             <div class="swiss-gloss-item">
                 <div class="swiss-gloss-term">{t("Pemisahan Kumpulan (Modulariti Q)", "Group Separation (Modularity Q)")}</div>
-                <div class="swiss-gloss-def">{t("Skala 0 hingga 1 yang menunjukkan sama ada orang ramai berbual dalam kumpulan berasingan atau bercampur. Nilai melebihi 0.7 bermakna perbincangan terbahagi kepada banyak kelompok berbeza.", "A 0-to-1 score showing whether discussions happen in separate islands or one mixed room. Values above 0.7 mean many distinct clusters rarely mix.")}</div>
+                <div class="swiss-gloss-def">{t("Skala 0 hingga 1. Nilai melebihi 0.7 bermakna perbincangan terbahagi kepada banyak kelompok komuniti yang jarang bercampur.", "A 0-to-1 score. Values above 0.7 mean discussions happen in strongly separated islands that rarely mix.")}</div>
             </div>
             <div class="swiss-gloss-item">
                 <div class="swiss-gloss-term">{t("Tekanan Akuakultur (Distress)", "Aquaculture Distress")}</div>
-                <div class="swiss-gloss-def">{t("Mengesan luahan masalah mendesak dalam catatan awam seperti kematian ikan, penyakit, air keruh atau hanyir, kos dedak meningkat, dan keperluan bantuan teknikal.", "Flags urgent real-world challenges in public posts—such as fish mortality, disease, murky water, rising pellet costs, and requests for help.")}</div>
+                <div class="swiss-gloss-def">{t("Mengesan luahan masalah mendesak seperti kematian ikan, penyakit, air keruh atau hanyir, dan kenaikan kos makanan pelet.", "Flags urgent farming challenges such as fish mortality, disease, murky water (hanyir), and rising pellet costs.")}</div>
             </div>
         </div>
         """
@@ -1400,12 +1682,8 @@ def render_user_manual():
     section_header(
         "M4",
         t(
-            "Tip Pantas untuk Pengguna Berusia & Kali Pertama",
-            "Quick Tips for Older & First-Time Users",
-        ),
-        t(
-            "Petua ringkas ini membantu anda membaca carta, jadual dan teks dengan lebih selesa pada komputer, tablet atau telefon.",
-            "These simple tips make reading charts, tables, and controls easier on desktop computers, tablets, or phones.",
+            "Tip Pantas untuk Warga Emas & Pengguna Kali Pertama",
+            "Quick Tips for Seniors & First-Time Users",
         ),
     )
     st.html(
@@ -1413,46 +1691,35 @@ def render_user_manual():
         <div class="manual-step-grid">
             <div class="manual-step-card">
                 <div class="manual-step-num">{t("TIP 01 / KEBOLEHBACAAN", "TIP 01 / READABILITY")}</div>
-                <div class="manual-step-title">{t("Aktifkan Teks Besar (A+) atau Besarkan Skrin", "Turn On Large Text (A+) or Zoom In Anytime")}</div>
-                <p class="manual-step-body">{t("Aktifkan suis <strong>Teks Besar / Mesra Warga Emas (A+)</strong> di bar sisi kiri untuk membesarkan tulisan kepada 17–18px dengan kontras hitam pekat (#000000) di semua paparan. Jika anda mahu tulisan lebih besar lagi, tekan <strong>Ctrl +</strong> (Windows) atau <strong>Cmd +</strong> (Mac) pada pelayar web, dan tekan <strong>Ctrl 0</strong> untuk kembali ke saiz asal.", "Turn on the <strong>Large Text / Senior Friendly (A+)</strong> toggle in the left sidebar to enlarge text to 17–18px with high-contrast black ink (#000000) across all workspaces. For even larger text, press <strong>Ctrl +</strong> (Windows) or <strong>Cmd +</strong> (Mac) in your browser, and press <strong>Ctrl 0</strong> to reset.")}</p>
+                <div class="manual-step-title">{t("Aktifkan Teks Besar (A+)", "Turn On Large Text (A+) Anytime")}</div>
+                <p class="manual-step-body">{t("Aktifkan suis <strong>Teks Besar / Mesra Warga Emas (A+)</strong> di bar sisi kiri untuk membesarkan tulisan kepada 17–18px dengan kontras tinggi (#1D1D1F) dan jarak baris selesa.", "Turn on the <strong>Large Text / Senior Friendly (A+)</strong> toggle in the left sidebar to enlarge text to 17–18px with high-contrast #1D1D1F ink and generous line height.")}</p>
             </div>
             <div class="manual-step-card accent">
-                <div class="manual-step-num">{t("TIP 02 / TUKAR BAHASA & BAR SISI", "TIP 02 / LANGUAGE & SIDEBAR")}</div>
-                <div class="manual-step-title">{t("Tukar BM / EN Tanpa Kehilangan Data", "Switch BM / EN Without Losing Your Place")}</div>
-                <p class="manual-step-body">{t("Gunakan suis bahasa di panel kiri untuk bertukar antara Bahasa Melayu dan Bahasa Inggeris pada bila-bila masa—tab aktif dan fail CSV anda kekal terpelihara. Jika skrin kecil menyembunyikan panel kiri, klik anak panah <strong>&gt;</strong> di penjuru kiri atas.", "Use the sidebar language toggle anytime to switch between Bahasa Melayu and English—your active tab and uploaded CSV stay intact. On smaller screens, click the <strong>&gt;</strong> arrow at the top-left corner to open or close the sidebar.")}</p>
-            </div>
-            <div class="manual-step-card accent">
-                <div class="manual-step-num">{t("TIP 03 / CARTA INTERAKTIF", "TIP 03 / CHARTS")}</div>
-                <div class="manual-step-title">{t("Arahkan Tetikus atau Ketik Carta", "Hover or Tap Charts for Exact Numbers")}</div>
-                <p class="manual-step-body">{t("Gerakkan tetikus di atas mana-mana bar, titik, atau nod rangkaian (atau ketik di skrin sentuh) untuk memaparkan kotak maklumat dengan angka tepat dan nama akaun tanpa perlu membaca paksi yang kecil.", "Move your mouse over any bar, dot, or network node (or tap it on a touchscreen) to pop up a crisp tooltip with exact counts and account names.")}</p>
-            </div>
-            <div class="manual-step-card">
-                <div class="manual-step-num">{t("TIP 04 / JADUAL & EKSPORT CSV", "TIP 04 / TABLES & EXPORTS")}</div>
-                <div class="manual-step-title">{t("Susun Jadual & Simpan Salinan Excel", "Sort Tables & Save CSV Copies")}</div>
-                <p class="manual-step-body">{t("Klik tajuk lajur pada mana-mana jadual untuk menyusun nilai dari tertinggi ke terendah. Jika jadual lebar, leret ke kiri atau kanan di dalam kotak jadual. Semua fail yang dimuat turun di bahagian Analisis CSV boleh dibuka terus menggunakan Microsoft Excel atau Google Sheets.", "Click any table column header to sort from highest to lowest, or scroll sideways inside wide tables. All CSV downloads from the CSV Analyzer open directly in Microsoft Excel or Google Sheets.")}</p>
+                <div class="manual-step-num">{t("TIP 02 / DWI-BAHASA", "TIP 02 / BILINGUAL")}</div>
+                <div class="manual-step-title">{t("Tukar BM / EN Tanpa Hilang Paparan", "Switch BM / EN Without Losing Your Place")}</div>
+                <p class="manual-step-body">{t("Tukar antara Bahasa Melayu dan Bahasa Inggeris pada bila-bila masa—ruang kerja, tab aktif, carian dan fail CSV anda kekal terpelihara.", "Switch between Bahasa Melayu and English anytime—your active workspace, tab, search query, and uploaded CSV stay intact.")}</p>
             </div>
         </div>
         """
     )
 
 
+@st.dialog("Panduan Pengguna / User Manual", width="large")
+def open_user_manual_dialog():
+    render_user_manual()
+
+
 def render_easy_mode(data: dict, lang: str):
     """Guided 4-step Easy Mode workspace for farmers, suppliers, agency officers, and seniors."""
-    intro_head = t("MOD MUDAH (4 LANGKAH PANTAS) — ", "EASY MODE (4 QUICK STEPS) — ")
-    intro_body = t(
-        "Paparan ini meringkaskan dapatan utama dalam bahasa harian tanpa istilah teknikal. Pilih peranan anda untuk melihat amaran penting, akaun rujukan yang disahkan, tanda pagar berguna dan ringkasan topik dalam 30 saat. Anda boleh bertukar ke Papan Pemuka Penuh bila-bila masa melalui panel kiri.",
-        "This view summarizes the main findings in plain everyday language without technical jargon. Choose your role to see urgent alerts, verified reference accounts, helpful hashtags, and a 30-second topic summary. Switch to the Full Dashboard anytime from the left sidebar.",
-    )
-    st.html(f'<div class="swiss-note"><strong>{intro_head}</strong>{intro_body}</div>')
-
-    # Step 1: Role Selector
+    # Step 1: Role Selector (Compact above-the-fold layout)
     section_header(
         "01",
-        t("Pilih Peranan Anda", "Choose Your Role"),
+        t("Pilih Peranan Anda (4 Langkah Mudah)", "Choose Your Role (4 Quick Steps)"),
         t(
-            "Tekan satu pilihan di bawah supaya maklumat dan akaun rujukan disesuaikan dengan keperluan anda.",
-            "Tap one option below so the alerts, accounts, and hashtags match your day-to-day needs.",
+            "Pilih peranan anda di bawah untuk melihat amaran utama, akaun rujukan disahkan, tanda pagar berguna dan ringkasan topik dalam bahasa harian.",
+            "Pick your role below to see tailored alerts, verified public accounts, copyable hashtags, and a 30-second topic summary in plain language.",
         ),
+        compact_top=True,
     )
     role = st.segmented_control(
         t("SAYA IALAH...", "I AM..."),
@@ -1702,7 +1969,7 @@ def render_easy_mode(data: dict, lang: str):
         ],
     }
 
-    btn_label = t("BUKA PROFIL AWAM →", "OPEN PUBLIC PROFILE →")
+    btn_text_only = t("BUKA PROFIL AWAM", "OPEN PUBLIC PROFILE")
     ref_parts = []
     for acc_name, desc_txt in ref_specs_by_role[role]:
         row = acct_lookup.get(acc_name)
@@ -1719,18 +1986,19 @@ def render_easy_mode(data: dict, lang: str):
             f'<div class="ref-account-name">{acc_esc}</div>'
             f'<p class="ref-account-desc">{desc_txt}</p>'
             f'</div>'
-            f'<a class="ref-account-btn" href="{url_esc}" target="_blank" rel="noopener noreferrer">{btn_label}</a>'
+            f'<a class="ref-account-btn" href="{url_esc}" target="_blank" rel="noopener noreferrer">'
+            f'<span>{btn_text_only}</span><span class="btn-arrow">→</span></a>'
             f'</div>'
         )
     st.html(f'<div class="ref-account-grid">{"".join(ref_parts)}</div>')
 
-    # Step 4: Recommended Hashtags + 30-Second Visual Summary
+    # Step 4: Single Clean Copyable Hashtag Block + 30-Second Visual Summary
     section_header(
         "04",
         t("Tanda Pagar Disyorkan & Ringkasan Visual 30 Saat", "Recommended Hashtags & 30-Second Visual Summary"),
         t(
-            "Salin tanda pagar ini untuk carian atau hantaran anda, dan lihat carta ringkas 6 topik yang paling banyak dibincangkan.",
-            "Copy these hashtags for your searches or posts, and scan the 6 most discussed aquaculture topics at a glance.",
+            "Salin tanda pagar ini dengan satu klik untuk carian atau hantaran anda, dan lihat carta ringkas 6 topik utama komuniti.",
+            "Copy these hashtags in one click for your searches or posts, and scan the 6 most discussed aquaculture topics at a glance.",
         ),
     )
 
@@ -1745,13 +2013,11 @@ def render_easy_mode(data: dict, lang: str):
     with c_ht:
         chart_header(
             t("Tanda Pagar Disyorkan Untuk Peranan Anda", "Recommended Hashtags For Your Role"),
-            t("Klik ikon salin pada kotak teks di bawah untuk menyalin semua tanda pagar serentak.", "Use the copy button in the box below to copy all hashtags in one click."),
+            t("Klik ikon salin di penjuru kanan kotak di bawah untuk menyalin semua tanda pagar serentak.", "Click the copy icon in the top-right corner of the box below to copy all hashtags at once."),
         )
-        chips_html = "".join(f'<span class="hashtag-chip">{html.escape(tag)}</span>' for tag in role_tags)
-        st.html(f'<div class="hashtag-chip-row">{chips_html}</div>')
         st.code(" ".join(role_tags), language=None)
         ht_tip = t(
-            "Gunakan 2–3 tanda pagar di atas semasa memuat naik video atau mencari pembekal dan bantuan teknikal tempatan.",
+            "Gunakan 2–3 tanda pagar ini semasa memuat naik kandungan atau mencari pembekal dan bantuan teknikal tempatan.",
             "Include 2–3 of these hashtags when posting updates or searching for trusted local suppliers and technical tips.",
         )
         st.html(f'<p class="swiss-caption">{ht_tip}</p>')
@@ -1789,16 +2055,17 @@ def render_easy_mode(data: dict, lang: str):
                 marker_color=bar_colors,
                 text=[f"{v:.1f}%" for v in t_df["Pct"]],
                 textposition="outside",
+                textfont=dict(color=BLACK, size=12.5),
                 cliponaxis=False,
                 hovertext=hover_lbls,
                 hoverinfo="text",
             )
         )
-        apply_swiss_plot(fig_easy, height=340, horizontal=True, legend_position="none")
+        apply_swiss_plot(fig_easy, height=320, horizontal=True, legend_position="none")
         max_pct = float(t_df["Pct"].max()) if len(t_df) else 20.0
         fig_easy.update_xaxes(range=[0, max_pct * 1.28], title_text=t("% Catatan Awam", "% of Public Posts"), automargin=True)
         fig_easy.update_yaxes(title_text="", automargin=True)
-        fig_easy.update_layout(margin=dict(t=16, b=44, l=10, r=42))
+        fig_easy.update_layout(margin=dict(t=12, b=40, l=10, r=42))
         st.plotly_chart(
             fig_easy,
             width="stretch",
@@ -1840,10 +2107,11 @@ def load_network_nodes(network_name: str):
     return pd.read_csv(f"{DATA_DIR}/enriched_nodes/{network_name}_nodes_proposal_enriched.csv")
 
 
-# --- Sidebar (Public Institutional Navigation + Language Switcher) ---
+# --- Sidebar (Apple HIG Connected Navigation Rail + Language & Accessibility) ---
 with st.sidebar:
+    logos_html = ""
     if UUM_B64 and SULAM_B64:
-        st.html(
+        logos_html = (
             f'<div class="sb-logos">'
             f'<img class="logo-uum-sb" src="data:image/png;base64,{UUM_B64}" alt="Universiti Utara Malaysia logo">'
             f'<div class="sb-logo-sep"></div>'
@@ -1851,27 +2119,30 @@ with st.sidebar:
             f'</div>'
         )
     st.html(
-        f'<div class="swiss-kicker">{t("STISK3123 ANALITIK DATA MEDIA SOSIAL", "STISK3123 SOCIAL MEDIA DATA ANALYTICS")}</div>'
-        f'<div class="sb-brand">{t("WAWASAN KOMUNITI TILAPIA", "TILAPIA COMMUNITY INSIGHTS")}</div>'
-        '<hr class="rule-thick" style="margin: 14px 0 12px 0;">'
+        f'<div class="sb-header-wrap">'
+        f'{logos_html}'
+        f'<div class="sb-kicker">STISK3123 · UUM SULAM</div>'
+        f'<div class="sb-brand">{t("Wawasan Komuniti Tilapia", "Tilapia Community Insights")}</div>'
+        f'</div>'
     )
     lang = st.segmented_control(
         t("BAHASA / LANGUAGE", "LANGUAGE / BAHASA"),
         options=["BM", "EN"],
-        format_func=lambda x: "Bahasa Melayu (BM)" if x == "BM" else "English (EN)",
+        format_func=lambda x: "BM" if x == "BM" else "EN",
         required=True,
         key="lang",
         on_change=_on_lang_change,
         width="stretch",
     )
+    if st.session_state.get("operating_mode") not in ("simple", "dashboard", "upload"):
+        st.session_state["operating_mode"] = "simple"
     mode = st.radio(
         t("RUANG KERJA", "WORKSPACE"),
-        ["dashboard", "simple", "upload", "manual"],
+        ["simple", "dashboard", "upload"],
         format_func=lambda m, _l=lang: {
-            "dashboard": tl(_l, "Papan Pemuka Wawasan Komuniti", "Community Insights Dashboard"),
-            "simple": tl(_l, "Mod Mudah: Penternak & Warga Emas", "Easy Mode: Farmers & Seniors"),
-            "upload": tl(_l, "Analisis Data Anda Sendiri (CSV)", "Analyze Your Own Data (CSV)"),
-            "manual": tl(_l, "Panduan Pengguna (BM / EN)", "User Manual (BM / EN)"),
+            "simple": tl(_l, "Mod Mudah (Penternak & Warga Emas)", "Easy Mode (Farmers & Seniors)"),
+            "dashboard": tl(_l, "Papan Pemuka Penuh (SNA & NLP)", "Full Dashboard (SNA & NLP)"),
+            "upload": tl(_l, "Analisis Data Anda (CSV)", "Analyze Your Data (CSV)"),
         }[m],
         key="operating_mode",
     )
@@ -1880,27 +2151,20 @@ with st.sidebar:
         value=False,
         key="large_text",
         help=t(
-            "Besarkan teks kepada 17–18px dengan kontras hitam pekat (#000000) dan jarak baris lebih luas di semua paparan.",
-            "Enlarge text to 17–18px with high-contrast black ink (#000000) and generous line spacing across all workspaces.",
+            "Besarkan teks kepada 17–18px dengan kontras tinggi (#1D1D1F) dan jarak baris lebih luas di semua paparan.",
+            "Enlarge text to 17–18px with high-contrast ink (#1D1D1F) and generous line spacing across all workspaces.",
         ),
     )
+    st.html('<hr class="sb-footer-divider">')
+    if st.button(
+        t("Panduan Pengguna (BM / EN)", "User Manual (BM / EN)"),
+        key="open_manual_btn",
+        width="stretch",
+    ):
+        open_user_manual_dialog()
+    credit_sub = t("Pusat Pengajian Pengkomputeran, UUM", "School of Computing, UUM")
     st.html(
-        f"""
-        <div class="sb-spec-head">{t("TENTANG PLATFORM INI", "ABOUT THIS PLATFORM")}</div>
-        <div class="sb-spec">
-            <strong>{t("Liputan:", "Coverage:")}</strong> {t("10,699 catatan &amp; komen awam", "10,699 public posts &amp; comments")}<br>
-            <strong>{t("Platform:", "Platforms:")}</strong> TikTok (9,837) &amp; Facebook (862)<br>
-            <strong>{t("Tempoh:", "Timeframe:")}</strong> Q1–Q4 2026<br>
-            <strong>{t("Komuniti:", "Stakeholders:")}</strong> {t("Penternak, Industri &amp; Agensi", "Farmers, Industry &amp; Agencies")}<br>
-            <strong>{t("Peta Visual:", "Visual Maps:")}</strong> {t("20 Paparan Rangkaian ForceAtlas2", "20 ForceAtlas2 Network Views")}
-        </div>
-        <div class="sb-spec-head">{t("INSTITUSI", "INSTITUTION")}</div>
-        <div class="sb-spec">
-            {t("Pusat Pengajian Pengkomputeran", "School of Computing")}<br>
-            <strong>Universiti Utara Malaysia (UUM)</strong><br>
-            Service Learning Malaysia (SULAM)
-        </div>
-        """
+        f'<div class="sb-credit"><strong>UUM SOC · SULAM 2026</strong><br>{credit_sub}</div>'
     )
 
 # --- Global Large Text / Senior Accessibility CSS Override (A+) ---
@@ -1909,64 +2173,72 @@ if large_text:
         """
         <style>
         html, body, [class*="css"], .stApp {
-            font-size: 18px !important;
-            color: #000000 !important;
+            font-size: 17.5px !important;
+            color: #1D1D1F !important;
             line-height: 1.65 !important;
         }
         .stMarkdown, .stMarkdown p, .stMarkdown li,
         div[data-testid="stMarkdownContainer"] p,
         div[data-testid="stMarkdownContainer"] li,
-        .swiss-lead, .swiss-explain, .swiss-note,
-        .swiss-benefit-body, .manual-step-body, .manual-list, .manual-list li,
-        .swiss-gloss-def, .alert-card-body, .ref-account-desc {
-            font-size: 18px !important;
+        .swiss-explain, .swiss-note,
+        .swiss-benefit-body, .manual-step-body,
+        .swiss-gloss-def, .alert-card-body, .ref-account-desc,
+        .sulam-showcase-desc {
+            font-size: 17.5px !important;
             line-height: 1.65 !important;
-            color: #000000 !important;
+            color: #1D1D1F !important;
         }
         .swiss-caption, .swiss-chart-sub, .swiss-kpi-sub,
-        .swiss-benefit-meta, .gephi-meta, .sb-spec, .swiss-meta-row,
-        .swiss-meta-k, .swiss-meta-v {
-            font-size: 17px !important;
-            line-height: 1.65 !important;
-            color: #000000 !important;
+        .swiss-benefit-meta, .gephi-meta, .sb-credit {
+            font-size: 16.5px !important;
+            line-height: 1.62 !important;
+            color: #1D1D1F !important;
         }
         .swiss-benefit-title, .manual-step-title, .alert-card-title,
-        .ref-account-name, .gephi-title {
-            font-size: 20px !important;
+        .ref-account-name, .gephi-title, .sulam-showcase-title {
+            font-size: 19.5px !important;
             line-height: 1.35 !important;
-            color: #000000 !important;
+            color: #1D1D1F !important;
         }
-        .swiss-chart-title, .swiss-table-label, .swiss-kpi-code,
-        .sb-spec-head, .swiss-brand-tag {
-            font-size: 15px !important;
-            color: #000000 !important;
+        .hig-header-title {
+            font-size: 20px !important;
+            color: #1D1D1F !important;
+        }
+        .hig-pill {
+            font-size: 13.5px !important;
+        }
+        .swiss-chart-title, .swiss-table-label, .swiss-kpi-code {
+            font-size: 14.8px !important;
+            color: #1D1D1F !important;
         }
         .stMarkdown table, .stMarkdown th, .stMarkdown td,
         div[data-testid="stMarkdownContainer"] table {
             font-size: 17px !important;
             line-height: 1.65 !important;
-            color: #000000 !important;
+            color: #1D1D1F !important;
         }
         div[data-testid="stDataFrame"] {
-            --gdg-base-font-style: 17px 'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif !important;
-            --gdg-header-font-style: 700 16px 'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif !important;
+            --gdg-base-font-style: 17px -apple-system, BlinkMacSystemFont, 'Inter', Helvetica, Arial, sans-serif !important;
+            --gdg-header-font-style: 700 16px -apple-system, BlinkMacSystemFont, 'Inter', Helvetica, Arial, sans-serif !important;
+        }
+        .stTabs [data-baseweb="tab-list"],
+        .stTabs [role="tablist"] {
+            gap: 14px !important;
         }
         .stTabs [data-baseweb="tab"],
         .stTabs [role="tab"],
         .stTabs [data-testid="stTab"],
         .stTabs [role="tab"] p,
         .stTabs [data-testid="stTab"] p {
-            font-size: 16px !important;
-            color: #000000 !important;
+            font-size: 15.5px !important;
+            color: #1D1D1F !important;
         }
         .stTabs [aria-selected="true"],
         .stTabs [aria-selected="true"] p {
             color: #004E89 !important;
         }
-        div[role="radiogroup"] label p,
         div[data-baseweb="select"],
         div[data-baseweb="input"] input,
-        div[data-testid="stSegmentedControl"] button,
         div[data-testid="stButtonGroup"] button,
         div[data-testid="stButtonGroup"] button p,
         button[data-variant="segmented_control"],
@@ -1975,80 +2247,84 @@ if large_text:
         .stDownloadButton > button,
         div[data-testid="stExpander"] summary,
         div[data-testid="stExpander"] summary p,
-        section[data-testid="stSidebar"] div[data-testid="stMarkdownContainer"] p,
-        section[data-testid="stSidebar"] div[role="radiogroup"] label p,
         section[data-testid="stSidebar"] label p,
         .stSelectbox label, .stSlider label, .stRadio label, .stMultiSelect label,
         .stTextInput label, .stFileUploader label, div[data-testid="stWidgetLabel"],
-        div[data-testid="stWidgetLabel"] p,
-        .hashtag-chip {
+        div[data-testid="stWidgetLabel"] p {
+            font-size: 16px !important;
+            line-height: 1.5 !important;
+            color: #1D1D1F !important;
+        }
+        section[data-testid="stSidebar"] label[data-testid="stRadioOption"] div[data-testid="stMarkdownContainer"] p {
+            font-size: 15px !important;
+            color: #1D1D1F !important;
+        }
+        section[data-testid="stSidebar"] label[data-testid="stRadioOption"][data-selected="true"] div[data-testid="stMarkdownContainer"] p,
+        section[data-testid="stSidebar"] label[data-testid="stRadioOption"]:has(input:checked) div[data-testid="stMarkdownContainer"] p {
+            color: #004E89 !important;
+        }
+        div[data-testid="stCode"] pre,
+        .stCodeBlock pre {
             font-size: 17px !important;
-            line-height: 1.55 !important;
-            color: #000000 !important;
+            color: #1D1D1F !important;
         }
         .stButton > button[kind="primary"],
         .stButton > button[kind="primary"] p {
             color: #FFFFFF !important;
         }
         .ref-account-btn {
-            font-size: 16.5px !important;
+            font-size: 15.5px !important;
             color: #004E89 !important;
         }
         .ref-account-btn:hover {
             color: #FFFFFF !important;
         }
         .status-badge.danger {
-            font-size: 14px !important;
+            font-size: 13.5px !important;
             color: #B91C1C !important;
         }
         .status-badge.action {
-            font-size: 14px !important;
+            font-size: 13.5px !important;
             color: #004E89 !important;
         }
         </style>
         """
     )
 
-# --- Top Institutional Logo Lockup + 12-Column Swiss Masthead ---
+# --- Sleek Compact 1-Row Top Header Bar (Above-the-Fold Hierarchy) ---
+hdr_logos_html = ""
 if UUM_B64 and SULAM_B64:
-    st.html(
-        f"""
-        <div class="swiss-brand-bar">
-            <div class="swiss-brand-logos">
-                <img class="logo-uum-hdr" src="data:image/png;base64,{UUM_B64}" alt="Universiti Utara Malaysia">
-                <div class="swiss-brand-sep"></div>
-                <img class="logo-sulam-hdr" src="data:image/png;base64,{SULAM_B64}" alt="SULAM Service Learning Malaysia">
-            </div>
-            <div class="swiss-brand-tag">
-                <strong>UNIVERSITI UTARA MALAYSIA</strong> / {t("PUSAT PENGAJIAN PENGKOMPUTERAN", "SCHOOL OF COMPUTING")}<br>
-                SERVICE LEARNING MALAYSIA — UNIVERSITY FOR SOCIETY (SULAM)
-            </div>
-        </div>
-        """
+    hdr_logos_html = (
+        f'<div class="hig-header-logos">'
+        f'<img class="logo-uum-hdr" src="data:image/png;base64,{UUM_B64}" alt="Universiti Utara Malaysia">'
+        f'<div class="hig-logo-sep"></div>'
+        f'<img class="logo-sulam-hdr" src="data:image/png;base64,{SULAM_B64}" alt="SULAM Service Learning Malaysia">'
+        f'</div>'
     )
-
+hdr_title_txt = t(
+    "Wawasan Rangkaian & Komuniti Akuakultur Tilapia",
+    "Tilapia Aquaculture Community & Network Insights",
+)
+pill_items = t("10,699 Item", "10,699 Items")
+pill_accts = t("7,029 Akaun", "7,029 Accounts")
 st.html(
     f"""
-    <div class="swiss-grid-12">
-        <div class="swiss-col-8">
-            <div class="swiss-kicker">{t("STISK3123 ANALITIK DATA MEDIA SOSIAL / INISIATIF UUM SULAM", "STISK3123 SOCIAL MEDIA DATA ANALYTICS / UUM SULAM INITIATIVE")}</div>
-            <h1 class="swiss-h1" style="font-size: clamp(30px, 3.2vw, 46px); line-height: 1.06;">{t("PENGENALPASTIAN PEMPENGARUH BERASASKAN KOMUNITI DAN PENGLIBATAN PEMEGANG TARUH DALAM RANGKAIAN SOSIAL INDUSTRI TILAPIA", "COMMUNITY-BASED INFLUENCER IDENTIFICATION AND STAKEHOLDER ENGAGEMENT IN TILAPIA INDUSTRY SOCIAL NETWORKS")}</h1>
-            <p class="swiss-lead">{t("Memetakan pihak yang berkongsi ilmu ternakan yang dipercayai, akaun yang menghubungkan komuniti penternak, komuniti industri dan komuniti agensi, serta cabaran praktikal—kualiti air, kematian ikan, harga dan kos makanan—yang dibincangkan oleh komuniti akuakultur tilapia di TikTok dan Facebook.", "Mapping who shares trusted farming knowledge, who connects separate stakeholder circles, and what practical challenges—water quality, fish mortality, pricing, and feed costs—the tilapia aquaculture community discusses across TikTok and Facebook.")}</p>
+    <div class="hig-slim-header">
+        <div class="hig-header-left">
+            {hdr_logos_html}
+            <div class="hig-title-block">
+                <h1 class="hig-header-title">{hdr_title_txt}</h1>
+            </div>
         </div>
-        <div class="swiss-col-4">
-            <div class="swiss-meta-row"><span class="swiss-meta-k">{t("Data Awam", "Public Data")}</span><span class="swiss-meta-v">{t("10,699 Catatan &amp; Komen (2026)", "10,699 Posts &amp; Comments (2026)")}</span></div>
-            <div class="swiss-meta-row"><span class="swiss-meta-k">{t("Web Komuniti", "Community Web")}</span><span class="swiss-meta-v">{t("7,029 Akaun Aktif / 7,168 Pautan", "7,029 Active Accounts / 7,168 Links")}</span></div>
-            <div class="swiss-meta-row"><span class="swiss-meta-k">{t("Atlas Rangkaian", "Network Atlas")}</span><span class="swiss-meta-v">{t("20 Peta Visual ForceAtlas2", "20 ForceAtlas2 Visual Maps")}</span></div>
-            <div class="swiss-meta-row"><span class="swiss-meta-k">{t("Kaedah Teras", "Core Method")}</span><span class="swiss-meta-v">Community-Based Centrality (CbC)</span></div>
-            <div class="swiss-meta-row"><span class="swiss-meta-k">{t("Inisiatif", "Initiative")}</span><span class="swiss-meta-v">{t("Projek Komuniti UUM SULAM", "UUM SULAM Community Project")}</span></div>
+        <div class="hig-meta-pills" aria-label="Corpus Metadata">
+            <span class="hig-pill accent">{pill_items} · {pill_accts} · Q1–Q4 2026</span>
         </div>
     </div>
-    <hr class="rule-thick">
     """
 )
 
 # ==============================================================================
-# WORKSPACE 1: COMMUNITY INSIGHTS DASHBOARD (PRELOADED)
+# WORKSPACE: FULL DASHBOARD (SNA & NLP — 5 STREAMLINED TABS)
 # ==============================================================================
 if mode == "dashboard":
     data = load_preloaded()
@@ -2058,7 +2334,7 @@ if mode == "dashboard":
         idx_m = min(max(0, int(st.session_state.get("active_main_tab_idx", 0))), len(main_tab_labels) - 1)
         st.session_state["main_tabs"] = main_tab_labels[idx_m]
 
-    t1, t2, t3, t4, t5, t6 = st.tabs(
+    t1, t2, t3, t4, t5 = st.tabs(
         main_tab_labels,
         key="main_tabs",
         on_change=_on_main_tab_change,
@@ -2079,38 +2355,6 @@ if mode == "dashboard":
             f'<div class="swiss-note"><strong>{t("MAKSUDNYA UNTUK KOMUNITI — ", "WHAT THIS MEANS FOR THE COMMUNITY — ")}</strong>'
             f'{t("TikTok berfungsi seperti saluran siaran luas di mana ribuan penonton mengikuti pencipta kandungan individu, manakala Facebook berfungsi seperti bilik nasihat yang rapat (ketumpatan kumpulan 10x–45x lebih tinggi) di mana komuniti penternak menyelesaikan masalah kolam dan berjual beli benih. Merentasi kedua-dua platform, <strong>71.8%</strong> akaun aktif bersambung dalam satu jaringan yang disatukan oleh hanya <strong>61 akaun penghubung rentas peranan</strong>.", "TikTok works like a wide broadcast channel where thousands of viewers follow individual creators, while Facebook works like small, tightly knit advisory rooms (10x–45x higher group density) where farmers troubleshoot pond problems and trade fingerlings. Across both platforms, <strong>71.8%</strong> of active accounts link into one connected web held together by just <strong>61 cross-role bridge accounts</strong>.")}</div>'
         )
-
-        with st.expander(t("PANDUAN: CARA MEMBACA METRIK DALAM PAPAN PEMUKA INI", "GUIDE: HOW TO READ THE METRICS IN THIS DASHBOARD"), key="glossary_expander"):
-            st.html(
-                f"""
-                <div class="swiss-glossary">
-                    <div class="swiss-gloss-item">
-                        <div class="swiss-gloss-term">{t("Jangkauan Langsung (Degree)", "Direct Reach (Degree)")}</div>
-                        <div class="swiss-gloss-def">{t("Mengira berapa banyak akaun berbeza yang mengulas atau membalas terus kepada sesuatu akaun. Mengenal pasti penyebar maklumat berkebolehlihatan tinggi.", "Counts how many different accounts directly commented on or replied to an account. Identifies high-visibility megaphones.")}</div>
-                    </div>
-                    <div class="swiss-gloss-item">
-                        <div class="swiss-gloss-term">{t("Skor Penghubung (Betweenness)", "Bridge Score (Betweenness)")}</div>
-                        <div class="swiss-gloss-def">{t("Mengukur kekerapan sesuatu akaun berada di laluan yang menyambungkan komuniti berbeza. Mengenal pasti penghubung penting antara kelompok terasing.", "Measures how often an account sits on the pathway linking separate communities. Identifies vital connectors between silos.")}</div>
-                    </div>
-                    <div class="swiss-gloss-item">
-                        <div class="swiss-gloss-term">{t("Pengaruh Komuniti (CbC)", "Community Influence (CbC)")}</div>
-                        <div class="swiss-gloss-def">{t("Community-Based Centrality menimbang pautan akaun mengikut saiz kumpulan yang dicapainya—menonjolkan rakan komuniti berimpak melebihi jumlah pengikut semata-mata.", "Community-Based Centrality weights an account's links by the size of the groups it reaches—surfacing impactful partners beyond raw follower count.")}</div>
-                    </div>
-                    <div class="swiss-gloss-item">
-                        <div class="swiss-gloss-term">{t("Kedalaman Teras (K-Core)", "Core Depth (K-Core)")}</div>
-                        <div class="swiss-gloss-def">{t("Menunjukkan sejauh mana akaun bertapak dalam kelompok teras yang paling aktif, membezakan pemimpin dipercayai rakan sejawat daripada catatan tular sementara.", "Shows how deeply embedded an account is in the tightest active inner circle, separating peer-trusted leaders from one-off viral posters.")}</div>
-                    </div>
-                    <div class="swiss-gloss-item">
-                        <div class="swiss-gloss-term">{t("Pemisahan Kumpulan (Modulariti Q)", "Group Separation (Modularity Q)")}</div>
-                        <div class="swiss-gloss-def">{t("Berjulat dari 0 hingga 1. Nilai melebihi 0.7 menunjukkan pulau perbincangan yang sangat terpisah di mana audiens kebanyakannya kekal dalam satu lingkaran sahaja.", "Ranges from 0 to 1. Values above 0.7 indicate strongly separated discussion islands where audiences mostly stay inside one creator's circle.")}</div>
-                    </div>
-                    <div class="swiss-gloss-item">
-                        <div class="swiss-gloss-term">{t("Tekanan Akuakultur (Distress)", "Aquaculture Distress")}</div>
-                        <div class="swiss-gloss-def">{t("Mengesan masalah ternakan mendesak dalam catatan awam—termasuk kematian ikan, penyakit, air keruh atau hanyir, serta kenaikan kos makanan pelet.", "Tracks urgent farming problems mentioned in public posts—including fish mortality, disease, murky/muddy water (hanyir), and rising pellet costs.")}</div>
-                    </div>
-                </div>
-                """
-            )
 
         section_header(
             "01",
@@ -2235,6 +2479,7 @@ if mode == "dashboard":
                 "Setiap titik mewakili satu akaun dan setiap garis mewakili komen atau balasan. Kelompok berwarna sama menunjukkan komuniti yang berinteraksi rapat; label lebih besar menandakan akaun dengan jangkauan terluas (kiri) atau peranan penghubung terkuat antara kumpulan (kanan).",
                 "Each dot represents an account and each line represents comments or replies. Clusters of the same color show communities that interact closely; larger labels highlight accounts with the widest reach (left) or strongest bridging role between groups (right).",
             ),
+            compact_top=True,
         )
 
         g_ctrl1, g_ctrl2 = st.columns([7, 5], vertical_alignment="bottom")
@@ -2357,6 +2602,7 @@ if mode == "dashboard":
                 "Teroka akaun yang mendahului jangkauan berbanding peranan penghubung, tapis mengikut peranan praktikal dalam rantaian nilai tilapia, dan klik mana-mana pautan profil untuk melihat akaun awam secara terus.",
                 "Explore which accounts lead reach versus brokerage, filter by their practical role in the tilapia value chain, and click any profile link to inspect the public account directly.",
             ),
+            compact_top=True,
         )
         f1, f2, f3 = st.columns([5, 5, 2], vertical_alignment="bottom")
         sel_net = f1.selectbox(
@@ -2382,6 +2628,9 @@ if mode == "dashboard":
 
         ndf = load_network_nodes(sel_net)
         roles_avail = ["__ALL__"] + sorted(ndf["operational_role"].dropna().unique().tolist())
+        if st.session_state.get("tab3_op_role") not in roles_avail:
+            st.session_state["tab3_op_role"] = "__ALL__"
+
         f4, f5 = st.columns([6, 6], vertical_alignment="bottom")
         sel_op = f4.selectbox(
             t("TAPIS MENGIKUT PERANAN PRAKTIKAL", "FILTER BY PRACTICAL ROLE"),
@@ -2391,16 +2640,24 @@ if mode == "dashboard":
         )
         acct_search = f5.text_input(
             t("CARI AKAUN (CTH. ROQISAIF, KEDAH, CHESAYANG)", "SEARCH ACCOUNT (E.G. ROQISAIF, KEDAH, CHESAYANG)"),
-            value="",
             placeholder=t("Taip nama akaun...", "Type account name..."),
             key="tab3_account_search",
         )
+
+        # Case-insensitive substring matching on Label (stripping leading '@') applied BEFORE .head(top_n)
         ndf_view = ndf[ndf["operational_role"] == sel_op].copy() if sel_op != "__ALL__" else ndf.copy()
-        q_acct = acct_search.strip()
-        if q_acct:
-            ndf_view = ndf_view[ndf_view["Label"].astype(str).str.contains(q_acct, case=False, na=False, regex=False)]
+        q_acct = str(acct_search or "").strip()
+        q_norm = q_acct.lstrip("@").strip().lower()
+        if q_norm:
+            lbl_norm = ndf_view["Label"].fillna("").map(lambda s: str(s).strip().lstrip("@").strip().lower())
+            ndf_view = ndf_view[lbl_norm.map(lambda val: q_norm in val)].copy()
+
         ndf_sorted = ndf_view.sort_values([rank_metric, "weighted_degree"], ascending=False)
         top_view = ndf_sorted.head(top_n)
+
+        def _reset_tab3_scope_for_search():
+            st.session_state["tab3_net"] = "10_ALL_TT_FB"
+            st.session_state["tab3_op_role"] = "__ALL__"
 
         col_sc, col_tb = st.columns([5, 7])
         with col_sc:
@@ -2408,15 +2665,32 @@ if mode == "dashboard":
                 t(f"Jangkauan lwn. Peranan Penghubung — {get_network_public_name(sel_net)}", f"Reach vs. Brokerage — {get_network_public_name(sel_net)}"),
                 t("Saiz gelembung mencerminkan Pengaruh Komuniti (CbC). Akaun di bahagian lebih atas bertindak sebagai penghubung lebih kuat antara kelompok terpisah.", "Bubble size reflects Community Influence (CbC). Accounts higher up act as stronger bridges between separate circles."),
             )
-            if len(ndf_view) == 0:
+            if len(ndf_sorted) == 0:
                 q_esc = html.escape(q_acct)
-                no_match_msg = t(
-                    f"Tiada akaun sepadan dengan carian \"<strong>{q_esc}</strong>\" dalam rangkaian dan peranan yang dipilih. Cuba kosongkan kotak carian atau pilih \"Semua Peranan Praktikal\".",
-                    f"No accounts matched \"<strong>{q_esc}</strong>\" in the selected network and role. Try clearing the search box or choosing \"All Operational Roles\".",
-                )
-                st.html(f'<div class="swiss-note">{no_match_msg}</div>')
+                # Check if the searched handle exists in All Platforms Combined or another role
+                all_nodes_check = load_network_nodes("10_ALL_TT_FB")
+                all_lbl_norm = all_nodes_check["Label"].fillna("").map(lambda s: str(s).strip().lstrip("@").strip().lower())
+                global_hits = int(all_lbl_norm.map(lambda val: q_norm in val).sum()) if q_norm else 0
+                if global_hits > 0 and (sel_net != "10_ALL_TT_FB" or sel_op != "__ALL__"):
+                    hint_msg = t(
+                        f"Tiada akaun sepadan dengan \"<strong>{q_esc}</strong>\" dalam penapis semasa, tetapi <strong>{global_hits} akaun ditemui</strong> dalam gabungan semua platform/peranan.",
+                        f"No accounts matched \"<strong>{q_esc}</strong>\" in the current filter, but <strong>{global_hits} matching account(s) exist</strong> across all platforms/roles.",
+                    )
+                    st.html(f'<div class="swiss-note">{hint_msg}</div>')
+                    st.button(
+                        t("TUNJUKKAN DALAM SEMUA PLATFORM & PERANAN", "SHOW ACROSS ALL PLATFORMS & ROLES"),
+                        type="primary",
+                        key="tab3_expand_search_btn",
+                        on_click=_reset_tab3_scope_for_search,
+                    )
+                else:
+                    no_match_msg = t(
+                        f"Tiada akaun sepadan dengan carian \"<strong>{q_esc}</strong>\" dalam rangkaian dan peranan yang dipilih. Cuba kosongkan kotak carian atau pilih \"Semua Peranan Praktikal\".",
+                        f"No accounts matched \"<strong>{q_esc}</strong>\" in the selected network and role. Try clearing the search box or choosing \"All Operational Roles\".",
+                    )
+                    st.html(f'<div class="swiss-note">{no_match_msg}</div>')
             else:
-                scatter_df = ndf_sorted.head(60)
+                scatter_df = ndf_sorted.head(60).copy()
                 scatter_kwargs = dict(
                     x="degree",
                     y="betweenness",
@@ -2426,16 +2700,29 @@ if mode == "dashboard":
                     hover_data=["k_core", "cbc", "weighted_degree"],
                     color_discrete_sequence=[ACCENT, BLACK, CHART_DARK, CHART_MID],
                 )
-                if (scatter_df["cbc"].fillna(0) > 0).any():
-                    scatter_kwargs["size"] = "cbc"
+                has_pos_cbc = bool((scatter_df["cbc"].fillna(0) > 0).any())
+                if has_pos_cbc:
+                    scatter_df["_plot_size"] = scatter_df["cbc"].fillna(0).clip(lower=0.15)
+                    scatter_kwargs["size"] = "_plot_size"
+                    scatter_kwargs["size_max"] = 22
+                if q_norm and len(scatter_df) <= 10:
+                    scatter_kwargs["text"] = "Label"
                 fig_sc = px.scatter(scatter_df, **scatter_kwargs)
-                fig_sc.update_traces(marker=dict(line=dict(width=1, color=BLACK), opacity=0.9))
+                marker_cfg = dict(line=dict(width=1, color=BLACK), opacity=0.9)
+                if has_pos_cbc:
+                    marker_cfg["sizemin"] = 8 if not q_norm else 12
+                elif q_norm:
+                    marker_cfg["size"] = 13
+                if q_norm and len(scatter_df) <= 10:
+                    fig_sc.update_traces(marker=marker_cfg, textposition="top center", textfont=dict(color=BLACK, size=12))
+                else:
+                    fig_sc.update_traces(marker=marker_cfg)
                 apply_swiss_plot(fig_sc, height=430, legend_position="bottom")
                 fig_sc.update_layout(
                     xaxis_title=t("Jangkauan Langsung (Degree)", "Direct Reach (Degree)"),
                     yaxis_title=t("Skor Penghubung (Betweenness)", "Bridge Score (Betweenness)"),
                     legend=dict(orientation="h", yanchor="top", y=-0.22, x=0, xanchor="left", font=dict(size=11.2, color=INK_BODY)),
-                    margin=dict(t=16, b=118, l=52, r=18),
+                    margin=dict(t=22, b=118, l=52, r=24),
                 )
                 st.plotly_chart(
                     fig_sc,
@@ -2449,7 +2736,7 @@ if mode == "dashboard":
                 )
 
         with col_tb:
-            if q_acct or sel_op != "__ALL__":
+            if q_norm or sel_op != "__ALL__":
                 tbl_hdr = t(
                     f"MEMAPARKAN {len(top_view)} DARIPADA {len(ndf_sorted):,} AKAUN DITAPIS",
                     f"SHOWING {len(top_view)} OF {len(ndf_sorted):,} FILTERED ACCOUNTS",
@@ -2665,6 +2952,7 @@ if mode == "dashboard":
                 "Analisis ke atas 10,699 catatan berbahasa Melayu dan Inggeris menunjukkan pembahagian tujuan yang jelas: Facebook membawa perbincangan teknikal ternakan dan pembekal, manakala TikTok memacu permintaan resipi pengguna.",
                 "Analyzing 10,699 Malay and English posts reveals a clear division of purpose: Facebook carries technical farming and supplier trade, while TikTok drives consumer recipe demand.",
             ),
+            compact_top=True,
         )
         t4_badge_hi = t("AMARAN TINGGI", "HIGH ALERT")
         t4_badge_act = t("TINDAKAN", "ACTION")
@@ -2806,7 +3094,7 @@ if mode == "dashboard":
 
         hm_df = data["hub_topics"].set_index("Account")[["Feed & Costs", "Water/Pond/RAS", "Disease/Distress", "Seed/Trade/Price", "Culinary/Demand", "Agency/Extension", "Distress_Pct"]].copy()
         if lang == "BM":
-            hm_df.rename(
+            hm_df = hm_df.rename(
                 columns={
                     "Feed & Costs": "Makanan & Kos",
                     "Water/Pond/RAS": "Air/Kolam/RAS",
@@ -2815,12 +3103,11 @@ if mode == "dashboard":
                     "Culinary/Demand": "Kulinari/Permintaan",
                     "Agency/Extension": "Agensi/Pengembangan",
                     "Distress_Pct": "Tekanan %",
-                },
-                inplace=True,
+                }
             )
             hm_df.index.name = "Akaun"
         else:
-            hm_df.rename(columns={"Distress_Pct": "Distress %"}, inplace=True)
+            hm_df = hm_df.rename(columns={"Distress_Pct": "Distress %"})
         fig_hm = px.imshow(hm_df, text_auto=".1f", aspect="auto", color_continuous_scale=SWISS_SEQ_SCALE)
         chart_header(
             t("Perkara yang Dibincangkan oleh Hab Utama Komuniti (% Perbincangan Setiap Hab)", "What Top Community Hubs Actually Discuss (% of Each Hub's Threads)"),
@@ -2906,12 +3193,12 @@ if mode == "dashboard":
         )
         feed_search = st.text_input(
             t("CARI PERBINCANGAN MAKANAN (CTH. DEDAK, PELLET, BIOFLOK, ULAT, JAGUNG)", "SEARCH FEED DISCUSSIONS (E.G. DEDAK, PELLET, BIOFLOK, ULAT, JAGUNG)"),
-            "",
+            placeholder=t("Taip kata kunci makanan ikan...", "Type feed keyword..."),
             key="feed_search",
         )
         f_view = data["feed_audit"]
-        if feed_search.strip():
-            f_view = f_view[f_view["raw_text"].str.contains(feed_search, case=False, na=False)]
+        if str(feed_search or "").strip():
+            f_view = f_view[f_view["raw_text"].str.contains(str(feed_search).strip(), case=False, na=False, regex=False)]
         st.dataframe(
             f_view,
             width="stretch",
@@ -2931,7 +3218,7 @@ if mode == "dashboard":
         )
 
     # ------------------------------------------------------------------
-    # TAB 05: COMMUNITY IMPACT, AGENCY SPOTLIGHT & FIELD PERSPECTIVE
+    # TAB 05: COMMUNITY IMPACT, AGENCY SPOTLIGHT, FIELD PERSPECTIVE & SULAM SHOWCASE
     # ------------------------------------------------------------------
     with t5:
         section_header(
@@ -2944,6 +3231,7 @@ if mode == "dashboard":
                 "Bagaimana wawasan rangkaian dan topik ini diterjemahkan kepada nilai tindakan terus bagi komuniti penternak, komuniti industri dan komuniti agensi.",
                 "How these network and topic insights translate into direct, actionable value for farmers, industry partners, and extension agencies.",
             ),
+            compact_top=True,
         )
         st.html(
             f"""
@@ -3115,24 +3403,62 @@ if mode == "dashboard":
         ])
         st.dataframe(community_map, width="stretch", hide_index=True)
 
-    # ------------------------------------------------------------------
-    # TAB 06: USER MANUAL (BM & ENGLISH)
-    # ------------------------------------------------------------------
-    with t6:
-        render_user_manual()
+        # 05D: Optional SULAM Field Engagement Photo Showcase (auto-loads assets/sulam/*.jpg|*.png)
+        section_header(
+            "05D",
+            t(
+                "Galeri Lapangan & Penglibatan Komuniti SULAM",
+                "SULAM Field Engagement & Community Showcase",
+            ),
+            t(
+                "Sorotan visual sesi lapangan, lawatan kolam kanvas/bioflok dan maklum balas bersama komuniti penternak kecil serta pegawai perikanan.",
+                "Visual highlights from field sessions, canvas/biofloc pond visits, and community evaluation sessions with smallholder farmers and fisheries officers.",
+            ),
+        )
+        sulam_photos = []
+        if os.path.isdir(SULAM_PHOTO_DIR):
+            for entry in sorted(os.listdir(SULAM_PHOTO_DIR)):
+                if entry.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+                    sulam_photos.append(os.path.join(SULAM_PHOTO_DIR, entry))
+
+        if sulam_photos:
+            n_cols = min(3, len(sulam_photos))
+            photo_cols = st.columns(n_cols)
+            for idx_p, p_path in enumerate(sulam_photos):
+                stem = os.path.splitext(os.path.basename(p_path))[0].replace("_", " ").replace("-", " ").strip()
+                cap_txt = stem.title() if stem else t("Sesi Lapangan SULAM", "SULAM Field Session")
+                with photo_cols[idx_p % n_cols]:
+                    st.image(p_path, caption=cap_txt, width="stretch")
+        else:
+            sc_tag = t("SLOT GALERI SULAM · ASSETS/SULAM/", "SULAM PHOTO SHOWCASE · ASSETS/SULAM/")
+            sc_title = t(
+                "Dokumentasi Sesi Lapangan & Penilaian Komuniti UUM SULAM 2026",
+                "UUM SULAM 2026 Field Engagement & Community Evaluation Documentation",
+            )
+            sc_desc = t(
+                "Letakkan gambar sesi lapangan (<code>.jpg</code> atau <code>.png</code>) di dalam folder <code>assets/sulam/</code> untuk memaparkannya secara automatik di sini tanpa mengubah kod. Identiti peserta individu penternak kecil dilindungi selaras dengan etika privasi komuniti.",
+                "Place field engagement photos (<code>.jpg</code> or <code>.png</code>) inside <code>assets/sulam/</code> to display them automatically in this showcase without code changes. Individual smallholder identities remain anonymized in accordance with community privacy ethics.",
+            )
+            st.html(
+                f'<div class="sulam-showcase-empty">'
+                f'<div class="sulam-showcase-tag">{sc_tag}</div>'
+                f'<div class="sulam-showcase-title">{sc_title}</div>'
+                f'<p class="sulam-showcase-desc">{sc_desc}</p>'
+                f'</div>'
+            )
 
 # ==============================================================================
-# WORKSPACE 2: EASY MODE (GUIDED 4-STEP VIEW FOR FARMERS & SENIORS)
+# WORKSPACE: EASY MODE (GUIDED 4-STEP VIEW FOR FARMERS & SENIORS)
 # ==============================================================================
 elif mode == "simple":
     render_easy_mode(load_preloaded(), lang)
 
 # ==============================================================================
-# WORKSPACE 3: REUSABLE UPLOAD YOUR OWN DATA ENGINE
+# WORKSPACE: REUSABLE UPLOAD YOUR OWN DATA ENGINE (CSV)
 # ==============================================================================
 elif mode == "upload":
     section_header(
-        "06",
+        "01",
         t(
             "Analisis Set Data Komuniti Anda Sendiri (Muat Naik CSV)",
             "Analyze Your Own Community Dataset (CSV Upload)",
@@ -3141,6 +3467,7 @@ elif mode == "upload":
             "Muat turun templat CSV 3-lajur di bawah—atau cuba sampel 250 baris dengan 1 klik—untuk memetakan hab komuniti, penghubung rentas peranan, topik perbincangan Melayu/Inggeris, dan tekanan akuakultur secara automatik.",
             "Download the 3-column CSV template below—or try the 1-click 250-row sample—to automatically map community hubs, cross-role bridges, Malay/English discussion topics, and aquaculture distress.",
         ),
+        compact_top=True,
     )
 
     dl1, dl2, dl3 = st.columns([4, 4, 4])
@@ -3477,7 +3804,12 @@ elif mode == "upload":
                     with ct1:
                         chart_header(t("Topik Akuakultur Dikesan (%)", "Detected Aquaculture Topics (%)"))
                         fig_ut = px.bar(t_summary, x=lbl_u_pct, y=lbl_u_theme, orientation="h", text=lbl_u_pct, color_discrete_sequence=[ACCENT])
-                        fig_ut.update_traces(texttemplate="%{text:.1f}%", textposition="outside", cliponaxis=False)
+                        fig_ut.update_traces(
+                            texttemplate="%{text:.1f}%",
+                            textposition="outside",
+                            textfont=dict(color=BLACK, size=12.5),
+                            cliponaxis=False,
+                        )
                         apply_swiss_plot(fig_ut, height=360, horizontal=True, legend_position="none")
                         max_ut = float(t_summary[lbl_u_pct].max()) if len(t_summary) and float(t_summary[lbl_u_pct].max()) > 0 else 10.0
                         fig_ut.update_layout(
@@ -3528,13 +3860,18 @@ elif mode == "upload":
                                 "Neutral / Informational": CHART_MID,
                             },
                         )
-                        fig_ud.update_traces(textposition="outside", cliponaxis=False)
+                        fig_ud.update_traces(
+                            texttemplate="%{text}",
+                            textposition="outside",
+                            textfont=dict(color=BLACK, size=12.8),
+                            cliponaxis=False,
+                        )
                         apply_swiss_plot(fig_ud, height=360, legend_position="none")
                         max_ud = float(ds_counts["Items"].max()) if len(ds_counts) and float(ds_counts["Items"].max()) > 0 else 10.0
                         fig_ud.update_layout(
                             xaxis=dict(tickangle=0, automargin=True, title_text=""),
-                            yaxis=dict(range=[0, max_ud * 1.18], automargin=True, title_text=t("Bilangan Item", "Items")),
-                            margin=dict(t=18, b=52, l=48, r=16),
+                            yaxis=dict(range=[0, max_ud * 1.22], automargin=True, title_text=t("Bilangan Item", "Items")),
+                            margin=dict(t=20, b=52, l=48, r=16),
                         )
                         st.plotly_chart(
                             fig_ud,
@@ -3609,12 +3946,6 @@ elif mode == "upload":
                         key="export_nlp_csv",
                         width="stretch",
                     )
-
-# ==============================================================================
-# WORKSPACE 3: DEDICATED USER MANUAL VIEW
-# ==============================================================================
-else:
-    render_user_manual()
 
 st.session_state["_prev_mode"] = mode
 st.session_state["_prev_lang"] = lang
