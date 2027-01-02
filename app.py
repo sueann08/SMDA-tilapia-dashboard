@@ -221,7 +221,12 @@ st.html(
         padding-left: 1.15rem !important;
         padding-right: 1.25rem !important;
         scrollbar-gutter: auto !important;
+        scrollbar-width: none !important;
         overflow-x: hidden !important;
+    }
+    section[data-testid="stSidebar"] [data-testid="stSidebarContent"]::-webkit-scrollbar {
+        width: 0px !important;
+        height: 0px !important;
     }
     section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {
         padding-top: 1.1rem !important;
@@ -471,6 +476,17 @@ st.html(
     .sb-credit strong {
         color: #1D1D1F;
         font-weight: 600;
+    }
+    .sb-team-credit {
+        font-size: 11.5px;
+        line-height: 1.44;
+        color: #71717A;
+        margin-top: 6px;
+        text-align: left;
+    }
+    .sb-team-credit span.sb-team-lbl {
+        font-weight: 600;
+        color: #71717A;
     }
 
     /* =====================================================================
@@ -1990,7 +2006,14 @@ def render_easy_mode(data: dict, lang: str):
             f'<span>{btn_text_only}</span><span class="btn-arrow">→</span></a>'
             f'</div>'
         )
-    st.html(f'<div class="ref-account-grid">{"".join(ref_parts)}</div>')
+    more_contacts_note = t(
+        "Ingin cari lebih banyak akaun? Buka <strong>Papan Pemuka Penuh → 03 Pempengaruh</strong> untuk mencari kesemua 61 penghubung rentas peranan dan 7,029 akaun.",
+        "Looking for more contacts? Switch to <strong>Full Dashboard → 03 Influencers</strong> to search all 61 cross-role bridges and 7,029 accounts.",
+    )
+    st.html(
+        f'<div class="ref-account-grid" style="margin-bottom: 10px;">{"".join(ref_parts)}</div>'
+        f'<p class="swiss-caption" style="margin: 0 0 18px 0;">{more_contacts_note}</p>'
+    )
 
     # Step 4: Single Clean Copyable Hashtag Block + 30-Second Visual Summary
     section_header(
@@ -2163,8 +2186,14 @@ with st.sidebar:
     ):
         open_user_manual_dialog()
     credit_sub = t("Pusat Pengajian Pengkomputeran, UUM", "School of Computing, UUM")
+    sup_lbl = t("Penyelia:", "Supervisor:")
+    team_lbl = t("Kumpulan:", "Team:")
     st.html(
         f'<div class="sb-credit"><strong>UUM SOC · SULAM 2026</strong><br>{credit_sub}</div>'
+        f'<div class="sb-team-credit">'
+        f'<span class="sb-team-lbl">{sup_lbl}</span> Assoc. Prof. Ts. Dr. Juhaida Abu Bakar<br>'
+        f'<span class="sb-team-lbl">{team_lbl}</span> Alarijha A/P Amuthan, Adil Muhammad Fauzil Muttaqien, Tan Sue Ann'
+        f'</div>'
     )
 
 # --- Global Large Text / Senior Accessibility CSS Override (A+) ---
@@ -2415,20 +2444,20 @@ if mode == "dashboard":
             )
 
         st.html(f'<div class="swiss-table-label">{t("JADUAL RINGKASAN SUKU TAHUN (Q1–Q4 2026)", "QUARTERLY SUMMARY TABLE (Q1–Q4 2026)")}</div>')
-        q_disp = q_df[["Quarter", "Total_Items", "TT_Items", "FB_Items", "SNA_Nodes", "SNA_Edges", "Modularity_Q", "LCC_Pct", "Top_Degree_Hub", "Top_Betweenness_Bridge", "Distress_Pct", "Top_Domain_Theme"]].copy()
+        q_disp = q_df[["Quarter", "Total_Items", "SNA_Nodes", "SNA_Edges", "Distress_Pct", "Top_Domain_Theme", "Top_Degree_Hub", "Top_Betweenness_Bridge", "Modularity_Q", "LCC_Pct", "TT_Items", "FB_Items"]].copy()
         q_disp.columns = [
             t("Suku", "Quarter"),
             t("Jumlah Item", "Total Items"),
-            "TikTok",
-            "Facebook",
             t("Akaun", "Accounts"),
             t("Pautan", "Links"),
-            t("Pemisahan (Q)", "Separation (Q)"),
-            t("Teras Terhubung %", "Connected Core %"),
-            t("Hab Jangkauan Tertinggi", "Top Reach Hub"),
-            t("Akaun Penghubung Tertinggi", "Top Bridge Account"),
             t("Tekanan %", "Distress %"),
             t("Topik Utama", "Leading Topic"),
+            t("Hab Jangkauan Tertinggi", "Top Reach Hub"),
+            t("Akaun Penghubung Tertinggi", "Top Bridge Account"),
+            t("Pemisahan (Q)", "Separation (Q)"),
+            t("Teras Terhubung %", "Connected Core %"),
+            "TikTok",
+            "Facebook",
         ]
         st.dataframe(q_disp, width="stretch", hide_index=True)
 
@@ -2449,19 +2478,19 @@ if mode == "dashboard":
             data["base_net"][["network", "largest_component_pct", "bridges_multi_role"]], on="network", how="left"
         )
         merged_master["Network View"] = merged_master["network"].map(get_network_public_name)
-        m_disp = merged_master[["Network View", "nodes", "edges", "density", "modularity_Q", "avg_clustering_coeff", "largest_component_pct", "max_k_core", "bridges_multi_role", "top_cbc_account", "max_cbc"]].copy()
+        m_disp = merged_master[["Network View", "nodes", "edges", "modularity_Q", "bridges_multi_role", "top_cbc_account", "max_cbc", "largest_component_pct", "max_k_core", "density", "avg_clustering_coeff"]].copy()
         m_disp.columns = [
             t("Paparan Rangkaian", "Network View"),
             t("Akaun", "Accounts"),
             t("Pautan", "Links"),
-            t("Ketumpatan", "Density"),
             t("Pemisahan (Q)", "Separation (Q)"),
-            t("Pengelompokan Setempat", "Local Clustering"),
-            t("Teras Terhubung %", "Connected Core %"),
-            t("Kedalaman Teras Maks", "Max Core Depth"),
             t("Penghubung Rentas Peranan", "Cross-Role Bridges"),
             t("Akaun CbC Tertinggi", "Top CbC Account"),
             t("Skor CbC Tertinggi", "Top CbC Score"),
+            t("Teras Terhubung %", "Connected Core %"),
+            t("Kedalaman Teras Maks", "Max Core Depth"),
+            t("Ketumpatan", "Density"),
+            t("Pengelompokan Setempat", "Local Clustering"),
         ]
         st.dataframe(m_disp, width="stretch", hide_index=True)
 
@@ -2744,7 +2773,7 @@ if mode == "dashboard":
             else:
                 tbl_hdr = t(f"{len(top_view)} AKAUN TERATAS", f"TOP {len(top_view)} ACCOUNTS")
             st.html(f'<div class="swiss-table-label">{tbl_hdr} — {get_network_public_name(sel_net).upper()}</div>')
-            export_cols = ["Label", "platform", "operational_role", "degree", "betweenness", "k_core", "cbc", "key_influencer", "direct_link"]
+            export_cols = ["Label", "direct_link", "platform", "operational_role", "cbc", "degree", "betweenness", "k_core", "key_influencer"]
             st.dataframe(
                 top_view[export_cols],
                 width="stretch",
@@ -2752,14 +2781,14 @@ if mode == "dashboard":
                 height=395,
                 column_config={
                     "Label": t("Akaun", "Account"),
+                    "direct_link": st.column_config.LinkColumn(t("Profil", "Profile"), display_text=t("Buka", "Open")),
                     "platform": "Platform",
                     "operational_role": t("Peranan Praktikal", "Practical Role"),
+                    "cbc": st.column_config.NumberColumn("CbC", format="%.2f"),
                     "degree": t("Jangkauan", "Reach"),
+                    "betweenness": st.column_config.NumberColumn(t("Skor Penghubung", "Bridge Score"), format="%.4f"),
                     "k_core": t("Kedalaman Teras", "Core Depth"),
                     "key_influencer": t("Pempengaruh Utama", "Key Influencer"),
-                    "direct_link": st.column_config.LinkColumn(t("Profil", "Profile"), display_text=t("Buka", "Open")),
-                    "cbc": st.column_config.NumberColumn("CbC", format="%.2f"),
-                    "betweenness": st.column_config.NumberColumn(t("Skor Penghubung", "Bridge Score"), format="%.4f"),
                 },
             )
             export_df = ndf_sorted[export_cols]
@@ -2893,19 +2922,19 @@ if mode == "dashboard":
         )
         br_sub = data["bridges61"][data["bridges61"]["Roles_Bridged"].isin(br_filter)]
         st.dataframe(
-            br_sub[["Rank", "Account", "Platform", "Account_Type", "Roles_Bridged", "Degree", "Betweenness", "Dominant_Theme", "Sample_Quote_What_They_Say", "Direct_Link"]],
+            br_sub[["Rank", "Account", "Direct_Link", "Platform", "Roles_Bridged", "Dominant_Theme", "Betweenness", "Degree", "Account_Type", "Sample_Quote_What_They_Say"]],
             width="stretch",
             hide_index=True,
             column_config={
                 "Rank": t("Kedudukan", "Rank"),
                 "Account": t("Akaun", "Account"),
-                "Account_Type": t("Jenis", "Type"),
-                "Roles_Bridged": t("Peranan Disambungkan", "Roles Connected"),
-                "Degree": t("Jangkauan", "Reach"),
-                "Betweenness": st.column_config.NumberColumn(t("Skor Penghubung", "Bridge Score"), format="%.4f"),
-                "Dominant_Theme": t("Topik Utama", "Primary Topic"),
-                "Sample_Quote_What_They_Say": t("Contoh Komen / Catatan Awam", "Sample Public Comment / Post"),
                 "Direct_Link": st.column_config.LinkColumn(t("Profil", "Profile"), display_text=t("Buka", "Open")),
+                "Roles_Bridged": t("Peranan Disambungkan", "Roles Connected"),
+                "Dominant_Theme": t("Topik Utama", "Primary Topic"),
+                "Betweenness": st.column_config.NumberColumn(t("Skor Penghubung", "Bridge Score"), format="%.4f"),
+                "Degree": t("Jangkauan", "Reach"),
+                "Account_Type": t("Jenis", "Type"),
+                "Sample_Quote_What_They_Say": t("Contoh Komen / Catatan Awam", "Sample Public Comment / Post"),
             },
         )
 
@@ -3160,7 +3189,7 @@ if mode == "dashboard":
             st.dataframe(ht_disp, width="stretch", hide_index=True, height=300)
 
         st.html(f'<div class="swiss-table-label">{t("TANDA PAGAR YANG DIGUNAKAN OLEH PEMPENGARUH UTAMA KOMUNITI (DENGAN PAUTAN TERUS)", "HASHTAGS USED BY TOP COMMUNITY INFLUENCERS (WITH DIRECT LINKS)")}</div>')
-        inf_ht = data["top_accounts"][["Account", "Platform", "Operational_Role", "CbC", "Top_Themes", "Top_Hashtags", "Direct_Link"]].copy()
+        inf_ht = data["top_accounts"][["Account", "Direct_Link", "Platform", "CbC", "Top_Hashtags", "Top_Themes", "Operational_Role"]].copy()
         inf_ht["Top_Hashtags"] = inf_ht["Top_Hashtags"].fillna(t("Tiada tanda pagar dalam kapsyen (kapsyen sahaja / laman FB)", "No hashtags in captions (caption-only / FB page)"))
         st.dataframe(
             inf_ht,
@@ -3169,11 +3198,12 @@ if mode == "dashboard":
             height=340,
             column_config={
                 "Account": t("Akaun", "Account"),
-                "Operational_Role": t("Peranan Praktikal", "Practical Role"),
-                "CbC": st.column_config.NumberColumn("CbC", format="%.2f"),
-                "Top_Themes": t("Topik Utama", "Primary Topics"),
-                "Top_Hashtags": t("Tanda Pagar Teratas", "Top Hashtags Used"),
                 "Direct_Link": st.column_config.LinkColumn(t("Profil", "Profile"), display_text=t("Buka", "Open")),
+                "Platform": "Platform",
+                "CbC": st.column_config.NumberColumn("CbC", format="%.2f"),
+                "Top_Hashtags": t("Tanda Pagar Teratas", "Top Hashtags Used"),
+                "Top_Themes": t("Topik Utama", "Primary Topics"),
+                "Operational_Role": t("Peranan Praktikal", "Practical Role"),
             },
         )
         section_header(
@@ -3204,16 +3234,26 @@ if mode == "dashboard":
             width="stretch",
             hide_index=True,
             height=260,
+            column_order=[
+                "account_label",
+                "platform",
+                "feed_subcat",
+                "distress_sentiment",
+                "raw_text",
+                "stakeholder_role",
+                "quarter",
+                "kind",
+            ],
             column_config={
                 "item_id": t("ID Item", "Item ID"),
-                "platform": "Platform",
-                "stakeholder_role": t("Peranan Komuniti", "Stakeholder Role"),
-                "quarter": t("Suku", "Quarter"),
-                "kind": t("Jenis", "Type"),
                 "account_label": t("Akaun", "Account"),
+                "platform": "Platform",
                 "feed_subcat": t("Subkategori Makanan", "Feed Subcategory"),
                 "distress_sentiment": t("Sentimen Tekanan", "Distress Sentiment"),
                 "raw_text": t("Teks Catatan / Komen", "Post / Comment Text"),
+                "stakeholder_role": t("Peranan Komuniti", "Stakeholder Role"),
+                "quarter": t("Suku", "Quarter"),
+                "kind": t("Jenis", "Type"),
             },
         )
 
