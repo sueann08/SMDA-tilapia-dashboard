@@ -3496,50 +3496,7 @@ if mode == "dashboard":
         ])
         st.dataframe(community_map, width="stretch", hide_index=True)
 
-        # 05D: Optional SULAM Field Engagement Photo Showcase
-        section_header(
-            "05D",
-            t(
-                "Galeri Lapangan & Penglibatan Komuniti SULAM",
-                "SULAM Field Engagement & Community Showcase",
-            ),
-            t(
-                "Sorotan visual sesi lapangan, lawatan kolam kanvas/bioflok dan maklum balas bersama komuniti penternak kecil serta pegawai perikanan.",
-                "Visual highlights from field sessions, canvas/biofloc pond visits, and community evaluation sessions with smallholder farmers and fisheries officers.",
-            ),
-        )
-        sulam_photos = []
-        if os.path.isdir(SULAM_PHOTO_DIR):
-            for entry in sorted(os.listdir(SULAM_PHOTO_DIR)):
-                if entry.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
-                    sulam_photos.append(os.path.join(SULAM_PHOTO_DIR, entry))
-
-        if sulam_photos:
-            n_cols = min(3, len(sulam_photos))
-            photo_cols = st.columns(n_cols)
-            for idx_p, p_path in enumerate(sulam_photos):
-                stem = os.path.splitext(os.path.basename(p_path))[0].replace("_", " ").replace("-", " ").strip()
-                cap_txt = stem.title() if stem else t("Sesi Lapangan SULAM", "SULAM Field Session")
-                with photo_cols[idx_p % n_cols]:
-                    st.image(p_path, caption=cap_txt, width="stretch")
-        else:
-            sc_tag = t("SLOT GALERI SULAM · ASSETS/SULAM/", "SULAM PHOTO SHOWCASE · ASSETS/SULAM/")
-            sc_title = t(
-                "Dokumentasi Sesi Lapangan & Penilaian Komuniti UUM SULAM 2026",
-                "UUM SULAM 2026 Field Engagement & Community Evaluation Documentation",
-            )
-            sc_desc = t(
-                "Letakkan gambar sesi lapangan berformat <code>.jpg</code> atau <code>.png</code> di dalam folder <code>assets/sulam/</code> untuk memaparkannya secara automatik di sini tanpa mengubah kod. Identiti peserta individu penternak kecil dilindungi selaras dengan etika privasi komuniti.",
-                "Place field engagement photos in <code>.jpg</code> or <code>.png</code> format inside <code>assets/sulam/</code> to display them automatically in this showcase without code changes. Individual smallholder identities remain anonymized in accordance with community privacy ethics.",
-            )
-            st.html(
-                f'<div class="sulam-showcase-empty">'
-                f'<div class="sulam-showcase-tag">{sc_tag}</div>'
-                f'<div class="sulam-showcase-title">{sc_title}</div>'
-                f'<p class="sulam-showcase-desc">{sc_desc}</p>'
-                f'</div>'
-            )
-
+       
 # ==============================================================================
 # WORKSPACE: EASY MODE — GUIDED 4-STEP VIEW FOR FARMERS & SENIORS
 # ==============================================================================
